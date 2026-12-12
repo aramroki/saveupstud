@@ -44,7 +44,7 @@
 
 1. Положить исходные CSV в `data/` (без выдумывания отсутствующих значений).
 2. `pnpm data:validate` — проверка целостности без подключения к БД.
-3. Применить миграции из `supabase/migrations/` (через Supabase CLI или SQL-редактор).
+3. Применить миграции из `supabase/migrations/`: `pnpm db:migrate` (нужен `DATABASE_URL`) или вручную через SQL-редактор в порядке имён файлов.
 4. Заполнить локальный `.env` по `.env.example` (только для скриптов!).
 5. `pnpm data:import:grants`, при наличии файлов `pnpm data:import:prices`, `pnpm data:import:recipes`.
 6. `pnpm db:check` — проверка RLS и прав (нужен `DATABASE_URL`).

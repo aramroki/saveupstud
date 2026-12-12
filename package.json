@@ -24,6 +24,7 @@
     "data:import:grants": "tsx scripts/import-grants.ts",
     "data:import:prices": "tsx scripts/import-prices.ts",
     "data:import:recipes": "tsx scripts/import-recipes.ts",
+    "db:migrate": "tsx scripts/apply-migrations.ts",
     "db:check": "tsx scripts/check-db-permissions.ts",
     "prepare": "husky"
   },
