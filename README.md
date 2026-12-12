@@ -1,0 +1,72 @@
+# Абитуриент KZ
+
+Приложение для абитуриентов и студентов Казахстана: подбор образовательных программ по баллам ЕНТ, планирование месячного бюджета и сравнение городов.
+
+> Статус: **фаза 0 завершена** (каркас, линтеры, токены, CI). Модули и страницы появятся в фазах 1–6. Данные не выдумываются: баллы, вузы, магазины, цены и рецепты берутся только из файлов в `data/` и таблиц базы.
+
+## Модули
+
+- **A. Подбор по баллам ЕНТ** — группы образовательных программ и вузы с минимальным баллом получивших грант, метки «Выше / Близко / Ниже».
+- **B. Бюджет студента** — категории трат, магазины и цены выбранного города, корзина, советы по экономии, рацион питания.
+- **C. Сравнение городов** — типовой месячный бюджет по городам.
+
+## Стек
+
+Next.js (App Router), TypeScript (strict), Tailwind CSS, pnpm, Node LTS, Supabase (Postgres), Zod, Vitest, Testing Library, Playwright + axe, ESLint, Prettier, Husky + lint-staged, GitHub Actions.
+
+## Структура
+
+```
+src/app/                  маршруты
+src/components/ui/        базовые компоненты
+src/features/admission/   подбор по баллам
+src/features/budget/      бюджет, корзина, советы
+src/features/food/        рацион питания
+src/features/cities/      сравнение городов
+src/features/favorites/   избранное
+src/lib/{db,format,validation,config}/
+src/messages/ru.json      интерфейсные тексты (схема готова под kk)
+src/styles/tokens.css     дизайн-токены
+supabase/migrations/      SQL-миграции
+scripts/                  импорт и проверка данных
+data/                     CSV
+docs/                     документация
+tests/{unit,e2e}/         тесты
+```
+
+Сейчас созданы только файлы, необходимые для фазы 0; остальные каталоги появятся в своих фазах.
+
+## Команды
+
+```bash
+pnpm install          # установка зависимостей и хуков Husky
+pnpm dev              # локальный сервер http://localhost:3000
+pnpm lint             # ESLint
+pnpm lint:fix         # ESLint с автоисправлением
+pnpm typecheck        # TypeScript strict
+pnpm format           # Prettier (перезаписать файлы)
+pnpm format:check     # Prettier (проверка)
+pnpm build            # production-сборка
+```
+
+Pre-commit хук запускает `lint-staged` и `typecheck`.
+
+## Переменные окружения
+
+Шаблон — в `.env.example`. В приложении используется только публичный anon-ключ Supabase. Service-role ключ и пароль БД нужны только локальным скриптам импорта и **никогда** не попадают в окружение хостинга.
+
+| Переменная                      | Назначение                                |
+| ------------------------------- | ----------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | URL проекта Supabase                      |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | публичный anon-ключ                       |
+| `NEXT_PUBLIC_SITE_URL`          | канонический адрес сайта                  |
+| `NEXT_PUBLIC_SHOW_DEMO`         | показ демо-данных (по умолчанию `false`)  |
+| `FEATURE_SUBJECT_FILTER`        | фильтр по профильным предметам (выключен) |
+
+## Данные
+
+Файл `data/grant_scores_all.csv` в репозиторий ещё не положен. Он требуется в фазе 1 для импорта баллов. Пока данные не загружены, приложение показывает честное пустое состояние.
+
+## Авторство и лицензия
+
+Автор: Amir Aitkhozhin, 2026. Лицензия: MIT (см. `LICENSE`, `package.json`, `CITATION.cff`). Решения, принятые при реализации, записаны в `docs/DECISIONS.md`.

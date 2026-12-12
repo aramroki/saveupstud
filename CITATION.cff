@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Если вы используете проект в работе, пожалуйста, процитируйте его."
+title: "Абитуриент KZ"
+type: software
+version: 0.1.0
+year: 2026
+license: MIT
+authors:
+  - family-names: Aitkhozhin
+    given-names: Amir
+abstract: "Подбор образовательных программ по баллам ЕНТ, бюджет студента и сравнение городов Казахстана."
+keywords:
+  - Казахстан
+  - ЕНТ
+  - абитуриенты
+  - бюджет студента

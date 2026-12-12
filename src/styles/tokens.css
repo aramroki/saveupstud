@@ -1,0 +1,68 @@
+/*
+ * Design tokens. All colours, fonts, radii and spacing used by the UI come
+ * from here so the interface can be re-skinned without touching components.
+ * UI copy lives in src/messages/*.json, not in components.
+ */
+
+:root {
+  --app-font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --app-color-bg: #ffffff;
+  --app-color-surface: #f8fafc;
+  --app-color-text: #0f172a;
+  --app-color-muted: #475569;
+  --app-color-line: #cbd5e1;
+  --app-color-accent: #0f766e;
+  --app-color-accent-hover: #115e59;
+  --app-color-accent-contrast: #ffffff;
+  --app-color-danger: #b91c1c;
+  --app-color-success: #15803d;
+  --app-color-warning: #b45309;
+
+  --app-radius-sm: 0.375rem;
+  --app-radius-md: 0.625rem;
+  --app-radius-lg: 1rem;
+
+  --app-space-unit: 0.25rem;
+  --app-focus-ring-width: 2px;
+  --app-content-width: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-color-bg: #0b1120;
+    --app-color-surface: #111827;
+    --app-color-text: #e2e8f0;
+    --app-color-muted: #94a3b8;
+    --app-color-line: #334155;
+    --app-color-accent: #2dd4bf;
+    --app-color-accent-hover: #5eead4;
+    --app-color-accent-contrast: #042f2e;
+    --app-color-danger: #f87171;
+    --app-color-success: #4ade80;
+    --app-color-warning: #fbbf24;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--app-font-sans);
+
+  --color-bg: var(--app-color-bg);
+  --color-surface: var(--app-color-surface);
+  --color-text: var(--app-color-text);
+  --color-muted: var(--app-color-muted);
+  --color-line: var(--app-color-line);
+  --color-accent: var(--app-color-accent);
+  --color-accent-hover: var(--app-color-accent-hover);
+  --color-accent-contrast: var(--app-color-accent-contrast);
+  --color-danger: var(--app-color-danger);
+  --color-success: var(--app-color-success);
+  --color-warning: var(--app-color-warning);
+
+  --radius-sm: var(--app-radius-sm);
+  --radius-md: var(--app-radius-md);
+  --radius-lg: var(--app-radius-lg);
+
+  --spacing: var(--app-space-unit);
+}
