@@ -1,0 +1,33 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("submits ENT scores and shows an honest empty state", async ({ page }) => {
+  await page.goto("/abiturient");
+  await page.getByLabel("История Казахстана (0–20)").fill("20");
+  await page.getByLabel("Математическая грамотность (0–10)").fill("10");
+  await page.getByLabel("Грамотность чтения (0–10)").fill("10");
+  await page.getByLabel("Профильный предмет 1 (0–50)").fill("50");
+  await page.getByLabel("Профильный предмет 2 (0–50)").fill("50");
+  await page.getByRole("button", { name: "Показать программы" }).click();
+
+  await expect(page).toHaveURL(/\/abiturient\/results\?.*history=20/);
+  await expect(
+    page.getByText(
+      "Ориентир по итогам 2026 года, не гарантия поступления. Правила приёма меняются, вузы могут устанавливать свои пороги.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("Данные не загружены", { exact: false })).toBeVisible();
+});
+
+test("key pages have no serious accessibility violations", async ({ page }) => {
+  for (const path of ["/", "/abiturient", "/abiturient/results", "/favorites", "/compare"]) {
+    await page.goto(path);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const serious = results.violations.filter(
+      (violation) => violation.impact === "serious" || violation.impact === "critical",
+    );
+    expect(serious, `${path}: ${serious.map((item) => item.id).join(", ")}`).toEqual([]);
+  }
+});
