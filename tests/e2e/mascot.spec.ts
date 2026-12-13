@@ -1,0 +1,12 @@
+import { test, expect } from "@playwright/test";
+
+test("home shows SaveUpStud branding and mascot tips", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "SaveUpStud", level: 1 })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Сейви" })).toBeVisible();
+
+  const tip = page.locator("[aria-live='polite']").first();
+  const first = await tip.textContent();
+  await page.getByRole("button", { name: "Ещё совет" }).click();
+  expect(await tip.textContent()).not.toBe(first);
+});

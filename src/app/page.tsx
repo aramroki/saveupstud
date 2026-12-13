@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MascotTip } from "@/components/mascot-tip";
 import { getStats } from "@/features/admission/queries";
 import messages from "@/messages/ru.json";
 
@@ -22,6 +23,7 @@ export default async function Home() {
         {counters}
       </p>
       <p className="text-sm text-muted">{messages.home.phaseNote}</p>
+      <MascotTip />
       <Link
         href="/abiturient"
         className="inline-flex min-h-11 w-fit items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-contrast"
