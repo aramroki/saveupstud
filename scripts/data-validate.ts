@@ -7,6 +7,7 @@ import {
 } from "../src/lib/validation/integrity";
 import { grantRowSchema } from "../src/lib/validation/grants";
 import { priceRowSchema } from "../src/lib/validation/prices";
+import { benchmarkKey, benchmarkRowSchema } from "../src/lib/validation/benchmarks";
 import { recipeItemRowSchema, recipeRowSchema } from "../src/lib/validation/recipes";
 import { readCsv } from "./lib/csv";
 import { printCounts, printIssues } from "./lib/report";
@@ -76,6 +77,39 @@ const knownItems = new Set(
     .filter(Boolean),
 );
 
+const benchmarkRowsRaw = readCsv(file("benchmarks.csv"));
+const benchmarkRows = benchmarkRowsRaw.flatMap((row) => {
+  const parsed = benchmarkRowSchema.safeParse(row);
+  if (!parsed.success) {
+    issues.push({
+      level: "error",
+      code: "invalid_row",
+      message: `benchmarks.csv: ${parsed.error.message}`,
+    });
+    return [];
+  }
+  return [parsed.data];
+});
+const seenBenchmarks = new Set<string>();
+for (const row of benchmarkRows) {
+  const key = benchmarkKey(row);
+  if (seenBenchmarks.has(key)) {
+    issues.push({
+      level: "error",
+      code: "duplicate_benchmark",
+      message: `Duplicate benchmark: ${key}`,
+    });
+  }
+  seenBenchmarks.add(key);
+  if (!row.source_label.trim()) {
+    issues.push({
+      level: "error",
+      code: "missing_source",
+      message: `Missing source for benchmark: ${key}`,
+    });
+  }
+}
+
 issues.push(
   ...validatePricesIntegrity(priceRows, {
     knownCities: knownCities.size > 0 ? knownCities : undefined,
@@ -120,6 +154,7 @@ printCounts("Data validation", {
   prices: priceRows.length,
   recipes: recipes.length,
   recipe_items: recipeItems.length,
+  benchmarks: benchmarkRows.length,
   errors: errors.length,
   warnings: issues.length - errors.length,
 });

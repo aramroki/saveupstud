@@ -51,15 +51,15 @@ function catalog(): BudgetCatalog {
     prices: [
       price(1, 1, "Хлеб", "шт", "200"),
       price(1, 2, "Молоко", "л", "400"),
-      price(1, 3, "Крупа", "кг", "800"),
-      price(1, 4, "Овощи", "кг", "500"),
-      price(1, 5, "Проезд", "поездка", "100"),
-      price(1, 6, "Связь", "мес", "1000"),
-      price(2, 1, "Хлеб", "шт", "150"),
-      price(2, 2, "Молоко", "л", "300"),
-      price(2, 3, "Крупа", "кг", "600"),
-      price(2, 4, "Овощи", "кг", "350"),
-      price(2, 5, "Проезд", "поездка", "60"),
+      price(1, 3, "Макароны", "шт", "345"),
+      price(1, 4, "Картофель", "кг", "249"),
+      price(1, 5, "Курица", "шт", "2475"),
+      price(1, 6, "Яйца", "шт", "1939"),
+      price(2, 1, "Хлеб", "шт", "250"),
+      price(2, 2, "Молоко", "л", "450"),
+      price(2, 3, "Макароны", "шт", "400"),
+      price(2, 4, "Картофель", "кг", "300"),
+      price(2, 5, "Курица", "шт", "2600"),
     ],
     benchmarks: [
       benchmark(1, "housing", "Аренда", "150000"),
@@ -75,12 +75,12 @@ describe("city comparison", () => {
     const result = compareCities([1, 2], catalog());
     expect(result.rows).toHaveLength(1);
     expect(result.rows[0]?.cityName).toBe("Алматы");
-    expect(result.excluded).toEqual([{ cityId: 2, cityName: "Астана", missing: ["Связь"] }]);
+    expect(result.excluded).toEqual([{ cityId: 2, cityName: "Астана", missing: ["Яйца"] }]);
   });
 
   it("marks the cheapest complete city and keeps sources", () => {
     const data = catalog();
-    data.prices.push(price(2, 6, "Связь", "мес", "900"));
+    data.prices.push(price(2, 6, "Яйца", "шт", "1800"));
     const result = compareCities([1, 2], data);
     expect(result.rows).toHaveLength(2);
     expect(result.cheapestCityId).toBe(2);

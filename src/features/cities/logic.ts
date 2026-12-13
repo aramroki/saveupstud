@@ -30,7 +30,12 @@ export type CompareResult = {
   cheapestCityId: number | null;
 };
 
-const BENCHMARK_CATEGORIES: readonly SpendingCategory[] = ["housing", "utilities"];
+const BENCHMARK_CATEGORIES: readonly SpendingCategory[] = [
+  "housing",
+  "utilities",
+  "transport",
+  "communication",
+];
 
 export function compareCities(cityIds: number[], catalog: BudgetCatalog): CompareResult {
   const rows: CityComparison[] = [];

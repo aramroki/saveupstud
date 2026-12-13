@@ -1,0 +1,11 @@
+city,category,name,unit,value_kzt,price_date,source_label,source_url
+Алматы,housing,Аренда 1-комнатной квартиры (вне центра),мес,232952,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,utilities,Коммунальные услуги (85 м²),мес,39290,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,transport,Проездной месячный,мес,9900,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,communication,Мобильная связь,мес,4999,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,communication,Интернет широкополосный,мес,7237,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Астана,housing,Аренда 1-комнатной квартиры (вне центра),мес,188750,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,utilities,Коммунальные услуги (85 м²),мес,29455,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,transport,Проездной месячный,мес,7500,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,communication,Мобильная связь,мес,4776,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,communication,Интернет широкополосный,мес,7131,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana

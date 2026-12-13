@@ -9,10 +9,10 @@ export type TypicalItem = {
 export const TYPICAL_BASKET: readonly TypicalItem[] = [
   { name: "Хлеб", category: "food", unit: "шт", monthlyQuantity: 30 },
   { name: "Молоко", category: "food", unit: "л", monthlyQuantity: 20 },
-  { name: "Крупа", category: "food", unit: "кг", monthlyQuantity: 3 },
-  { name: "Овощи", category: "food", unit: "кг", monthlyQuantity: 10 },
-  { name: "Проезд", category: "transport", unit: "поездка", monthlyQuantity: 40 },
-  { name: "Связь", category: "communication", unit: "мес", monthlyQuantity: 1 },
+  { name: "Макароны", category: "food", unit: "шт", monthlyQuantity: 8 },
+  { name: "Картофель", category: "food", unit: "кг", monthlyQuantity: 10 },
+  { name: "Курица", category: "food", unit: "шт", monthlyQuantity: 4 },
+  { name: "Яйца", category: "food", unit: "шт", monthlyQuantity: 2 },
 ];
 
 export const MAX_COMPARE_CITIES = 4;
