@@ -31,26 +31,33 @@ export async function getFoodCatalog(): Promise<typeof empty> {
     const [cityRows, itemRows, storeRows, priceRows, recipeRows, recipeItemRows] =
       await Promise.all([
         fetchAll(client, "cities", "id,name,region"),
-        fetchAll(client, "items", "id,name,unit"),
-        fetchAll(client, "stores", "id,city_id,name"),
+        fetchAll(client, "items", "id,name,unit,is_demo"),
+        fetchAll(client, "stores", "id,city_id,name,is_demo"),
         fetchAll(
           client,
           "latest_prices",
           "item_id,store_id,price_kzt,price_date,source_label,source_url,is_demo",
         ),
-        fetchAll(client, "recipes", "id,name,meal_type,diet_tags,equipment,prep_minutes"),
+        fetchAll(client, "recipes", "id,name,meal_type,diet_tags,equipment,prep_minutes,is_demo"),
         fetchAll(client, "recipe_items", "recipe_id,item_id,qty_per_serving,unit"),
       ]);
 
-    const items = new Map(itemRows.map((row) => [Number(row.id), String(row.name)]));
+    const showDemo = process.env.NEXT_PUBLIC_SHOW_DEMO === "true";
+    const visible = (rows: Row[]) => (showDemo ? rows : rows.filter((row) => row.is_demo !== true));
+    const demoItems = visible(itemRows);
+    const demoStores = visible(storeRows);
+    const demoPrices = visible(priceRows);
+    const demoRecipes = visible(recipeRows);
+
+    const items = new Map(demoItems.map((row) => [Number(row.id), String(row.name)]));
     const stores = new Map(
-      storeRows.map((row) => [
+      demoStores.map((row) => [
         Number(row.id),
         { name: String(row.name), cityId: Number(row.city_id) },
       ]),
     );
 
-    const prices: PriceView[] = priceRows.flatMap((row) => {
+    const prices: PriceView[] = demoPrices.flatMap((row) => {
       const itemName = items.get(Number(row.item_id));
       const store = stores.get(Number(row.store_id));
       if (!itemName || !store) return [];
@@ -72,7 +79,7 @@ export async function getFoodCatalog(): Promise<typeof empty> {
       ];
     });
 
-    const recipes: Recipe[] = recipeRows.map((row) => ({
+    const recipes: Recipe[] = demoRecipes.map((row) => ({
       id: Number(row.id),
       name: String(row.name),
       mealType: String(row.meal_type) as MealType,
@@ -96,11 +103,14 @@ export async function getFoodCatalog(): Promise<typeof empty> {
         }),
     }));
 
-    const cities: CityView[] = cityRows.map((row) => ({
-      id: Number(row.id),
-      name: String(row.name),
-      region: row.region === null ? null : String(row.region),
-    }));
+    const citiesWithData = new Set(demoStores.map((row) => Number(row.city_id)));
+    const cities: CityView[] = cityRows
+      .filter((row) => citiesWithData.has(Number(row.id)))
+      .map((row) => ({
+        id: Number(row.id),
+        name: String(row.name),
+        region: row.region === null ? null : String(row.region),
+      }));
 
     return { recipes, prices, cities };
   } catch {

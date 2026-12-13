@@ -46,14 +46,21 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
       ),
     ]);
 
+    const showDemo = process.env.NEXT_PUBLIC_SHOW_DEMO === "true";
+    const visible = (rows: Row[]) => (showDemo ? rows : rows.filter((row) => row.is_demo !== true));
+    const demoStores = visible(storeRows);
+    const demoItems = visible(itemRows);
+    const demoPrices = visible(priceRows);
+    const demoBenchmarks = visible(benchmarkRows);
+
     const stores = new Map(
-      storeRows.map((row) => [
+      demoStores.map((row) => [
         Number(row.id),
         { cityId: Number(row.city_id), name: String(row.name) },
       ]),
     );
     const items = new Map(
-      itemRows.map((row) => [
+      demoItems.map((row) => [
         Number(row.id),
         {
           name: String(row.name),
@@ -63,7 +70,7 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
       ]),
     );
 
-    const prices: PriceView[] = priceRows.flatMap((row) => {
+    const prices: PriceView[] = demoPrices.flatMap((row) => {
       const item = items.get(Number(row.item_id));
       const store = stores.get(Number(row.store_id));
       if (!item || !store) return [];
@@ -85,7 +92,7 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
       ];
     });
 
-    const benchmarks: BenchmarkView[] = benchmarkRows.map((row) => ({
+    const benchmarks: BenchmarkView[] = demoBenchmarks.map((row) => ({
       id: Number(row.id),
       cityId: Number(row.city_id),
       category: String(row.category) as SpendingCategory,
@@ -98,11 +105,17 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
       isDemo: row.is_demo === true,
     }));
 
-    const cities: CityView[] = cityRows.map((row) => ({
-      id: Number(row.id),
-      name: String(row.name),
-      region: row.region === null ? null : String(row.region),
-    }));
+    const citiesWithData = new Set([
+      ...demoStores.map((row) => Number(row.city_id)),
+      ...demoBenchmarks.map((row) => Number(row.city_id)),
+    ]);
+    const cities: CityView[] = cityRows
+      .filter((row) => citiesWithData.has(Number(row.id)))
+      .map((row) => ({
+        id: Number(row.id),
+        name: String(row.name),
+        region: row.region === null ? null : String(row.region),
+      }));
 
     return { cities, prices, benchmarks };
   } catch {
