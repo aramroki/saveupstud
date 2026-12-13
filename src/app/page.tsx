@@ -1,5 +1,4 @@
 import { AnimatedShinyButton } from "@/components/animated-shiny-button";
-import { MascotTip } from "@/components/mascot-tip";
 import { WordRotate } from "@/components/word-rotate";
 import { getStats } from "@/features/admission/queries";
 import messages from "@/messages/ru.json";
@@ -28,7 +27,6 @@ export default async function Home() {
         {counters}
       </p>
       <p className="text-sm text-muted">{messages.home.phaseNote}</p>
-      <MascotTip />
       <AnimatedShinyButton url="/abiturient" className="w-fit">
         {messages.home.start}
       </AnimatedShinyButton>

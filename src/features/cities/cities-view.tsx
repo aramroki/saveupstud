@@ -52,7 +52,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
   return (
     <div className="flex flex-col gap-6">
       {catalog.cities.length === 0 ? (
-        <EmptyState showMascot title={m.title} description={m.empty} />
+        <EmptyState title={m.title} description={m.empty} />
       ) : (
         <>
           <fieldset className="rounded-lg border border-line bg-surface p-5">
