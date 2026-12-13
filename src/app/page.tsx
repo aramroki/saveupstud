@@ -27,10 +27,7 @@ export default async function Home() {
             </h1>
             <p className="text-xl font-bold">
               {messages.home.heroPrefix}{" "}
-              <WordRotate
-                words={messages.home.heroWords}
-                className="text-accent underline decoration-wavy underline-offset-4"
-              />
+              <WordRotate words={messages.home.heroWords} className="text-accent" />
             </p>
             <p className="text-base leading-relaxed">{messages.home.intro}</p>
             <AnimatedShinyButton url="/abiturient" className="w-fit rounded-full">
