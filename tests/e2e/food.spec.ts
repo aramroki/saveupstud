@@ -10,6 +10,16 @@ test("food planner shows inputs and an honest empty state", async ({ page }) => 
   await expect(page.getByText("Нет рецептов или цен. Загрузите данные.")).toBeVisible();
 });
 
+test("Seivi assistant answers honestly without invented recipes", async ({ page }) => {
+  await page.goto("/food");
+  await page
+    .getByRole("textbox", { name: "Спросить Сейви" })
+    .fill("ужин без мяса на троих на 3 дня, бюджет 15000, один магазин");
+  await page.getByRole("button", { name: "Спросить" }).click();
+  await expect(page.getByText("Пока не могу составить план")).toBeVisible();
+  await expect(page.getByLabel("Людей (1–10)")).toHaveValue("3");
+});
+
 test("food page has no serious accessibility violations", async ({ page }) => {
   await page.goto("/food");
   const results = await new AxeBuilder({ page })

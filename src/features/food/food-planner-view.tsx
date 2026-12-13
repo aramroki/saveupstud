@@ -3,12 +3,14 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
+import { Mascot } from "@/components/mascot";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatKzt } from "@/features/budget/money";
 import { readCityId, writeCityId } from "@/features/budget/storage";
 import type { CityView, PriceView } from "@/features/budget/types";
 import messages from "@/messages/ru.json";
+import { parseAssistantRequest } from "./assistant";
 import { DIET_TAGS, EQUIPMENT_OPTIONS } from "./config";
 import { generatePlan, replaceMeal } from "./planner";
 import type {
@@ -60,6 +62,8 @@ export function FoodPlannerView({
   const [plan, setPlan] = useState<PlanResult | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [assistantText, setAssistantText] = useState("");
+  const [assistantAnswer, setAssistantAnswer] = useState<string | null>(null);
 
   /* eslint-disable react-hooks/set-state-in-effect -- localStorage and URL are external stores; hydrate after mount. */
   useEffect(() => {
@@ -104,6 +108,76 @@ export function FoodPlannerView({
     setPlan(null);
   }
 
+  function askSeivi() {
+    const parsed = parseAssistantRequest(assistantText);
+    if (!parsed.recognized) {
+      setAssistantAnswer(m.assistant.help);
+      return;
+    }
+    const nextForm: Form = {
+      ...form,
+      people: parsed.people !== undefined ? String(parsed.people) : form.people,
+      days: parsed.days !== undefined ? String(parsed.days) : form.days,
+      mealsPerDay: parsed.mealsPerDay !== undefined ? String(parsed.mealsPerDay) : form.mealsPerDay,
+      budgetKzt: parsed.budgetKzt ?? form.budgetKzt,
+      exclusions:
+        parsed.exclusions.length > 0
+          ? [
+              ...form.exclusions
+                .split(",")
+                .map((v) => v.trim())
+                .filter(Boolean),
+              ...parsed.exclusions,
+            ].join(", ")
+          : form.exclusions,
+      mode: parsed.mode ?? form.mode,
+    };
+    const nextDiet = parsed.dietTags.length > 0 ? parsed.dietTags : dietTags;
+    const nextEquipment = parsed.equipment.length > 0 ? parsed.equipment : equipment;
+    setForm(nextForm);
+    setDietTags(nextDiet);
+    setEquipment(nextEquipment);
+
+    if (!hasData) {
+      setPlan(null);
+      setAssistantAnswer(m.assistant.noData);
+      return;
+    }
+
+    const nextInput: PlannerInput = {
+      people: Number(nextForm.people) || 1,
+      days: Number(nextForm.days) || 1,
+      mealsPerDay: Number(nextForm.mealsPerDay) || 2,
+      budgetKzt: nextForm.budgetKzt,
+      dietTags: nextDiet,
+      equipment: nextEquipment,
+      maxPrepMinutes:
+        nextForm.maxPrepMinutes.trim() === "" ? null : Number(nextForm.maxPrepMinutes),
+      exclusions: nextForm.exclusions
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean),
+      mode: nextForm.mode,
+      seed: Number(nextForm.seed) || 1,
+      cityId,
+    };
+    const nextPlan = generatePlan(nextInput, recipes, cityPrices);
+    setPlan(nextPlan);
+    const stores = [...new Set(nextPlan.meals.flatMap((meal) => meal.storeNames))].length;
+    const summary = m.assistant.summary
+      .replace("{total}", formatKzt(nextPlan.totalTiyn))
+      .replace("{people}", String(nextInput.people))
+      .replace("{days}", String(nextInput.days))
+      .replace("{stores}", String(stores));
+    const budgetLine =
+      nextPlan.budgetTiyn === null || nextPlan.budgetTiyn === 0
+        ? ""
+        : nextPlan.withinBudget
+          ? ` ${m.assistant.within}`
+          : ` ${m.assistant.over}`;
+    setAssistantAnswer(`${m.assistant.understood} ${summary}${budgetLine}`);
+  }
+
   function text(): string {
     if (!plan) return "";
     const lines = [
@@ -119,6 +193,35 @@ export function FoodPlannerView({
 
   return (
     <div className="flex flex-col gap-8">
+      <section
+        aria-label={m.assistant.title}
+        className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-center"
+      >
+        <Mascot className="w-24 shrink-0" />
+        <div className="flex flex-1 flex-col gap-3">
+          <Label.Root htmlFor="seivi-question" className="text-sm font-medium">
+            {m.assistant.title}
+          </Label.Root>
+          <div className="flex flex-wrap gap-2">
+            <input
+              id="seivi-question"
+              value={assistantText}
+              placeholder={m.assistant.placeholder}
+              onChange={(event) => setAssistantText(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") askSeivi();
+              }}
+              className="min-h-11 min-w-64 flex-1 rounded-md border border-line bg-bg px-3 py-2 text-base"
+            />
+            <Button onClick={askSeivi}>{m.assistant.ask}</Button>
+          </div>
+          {assistantAnswer && (
+            <p className="text-sm text-muted" role="status">
+              {assistantAnswer}
+            </p>
+          )}
+        </div>
+      </section>
       <div className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="flex flex-col gap-2">
