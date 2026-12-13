@@ -98,6 +98,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
 
       {!city || !hasData ? (
         <EmptyState
+          showMascot
           title={m.city.missing}
           description={catalog.cities.length === 0 ? m.city.empty : m.city.chooseOther}
         />

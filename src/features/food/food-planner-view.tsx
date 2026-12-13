@@ -301,7 +301,7 @@ export function FoodPlannerView({
       </div>
 
       {!hasData ? (
-        <EmptyState title={m.title} description={m.empty} />
+        <EmptyState showMascot title={m.title} description={m.empty} />
       ) : (
         plan && (
           <div className="flex flex-col gap-6">

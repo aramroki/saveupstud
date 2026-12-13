@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Mascot } from "@/components/mascot";
 import messages from "@/messages/ru.json";
 import "./globals.css";
 
@@ -53,7 +54,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             aria-label={messages.nav.mainNavigation}
             className="mx-auto flex max-w-[var(--app-content-width)] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4"
           >
-            <Link href="/" className="font-semibold">
+            <Link href="/" className="flex items-center gap-2 font-semibold">
+              <Mascot className="w-10" />
               {messages.common.appName}
             </Link>
             <ul className="flex flex-wrap gap-4 text-sm">
