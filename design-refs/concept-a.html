@@ -1,40 +1,229 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SaveUpStud — Concept A Teal & Cream</title>
-<style>
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:#e7e5df;display:flex;justify-content:center;padding:24px}
-.phone{width:390px;max-width:100%;background:#fffbf2;border-radius:36px;padding:20px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.25);color:#14342f}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:800}
-.logo{display:flex;gap:8px;align-items:center}.logo b{color:#0f766e;font-size:20px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-weight:800}
-.hero{margin-top:18px;background:linear-gradient(135deg,#0f766e,#14b8a6);border-radius:28px;padding:18px;color:#fff;display:flex;gap:10px;align-items:center}
-.hero h1{font-size:22px;line-height:1.15}.hero p{opacity:.9;font-size:13px;margin-top:6px;line-height:1.4}
-.card{background:#fff;border:1px solid #eadfc8;border-radius:24px;padding:16px;margin-top:16px;box-shadow:0 8px 20px rgba(60,50,20,.06)}
-.card h2{font-size:15px;color:#0f766e}.balance{font-size:34px;font-weight:900;margin:6px 0 2px}
-.sub{color:#6b7a72;font-size:13px}
-.bars{display:flex;gap:10px;align-items:end;height:92px;margin-top:14px}
-.bar{flex:1;border-radius:12px 12px 6px 6px;background:#99f6e4}.bar:nth-child(2){background:#5eead4}.bar:nth-child(3){background:#14b8a6}.bar:nth-child(4){background:#0f766e}.bar:nth-child(5){background:#f59e0b}
-.labels{display:flex;justify-content:space-between;color:#7a8a81;font-size:11px;margin-top:6px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #f1ead9;font-size:14px}
-.row b{color:#14342f}.tag{background:#ccfbf1;color:#115e59;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700}
-.nav{margin-top:16px;background:#14342f;color:#d7f5ee;border-radius:999px;display:flex;justify-content:space-around;padding:12px;font-size:12px}
-.pig{flex:0 0 92px}
-</style></head><body>
-<div class="phone">
-  <div class="top"><div class="logo"><span style="font-size:26px">🐷</span><b>SaveUpStud</b></div><div class="avatar">С</div></div>
-  <div class="hero">
-    <svg class="pig" viewBox="0 0 220 190" aria-hidden="true"><path d="M52 62 L38 30 L78 42 Z" fill="#f9a8d4"/><path d="M168 62 L182 30 L142 42 Z" fill="#f9a8d4"/><ellipse cx="110" cy="108" rx="78" ry="62" fill="#fbcfe8"/><polygon points="110,18 190,48 110,78 30,48" fill="#134e4a"/><circle cx="78" cy="100" r="7" fill="#1f2937"/><circle cx="142" cy="100" r="7" fill="#1f2937"/><ellipse cx="110" cy="124" rx="26" ry="19" fill="#f9a8d4"/><circle cx="178" cy="128" r="22" fill="#fbbf24"/><text x="178" y="137" text-anchor="middle" font-size="24" font-weight="700" fill="#92400e">₸</text></svg>
-    <div><h1>Привет! Я Сейви 👋</h1><p>Подскажу, куда уходят деньги, и соберу рацион под твой бюджет.</p></div>
-  </div>
-  <div class="card"><h2>Остаток на месяц</h2><div class="balance">128 450 ₸</div><div class="sub">Резерв 10% · до конца месяца 19 дней</div>
-    <div class="bars"><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:90%"></div><div class="bar" style="height:65%"></div></div>
-    <div class="labels"><span>Еда</span><span>Жильё</span><span>Транспорт</span><span>Связь</span><span>Прочее</span></div>
-  </div>
-  <div class="card"><h2>Сегодня</h2>
-    <div class="row"><span>Молоко · Magnum <span class="tag">549 ₸</span></span><b>−549</b></div>
-    <div class="row"><span>Проездной <span class="tag">минимум</span></span><b>−9 900</b></div>
-    <div class="row"><span>Совет Сейви</span><b style="color:#0f766e">−320 ₸</b></div>
-  </div>
-  <div class="nav"><span>🏠 Главная</span><span>🎓 ЕНТ</span><span>💰 Бюджет</span><span>🍲 Рацион</span></div>
-</div></body></html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SaveUpStud — Concept A Teal & Cream</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+      }
+      body {
+        background: #e7e5df;
+        display: flex;
+        justify-content: center;
+        padding: 24px;
+      }
+      .phone {
+        width: 390px;
+        max-width: 100%;
+        background: #fffbf2;
+        border-radius: 36px;
+        padding: 20px 18px 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+        color: #14342f;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 800;
+      }
+      .logo {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .logo b {
+        color: #0f766e;
+        font-size: 20px;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #0f766e;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .hero {
+        margin-top: 18px;
+        background: linear-gradient(135deg, #0f766e, #14b8a6);
+        border-radius: 28px;
+        padding: 18px;
+        color: #fff;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 22px;
+        line-height: 1.15;
+      }
+      .hero p {
+        opacity: 0.9;
+        font-size: 13px;
+        margin-top: 6px;
+        line-height: 1.4;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #eadfc8;
+        border-radius: 24px;
+        padding: 16px;
+        margin-top: 16px;
+        box-shadow: 0 8px 20px rgba(60, 50, 20, 0.06);
+      }
+      .card h2 {
+        font-size: 15px;
+        color: #0f766e;
+      }
+      .balance {
+        font-size: 34px;
+        font-weight: 900;
+        margin: 6px 0 2px;
+      }
+      .sub {
+        color: #6b7a72;
+        font-size: 13px;
+      }
+      .bars {
+        display: flex;
+        gap: 10px;
+        align-items: end;
+        height: 92px;
+        margin-top: 14px;
+      }
+      .bar {
+        flex: 1;
+        border-radius: 12px 12px 6px 6px;
+        background: #99f6e4;
+      }
+      .bar:nth-child(2) {
+        background: #5eead4;
+      }
+      .bar:nth-child(3) {
+        background: #14b8a6;
+      }
+      .bar:nth-child(4) {
+        background: #0f766e;
+      }
+      .bar:nth-child(5) {
+        background: #f59e0b;
+      }
+      .labels {
+        display: flex;
+        justify-content: space-between;
+        color: #7a8a81;
+        font-size: 11px;
+        margin-top: 6px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 11px 0;
+        border-top: 1px solid #f1ead9;
+        font-size: 14px;
+      }
+      .row b {
+        color: #14342f;
+      }
+      .tag {
+        background: #ccfbf1;
+        color: #115e59;
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .nav {
+        margin-top: 16px;
+        background: #14342f;
+        color: #d7f5ee;
+        border-radius: 999px;
+        display: flex;
+        justify-content: space-around;
+        padding: 12px;
+        font-size: 12px;
+      }
+      .pig {
+        flex: 0 0 92px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="top">
+        <div class="logo"><span style="font-size: 26px">🐷</span><b>SaveUpStud</b></div>
+        <div class="avatar">С</div>
+      </div>
+      <div class="hero">
+        <svg class="pig" viewBox="0 0 220 190" aria-hidden="true">
+          <path d="M52 62 L38 30 L78 42 Z" fill="#f9a8d4" />
+          <path d="M168 62 L182 30 L142 42 Z" fill="#f9a8d4" />
+          <ellipse cx="110" cy="108" rx="78" ry="62" fill="#fbcfe8" />
+          <polygon points="110,18 190,48 110,78 30,48" fill="#134e4a" />
+          <circle cx="78" cy="100" r="7" fill="#1f2937" />
+          <circle cx="142" cy="100" r="7" fill="#1f2937" />
+          <ellipse cx="110" cy="124" rx="26" ry="19" fill="#f9a8d4" />
+          <circle cx="178" cy="128" r="22" fill="#fbbf24" />
+          <text
+            x="178"
+            y="137"
+            text-anchor="middle"
+            font-size="24"
+            font-weight="700"
+            fill="#92400e"
+          >
+            ₸
+          </text>
+        </svg>
+        <div>
+          <h1>Привет! Я Сейви 👋</h1>
+          <p>Подскажу, куда уходят деньги, и соберу рацион под твой бюджет.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Остаток на месяц</h2>
+        <div class="balance">128 450 ₸</div>
+        <div class="sub">Резерв 10% · до конца месяца 19 дней</div>
+        <div class="bars">
+          <div class="bar" style="height: 45%"></div>
+          <div class="bar" style="height: 70%"></div>
+          <div class="bar" style="height: 55%"></div>
+          <div class="bar" style="height: 90%"></div>
+          <div class="bar" style="height: 65%"></div>
+        </div>
+        <div class="labels">
+          <span>Еда</span><span>Жильё</span><span>Транспорт</span><span>Связь</span
+          ><span>Прочее</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Сегодня</h2>
+        <div class="row">
+          <span>Молоко · Magnum <span class="tag">549 ₸</span></span
+          ><b>−549</b>
+        </div>
+        <div class="row">
+          <span>Проездной <span class="tag">минимум</span></span
+          ><b>−9 900</b>
+        </div>
+        <div class="row"><span>Совет Сейви</span><b style="color: #0f766e">−320 ₸</b></div>
+      </div>
+      <div class="nav">
+        <span>🏠 Главная</span><span>🎓 ЕНТ</span><span>💰 Бюджет</span><span>🍲 Рацион</span>
+      </div>
+    </div>
+  </body>
+</html>

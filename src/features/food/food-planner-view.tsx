@@ -3,6 +3,7 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
+import { AnimatedShinyButton } from "@/components/animated-shiny-button";
 import { Mascot } from "@/components/mascot";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -398,9 +399,9 @@ export function FoodPlannerView({
           })}
         </fieldset>
 
-        <Button onClick={() => setPlan(generatePlan(input, recipes, cityPrices))}>
+        <AnimatedShinyButton onClick={() => setPlan(generatePlan(input, recipes, cityPrices))}>
           {m.generate}
-        </Button>
+        </AnimatedShinyButton>
       </div>
 
       {!hasData ? (
