@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import messages from "@/messages/ru.json";
 import "./globals.css";
+
+// Nonce-based CSP forces a fresh render per request.
+export const instant = false;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -32,7 +36,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Nonce-based CSP requires a fresh render for every request.
+  await connection();
   return (
     <html lang="ru" data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col antialiased">

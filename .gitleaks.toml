@@ -1,0 +1,14 @@
+title = "abiturient-kz secret scanning"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template and generated files contain placeholders only"
+paths = [
+  '''\.env\.example$''',
+  '''pnpm-lock\.yaml$''',
+  '''docs/.*''',
+  '''tests/.*''',
+  '''\.next/.*''',
+]

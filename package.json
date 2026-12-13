@@ -24,6 +24,9 @@
     "data:import:grants": "tsx scripts/import-grants.ts",
     "data:import:prices": "tsx scripts/import-prices.ts",
     "data:import:recipes": "tsx scripts/import-recipes.ts",
+    "secrets:check": "tsx scripts/check-secrets.ts",
+    "audit": "pnpm audit --audit-level=high",
+    "lighthouse": "lhci autorun",
     "db:migrate": "tsx scripts/apply-migrations.ts",
     "db:check": "tsx scripts/check-db-permissions.ts",
     "prepare": "husky"
@@ -49,6 +52,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.17.0",
     "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "24.19.5",
