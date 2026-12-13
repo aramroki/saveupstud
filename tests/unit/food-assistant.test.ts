@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseAssistantRequest } from "../../src/features/food/assistant";
 
-describe("Seivi assistant parser", () => {
+describe("Barik assistant parser", () => {
   it("understands people, days, budget and store mode", () => {
     const parsed = parseAssistantRequest(
       "ужин без мяса на двоих на 3 дня, бюджет 15000, один магазин",

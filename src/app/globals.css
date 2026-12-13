@@ -170,23 +170,19 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .shiny-cta,
-  .shiny-cta::before,
-  .shiny-cta::after,
   .shiny-cta-link,
-  .shiny-cta-link::before,
-  .shiny-cta-link::after {
-    animation:
-      gradient-angle linear infinite,
-      shimmer linear infinite reverse paused;
-    animation-duration: 3s, 7.5s;
-    animation-composition: add;
+  .shiny-cta::before,
+  .shiny-cta-link::before {
+    animation: gradient-angle 3s linear infinite;
   }
 
-  .shiny-cta:is(:hover, :focus-visible),
-  .shiny-cta-link:is(:hover, :focus-visible),
-  .shiny-cta:is(:hover, :focus-visible)::before,
+  .shiny-cta::after,
+  .shiny-cta-link::after {
+    animation: shimmer 7.5s linear infinite reverse;
+    animation-play-state: paused;
+  }
+
   .shiny-cta:is(:hover, :focus-visible)::after,
-  .shiny-cta-link:is(:hover, :focus-visible)::before,
   .shiny-cta-link:is(:hover, :focus-visible)::after {
     animation-play-state: running;
   }
@@ -216,6 +212,217 @@
   }
   50% {
     scale: 1.2;
+  }
+}
+
+/* Barik mascot poses. All motion is disabled under reduced-motion below. */
+.mascot {
+  overflow: visible;
+}
+
+.mascot .mascot-tail,
+.mascot .mascot-arm,
+.mascot .mascot-coin,
+.mascot .mascot-head,
+.mascot .mascot-cap,
+.mascot .mascot-eyes,
+.mascot .mascot-sparkle {
+  transform-box: fill-box;
+}
+
+.mascot .mascot-tail {
+  transform-origin: 15% 85%;
+}
+
+.mascot .mascot-arm {
+  transform-origin: 15% 20%;
+}
+
+.mascot .mascot-coin {
+  transform-origin: center;
+}
+
+.mascot .mascot-head {
+  transform-origin: 50% 75%;
+}
+
+.mascot .mascot-cap {
+  transform-origin: center;
+}
+
+.mascot .mascot-eyes {
+  transform-origin: center;
+}
+
+.mascot .mascot-sparkle {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot {
+    animation: mascot-bob 2.8s ease-in-out infinite;
+  }
+
+  .mascot .mascot-eyes {
+    animation: mascot-blink 4.6s ease-in-out infinite;
+  }
+
+  .mascot-pose-wave .mascot-arm {
+    animation: mascot-wave 1.5s ease-in-out infinite;
+  }
+
+  .mascot-pose-wave .mascot-tail {
+    animation: mascot-tail-sway 2.4s ease-in-out infinite;
+  }
+
+  .mascot-pose-read .mascot-head {
+    animation: mascot-head-read 2.2s ease-in-out infinite;
+  }
+
+  .mascot-pose-read .mascot-cap {
+    animation: mascot-bob 2.2s ease-in-out infinite;
+  }
+
+  .mascot-pose-coin {
+    animation: mascot-jump 1.15s ease-in-out infinite;
+  }
+
+  .mascot-pose-coin .mascot-coin {
+    animation: mascot-coin-bounce 1.15s ease-in-out infinite;
+  }
+
+  .mascot-pose-look .mascot-head {
+    animation: mascot-head-look 3s ease-in-out infinite;
+  }
+
+  .mascot-pose-look .mascot-tail {
+    animation: mascot-tail-sway 1.5s ease-in-out infinite;
+  }
+
+  .mascot-pose-sparkle .mascot-sparkle-a {
+    animation: mascot-twinkle 1.4s ease-in-out infinite;
+  }
+
+  .mascot-pose-sparkle .mascot-sparkle-b {
+    animation: mascot-twinkle 1.4s ease-in-out 0.35s infinite;
+  }
+
+  .mascot-pose-sparkle .mascot-sparkle-c {
+    animation: mascot-twinkle 1.4s ease-in-out 0.7s infinite;
+  }
+
+  .mascot-pose-sparkle .mascot-tail {
+    animation: mascot-tail-sway 2s ease-in-out infinite;
+  }
+
+  .mascot-pose-sleepy {
+    animation: mascot-sleepy 4s ease-in-out infinite;
+  }
+}
+
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mascot-jump {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-11px) rotate(-2deg);
+  }
+  65% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes mascot-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes mascot-tail-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes mascot-head-read {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(7deg) translateY(2px);
+  }
+}
+
+@keyframes mascot-head-look {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes mascot-coin-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-8px) rotate(-8deg);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mascot-twinkle {
+  0%,
+  100% {
+    transform: scale(0.65) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.2) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+@keyframes mascot-sleepy {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(3px);
   }
 }
 

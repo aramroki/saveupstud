@@ -6,7 +6,8 @@ test("home shows SaveUpStud branding and mascot tips", async ({ page }) => {
   await expect(page.getByText("Всё про")).toBeVisible();
   await expect(page.getByText("баллы ЕНТ")).toBeVisible();
   await expect(page.getByRole("link", { name: "Начать подбор" })).toHaveClass(/shiny-cta-link/);
-  await expect(page.getByRole("img", { name: "Сейв" }).first()).toBeVisible();
+  await expect(page.getByRole("img", { name: "Барик" }).first()).toBeVisible();
+  await expect(page.locator(".mascot-pose-wave").first()).toBeVisible();
 
   const tip = page.locator("[aria-live='polite']").first();
   const first = await tip.textContent();
