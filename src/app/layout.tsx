@@ -37,6 +37,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <Link href="/budget">{messages.nav.budget}</Link>
               </li>
               <li>
+                <Link href="/food">{messages.nav.food}</Link>
+              </li>
+              <li>
                 <Link href="/favorites">{messages.nav.favorites}</Link>
               </li>
               <li>

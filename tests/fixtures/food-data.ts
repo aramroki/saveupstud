@@ -1,0 +1,131 @@
+import type { PriceView } from "../../src/features/budget/types";
+import type { PlannerInput, Recipe } from "../../src/features/food/types";
+
+export const recipes: Recipe[] = [
+  {
+    id: 1,
+    name: "Каша",
+    mealType: "breakfast",
+    dietTags: ["вегетарианское"],
+    equipment: ["плита"],
+    prepMinutes: 15,
+    ingredients: [{ itemId: 1, itemName: "Крупа", qtyPerServing: 0.1, unit: "кг" }],
+  },
+  {
+    id: 2,
+    name: "Бутерброд",
+    mealType: "breakfast",
+    dietTags: ["вегетарианское", "без мяса"],
+    equipment: ["чайник", "микроволновка"],
+    prepMinutes: 5,
+    ingredients: [{ itemId: 2, itemName: "Хлеб", qtyPerServing: 2, unit: "шт" }],
+  },
+  {
+    id: 3,
+    name: "Суп",
+    mealType: "lunch",
+    dietTags: ["вегетарианское", "без мяса"],
+    equipment: ["плита"],
+    prepMinutes: 30,
+    ingredients: [{ itemId: 3, itemName: "Овощи", qtyPerServing: 0.3, unit: "кг" }],
+  },
+  {
+    id: 4,
+    name: "Ужин",
+    mealType: "dinner",
+    dietTags: ["халяль"],
+    equipment: ["плита"],
+    prepMinutes: 20,
+    ingredients: [{ itemId: 1, itemName: "Крупа", qtyPerServing: 0.2, unit: "кг" }],
+  },
+  {
+    id: 5,
+    name: "Перекус",
+    mealType: "snack",
+    dietTags: ["вегетарианское", "без мяса", "халяль"],
+    equipment: ["чайник"],
+    prepMinutes: 3,
+    ingredients: [{ itemId: 2, itemName: "Хлеб", qtyPerServing: 1, unit: "шт" }],
+  },
+];
+
+const base = {
+  category: "food" as const,
+  storeCityId: 1,
+  priceDate: "2026-12-01",
+  sourceLabel: "fixture",
+  sourceUrl: null,
+  isDemo: false,
+};
+
+export const prices: PriceView[] = [
+  {
+    itemId: 1,
+    itemName: "Крупа",
+    unit: "кг",
+    storeId: 1,
+    storeName: "Дорогой",
+    priceKzt: "1000",
+    ...base,
+  },
+  {
+    itemId: 1,
+    itemName: "Крупа",
+    unit: "кг",
+    storeId: 2,
+    storeName: "Дешёвый",
+    priceKzt: "800",
+    ...base,
+  },
+  {
+    itemId: 2,
+    itemName: "Хлеб",
+    unit: "шт",
+    storeId: 1,
+    storeName: "Дорогой",
+    priceKzt: "300",
+    ...base,
+  },
+  {
+    itemId: 2,
+    itemName: "Хлеб",
+    unit: "шт",
+    storeId: 2,
+    storeName: "Дешёвый",
+    priceKzt: "200",
+    ...base,
+  },
+  {
+    itemId: 3,
+    itemName: "Овощи",
+    unit: "кг",
+    storeId: 1,
+    storeName: "Дорогой",
+    priceKzt: "500",
+    ...base,
+  },
+  {
+    itemId: 3,
+    itemName: "Овощи",
+    unit: "кг",
+    storeId: 2,
+    storeName: "Дешёвый",
+    priceKzt: "400",
+    ...base,
+  },
+];
+
+export const input = (overrides: Partial<PlannerInput> = {}): PlannerInput => ({
+  people: 2,
+  days: 3,
+  mealsPerDay: 3,
+  budgetKzt: "",
+  dietTags: [],
+  equipment: [],
+  maxPrepMinutes: null,
+  exclusions: [],
+  mode: "one-store",
+  seed: 1,
+  cityId: 1,
+  ...overrides,
+});
