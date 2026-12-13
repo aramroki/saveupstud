@@ -23,6 +23,8 @@
   --app-color-warning: #b45309;
   --app-color-shiny: #06b6d4;
   --app-color-shiny-subtle: #0891b2;
+  --app-color-shiny-bg: #161616;
+  --app-color-shiny-fg: #ffffff;
 
   --app-color-pastel-pink: #f8dcd9;
   --app-color-pastel-green: #e4f2c4;
@@ -54,6 +56,8 @@
     --app-color-warning: #fbbf24;
     --app-color-shiny: #67e8f9;
     --app-color-shiny-subtle: #06b6d4;
+    --app-color-shiny-bg: #a3e635;
+    --app-color-shiny-fg: #161616;
 
     --app-color-pastel-pink: #3a2a2e;
     --app-color-pastel-green: #26312b;

@@ -46,9 +46,9 @@
 @layer components {
   .shiny-cta,
   .shiny-cta-link {
-    --shiny-cta-bg: var(--app-color-bg);
-    --shiny-cta-bg-subtle: var(--app-color-surface);
-    --shiny-cta-fg: var(--app-color-text);
+    --shiny-cta-bg: var(--app-color-shiny-bg);
+    --shiny-cta-bg-subtle: var(--app-color-shiny-subtle);
+    --shiny-cta-fg: var(--app-color-shiny-fg);
     --duration: 3s;
     --shadow-size: 2px;
     --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
@@ -63,7 +63,7 @@
     line-height: 1.2;
     font-weight: 500;
     border: 1px solid transparent;
-    border-radius: 0.5rem;
+    border-radius: 999px;
     color: var(--shiny-cta-fg);
     background:
       linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
