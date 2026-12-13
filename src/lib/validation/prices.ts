@@ -36,6 +36,6 @@ export function priceRowSchema(now: Date = new Date()) {
 
 export type PriceRow = z.infer<ReturnType<typeof priceRowSchema>>;
 
-export function priceKey(row: Pick<PriceRow, "item" | "store" | "date">): string {
-  return [row.item, row.store, row.date].join("|");
+export function priceKey(row: Pick<PriceRow, "city" | "item" | "store" | "date">): string {
+  return [row.city, row.item, row.store, row.date].join("|");
 }
