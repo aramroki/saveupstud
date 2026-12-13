@@ -37,10 +37,10 @@ describe("database permissions", () => {
 
   it("revokes all write privileges from anon and authenticated", () => {
     expect(rlsSql).toContain(
-      "revoke insert, update, delete, truncate on all tables in schema public from anon, authenticated",
+      "revoke all privileges on all tables in schema public from anon, authenticated",
     );
     expect(rlsSql).toContain(
-      "alter default privileges in schema public revoke insert, update, delete, truncate on tables from anon, authenticated",
+      "alter default privileges in schema public revoke all on tables from anon, authenticated",
     );
   });
 

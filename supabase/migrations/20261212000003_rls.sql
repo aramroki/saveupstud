@@ -46,8 +46,12 @@ alter table recipe_items enable row level security;
 drop policy if exists "public_select_recipe_items" on recipe_items;
 create policy "public_select_recipe_items" on recipe_items for select to anon, authenticated using (true);
 
+revoke all privileges on all tables in schema public from anon, authenticated;
 grant select on all tables in schema public to anon, authenticated;
-revoke insert, update, delete, truncate on all tables in schema public from anon, authenticated;
 
+alter default privileges in schema public revoke all on tables from anon, authenticated;
 alter default privileges in schema public grant select on tables to anon, authenticated;
-alter default privileges in schema public revoke insert, update, delete, truncate on tables from anon, authenticated;
+
+-- The service role bypasses RLS and is the only writer used by local scripts.
+grant select, insert, update, delete on all tables in schema public to service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to service_role;

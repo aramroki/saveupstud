@@ -41,14 +41,16 @@ async function main(): Promise<void> {
       }
     }
 
-    const policies = await client.query<{ tablename: string; roles: string[] }>(
+    const policies = await client.query<{ tablename: string; roles: string[] | string }>(
       `select tablename, roles from pg_policies
        where schemaname = 'public' and cmd = 'SELECT'`,
     );
     for (const table of tables) {
       const roles = policies.rows
         .filter((row) => row.tablename === table)
-        .flatMap((row) => row.roles);
+        .flatMap((row) =>
+          Array.isArray(row.roles) ? row.roles : String(row.roles).replace(/[{}]/g, "").split(","),
+        );
       if (!roles.includes("anon") || !roles.includes("authenticated")) {
         violations.push(`Missing SELECT policy for anon/authenticated on ${table}`);
       }

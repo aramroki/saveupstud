@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("submits ENT scores and shows an honest empty state", async ({ page }) => {
+test("submits ENT scores and shows results or an honest empty state", async ({ page }) => {
   await page.goto("/abiturient");
   await page.getByLabel("История Казахстана (0–20)").fill("20");
   await page.getByLabel("Математическая грамотность (0–10)").fill("10");
@@ -16,7 +16,9 @@ test("submits ENT scores and shows an honest empty state", async ({ page }) => {
       "Ориентир по итогам 2026 года, не гарантия поступления. Правила приёма меняются, вузы могут устанавливать свои пороги.",
     ),
   ).toBeVisible();
-  await expect(page.getByText("Данные не загружены", { exact: false })).toBeVisible();
+  const loaded = page.getByText("Выше", { exact: true }).first();
+  const empty = page.getByText("Данные не загружены", { exact: false });
+  await expect(loaded.or(empty).first()).toBeVisible();
 });
 
 test("key pages have no serious accessibility violations", async ({ page }) => {

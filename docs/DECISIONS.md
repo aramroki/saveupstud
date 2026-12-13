@@ -51,6 +51,9 @@
 1. **Формат ключей** → поддерживаются новые ключи Supabase (`sb_publishable_...`, `sb_secret_...`) с fallback на legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` → по состоянию на 2026 год legacy-ключи объявлены устаревшими и будут отключены в early 2027.
 2. **Подключение для скриптов** → рекомендуется Session pooler (IPv4, порт 5432) → бесплатные проекты имеют только IPv6 для прямого подключения; пулер доступен по IPv4 с любого домашнего интернета.
 3. **Применение миграций** → `pnpm db:migrate` выполняет SQL-файлы по порядку через `pg` → не требует Supabase CLI и ручного копирования в SQL Editor.
+4. **Права service_role** → явно выданы `select, insert, update, delete` на все таблицы и default privileges → в новом проекте у service_role не было SELECT/INSERT, импорт падал с `permission denied`; RLS эту роль не ограничивает.
+5. **Права anon/authenticated** → `revoke all privileges` + `grant select` вместо точечного revoke только write-прав → у публичных ролей оставались REFERENCES/TRIGGER, что нарушало проверку «только SELECT».
+6. **`pg_policies.roles`** → в `db:check` роль парсятся и из массива, и из строки `{anon,authenticated}` → драйвер `pg` вернул массив как строку, из-за чего проверка ложно падала.
 
 ## Фаза 3 и затем
 
