@@ -4,17 +4,38 @@ import type { ReactNode } from "react";
 import messages from "@/messages/ru.json";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: messages.meta.title,
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: messages.meta.title,
+    template: `%s — ${messages.common.appName}`,
+  },
   description: messages.meta.description,
   applicationName: messages.common.appName,
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icon.svg" },
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    siteName: messages.common.appName,
+    title: messages.meta.title,
+    description: messages.meta.description,
+    url: siteUrl,
+  },
+  twitter: {
+    card: "summary",
+    title: messages.meta.title,
+    description: messages.meta.description,
+  },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" data-scroll-behavior="smooth">
-      <body className="min-h-screen antialiased">
+      <body className="flex min-h-screen flex-col antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-4 focus:py-2"
@@ -40,6 +61,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <Link href="/food">{messages.nav.food}</Link>
               </li>
               <li>
+                <Link href="/cities">{messages.nav.cities}</Link>
+              </li>
+              <li>
                 <Link href="/favorites">{messages.nav.favorites}</Link>
               </li>
               <li>
@@ -48,7 +72,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </ul>
           </nav>
         </header>
-        {children}
+        <div className="flex-1">{children}</div>
+        <footer className="border-t border-line">
+          <div className="mx-auto flex max-w-[var(--app-content-width)] flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">
+            <Link href="/about">{messages.nav.about}</Link>
+            <Link href="/privacy">{messages.privacy.title}</Link>
+            <Link href="/disclaimer">{messages.disclaimer.title}</Link>
+            <a href={`mailto:${messages.common.contact}`}>{messages.common.contact}</a>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -84,7 +84,20 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((error: unknown) => {
+async function run(): Promise<void> {
+  // The shared pooler can drop an idle TLS connection; retry briefly.
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      await main();
+      return;
+    } catch (error) {
+      if (attempt === 2) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+  }
+}
+
+run().catch((error: unknown) => {
   console.error(error);
   process.exit(1);
 });

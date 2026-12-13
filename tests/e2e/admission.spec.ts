@@ -29,6 +29,11 @@ test("key pages have no serious accessibility violations", async ({ page }) => {
     "/budget",
     "/budget/food",
     "/food",
+    "/cities",
+    "/about",
+    "/privacy",
+    "/disclaimer",
+    "/no-such-page",
     "/favorites",
     "/compare",
   ]) {
