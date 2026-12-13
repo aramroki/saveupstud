@@ -29,7 +29,13 @@ export function FavoritesView() {
 
   if (!loaded) return <p>{messages.common.loading}</p>;
   if (favorites.length === 0) {
-    return <EmptyState title={messages.favorites.title} description={messages.favorites.empty} />;
+    return (
+      <EmptyState
+        showMascot
+        title={messages.favorites.title}
+        description={messages.favorites.empty}
+      />
+    );
   }
 
   return (

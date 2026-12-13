@@ -161,6 +161,11 @@
   .shiny-cta-link:is(:hover, :focus-visible) span::before {
     opacity: 1;
   }
+
+  .card-brutal {
+    border: 2px solid var(--app-color-line);
+    box-shadow: var(--app-shadow-card);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
