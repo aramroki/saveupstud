@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  tone?: "above" | "near" | "below" | "neutral";
+  tone?: "above" | "near" | "below" | "neutral" | "success" | "warning";
 };
 
 const tones = {
@@ -9,6 +9,8 @@ const tones = {
   near: "bg-warning/15 text-warning",
   below: "bg-danger/15 text-danger",
   neutral: "bg-surface text-muted",
+  success: "bg-success/15 text-success",
+  warning: "bg-warning/15 text-warning",
 };
 
 export function Badge({ tone = "neutral", className = "", ...props }: BadgeProps) {

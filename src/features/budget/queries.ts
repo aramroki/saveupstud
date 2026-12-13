@@ -1,0 +1,111 @@
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAnonClient } from "@/lib/db/client";
+import type { SpendingCategory } from "./types";
+import type { BenchmarkView, BudgetCatalog, CityView, PriceView } from "./types";
+
+type Row = Record<string, unknown>;
+
+async function fetchAll(client: SupabaseClient, table: string, columns: string): Promise<Row[]> {
+  const pageSize = 1000;
+  const rows: Row[] = [];
+  let start = 0;
+  for (;;) {
+    const { data, error } = await client
+      .from(table)
+      .select(columns)
+      .range(start, start + pageSize - 1);
+    if (error) throw new Error(`Cannot read ${table}: ${error.message}`);
+    const batch = (data ?? []) as unknown as Row[];
+    rows.push(...batch);
+    if (batch.length < pageSize) return rows;
+    start += pageSize;
+  }
+}
+
+const emptyCatalog: BudgetCatalog = { cities: [], prices: [], benchmarks: [] };
+
+export async function getBudgetCatalog(): Promise<BudgetCatalog> {
+  const client = getAnonClient();
+  if (!client) return emptyCatalog;
+
+  try {
+    const [cityRows, storeRows, itemRows, priceRows, benchmarkRows] = await Promise.all([
+      fetchAll(client, "cities", "id,name,region"),
+      fetchAll(client, "stores", "id,city_id,name,category,is_demo"),
+      fetchAll(client, "items", "id,name,category,unit,is_demo"),
+      fetchAll(
+        client,
+        "latest_prices",
+        "item_id,store_id,price_kzt,price_date,source_label,source_url,is_demo",
+      ),
+      fetchAll(
+        client,
+        "benchmarks",
+        "id,city_id,category,name,unit,value_kzt,price_date,source_label,source_url,is_demo",
+      ),
+    ]);
+
+    const stores = new Map(
+      storeRows.map((row) => [
+        Number(row.id),
+        { cityId: Number(row.city_id), name: String(row.name) },
+      ]),
+    );
+    const items = new Map(
+      itemRows.map((row) => [
+        Number(row.id),
+        {
+          name: String(row.name),
+          category: String(row.category) as SpendingCategory,
+          unit: String(row.unit),
+        },
+      ]),
+    );
+
+    const prices: PriceView[] = priceRows.flatMap((row) => {
+      const item = items.get(Number(row.item_id));
+      const store = stores.get(Number(row.store_id));
+      if (!item || !store) return [];
+      return [
+        {
+          itemId: Number(row.item_id),
+          itemName: item.name,
+          category: item.category,
+          unit: item.unit,
+          storeId: Number(row.store_id),
+          storeName: store.name,
+          storeCityId: store.cityId,
+          priceKzt: String(row.price_kzt),
+          priceDate: String(row.price_date),
+          sourceLabel: String(row.source_label),
+          sourceUrl: row.source_url === null ? null : String(row.source_url),
+          isDemo: row.is_demo === true,
+        },
+      ];
+    });
+
+    const benchmarks: BenchmarkView[] = benchmarkRows.map((row) => ({
+      id: Number(row.id),
+      cityId: Number(row.city_id),
+      category: String(row.category) as SpendingCategory,
+      name: String(row.name),
+      unit: String(row.unit),
+      valueKzt: String(row.value_kzt),
+      priceDate: String(row.price_date),
+      sourceLabel: String(row.source_label),
+      sourceUrl: row.source_url === null ? null : String(row.source_url),
+      isDemo: row.is_demo === true,
+    }));
+
+    const cities: CityView[] = cityRows.map((row) => ({
+      id: Number(row.id),
+      name: String(row.name),
+      region: row.region === null ? null : String(row.region),
+    }));
+
+    return { cities, prices, benchmarks };
+  } catch {
+    return emptyCatalog;
+  }
+}

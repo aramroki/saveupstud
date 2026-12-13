@@ -22,7 +22,15 @@ test("submits ENT scores and shows results or an honest empty state", async ({ p
 });
 
 test("key pages have no serious accessibility violations", async ({ page }) => {
-  for (const path of ["/", "/abiturient", "/abiturient/results", "/favorites", "/compare"]) {
+  for (const path of [
+    "/",
+    "/abiturient",
+    "/abiturient/results",
+    "/budget",
+    "/budget/food",
+    "/favorites",
+    "/compare",
+  ]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
