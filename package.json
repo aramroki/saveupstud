@@ -25,6 +25,7 @@
     "data:import:prices": "tsx scripts/import-prices.ts",
     "data:import:recipes": "tsx scripts/import-recipes.ts",
     "data:seed-demo": "tsx scripts/seed-demo.ts",
+    "prices:collect": "tsx scripts/collect-magnum-prices.ts",
     "data:import:benchmarks": "tsx scripts/import-benchmarks.ts",
     "secrets:check": "tsx scripts/check-secrets.ts",
     "audit": "pnpm audit --audit-level=high",
