@@ -3,6 +3,10 @@ export function getSiteUrl(): string {
   if (configured && !configured.includes("localhost")) {
     return configured.replace(/\/$/, "");
   }
+  const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (productionUrl) {
+    return `https://${productionUrl}`;
+  }
   const vercelUrl = process.env.VERCEL_URL;
   if (vercelUrl) {
     return `https://${vercelUrl}`;
