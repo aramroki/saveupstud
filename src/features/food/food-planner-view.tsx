@@ -3,8 +3,6 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
-import { AnimatedShinyButton } from "@/components/animated-shiny-button";
-import { Mascot } from "@/components/mascot";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatKzt } from "@/features/budget/money";
@@ -198,7 +196,6 @@ export function FoodPlannerView({
         aria-label={m.assistant.title}
         className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-center"
       >
-        <Mascot className="w-24 shrink-0" />
         <div className="flex flex-1 flex-col gap-3">
           <Label.Root htmlFor="assistant-question" className="text-sm font-medium">
             {m.assistant.title}
@@ -399,13 +396,13 @@ export function FoodPlannerView({
           })}
         </fieldset>
 
-        <AnimatedShinyButton onClick={() => setPlan(generatePlan(input, recipes, cityPrices))}>
+        <Button onClick={() => setPlan(generatePlan(input, recipes, cityPrices))}>
           {m.generate}
-        </AnimatedShinyButton>
+        </Button>
       </div>
 
       {!hasData ? (
-        <EmptyState showMascot title={m.title} description={m.empty} />
+        <EmptyState title={m.title} description={m.empty} />
       ) : (
         plan && (
           <div className="flex flex-col gap-6">
