@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getSitemapCodes } from "@/features/admission/queries";
+import { getSiteUrl } from "@/lib/site-url";
 
 const routes = [
   "/",
@@ -15,7 +16,7 @@ const routes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const { gops, universities } = await getSitemapCodes();
 
   return [

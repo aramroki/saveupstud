@@ -5,12 +5,13 @@ import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { getServerLang, getServerMessages } from "@/lib/i18n-server";
 import { LangProvider } from "@/lib/i18n-client";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 // Nonce-based CSP forces a fresh render per request.
 export const instant = false;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export async function generateMetadata(): Promise<Metadata> {
   const messages = await getServerMessages();
