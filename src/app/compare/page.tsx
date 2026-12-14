@@ -1,7 +1,8 @@
 import { CompareView } from "@/features/favorites/compare-view";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
-export default function ComparePage() {
+export default async function ComparePage() {
+  const messages = await getServerMessages();
   return (
     <main id="main" className="mx-auto w-full max-w-3xl px-6 py-10">
       <h1 className="text-2xl font-semibold">{messages.compare.title}</h1>

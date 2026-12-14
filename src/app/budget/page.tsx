@@ -1,9 +1,10 @@
 import { BudgetView } from "@/features/budget/budget-view";
 import { getDemoCatalog } from "@/features/budget/demo";
 import { getBudgetCatalog } from "@/features/budget/queries";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
 export default async function BudgetPage() {
+  const messages = await getServerMessages();
   let catalog = await getBudgetCatalog();
   if (catalog.cities.length === 0 && process.env.NEXT_PUBLIC_SHOW_DEMO === "true") {
     catalog = getDemoCatalog();

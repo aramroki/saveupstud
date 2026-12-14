@@ -1,9 +1,10 @@
 import { FoodPlannerView } from "@/features/food/food-planner-view";
 import { getFoodDemo } from "@/features/food/demo";
 import { getFoodCatalog } from "@/features/food/queries";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
 export default async function FoodPage() {
+  const messages = await getServerMessages();
   let catalog = await getFoodCatalog();
   if (catalog.recipes.length === 0 && process.env.NEXT_PUBLIC_SHOW_DEMO === "true") {
     catalog = getFoodDemo();

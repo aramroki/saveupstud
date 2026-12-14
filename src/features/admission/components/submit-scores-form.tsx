@@ -3,9 +3,9 @@
 import * as Label from "@radix-ui/react-label";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { Button } from "@/components/ui/button";
 import { ENT_MAX_TOTAL, ENT_SUBJECTS, entScoresSchema, type EntScores } from "@/lib/config/ent";
-import messages from "@/messages/ru.json";
 
 const keys = Object.keys(ENT_SUBJECTS) as (keyof EntScores)[];
 type Draft = Record<keyof EntScores, string>;
@@ -18,6 +18,7 @@ const emptyDraft: Draft = {
 };
 
 export function SubmitScoresForm() {
+  const messages = useMessages();
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [error, setError] = useState<string | null>(null);

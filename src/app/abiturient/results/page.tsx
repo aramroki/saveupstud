@@ -5,7 +5,7 @@ import { ResultList } from "@/features/admission/components/result-list";
 import { totalScore } from "@/lib/config/ent";
 import { getUniversities, searchAdmissionPage } from "@/features/admission/queries";
 import { parseSearchParams } from "@/features/admission/schema";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
 type SearchParamsInput = Record<string, string | string[] | undefined>;
 
@@ -14,6 +14,7 @@ export default async function ResultsPage({
 }: {
   searchParams: Promise<SearchParamsInput>;
 }) {
+  const messages = await getServerMessages();
   const params = parseSearchParams(await searchParams);
   if (!params) {
     return (

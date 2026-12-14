@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { getServerMessages } from "@/lib/i18n-server";
 import { Badge } from "@/components/ui/badge";
 import type { AdmissionRow } from "@/lib/db/types";
-import messages from "@/messages/ru.json";
 import { labelFor, deltaText, type Label } from "../logic";
 import type { SearchParams } from "../schema";
 import { resultsHref } from "../urls";
 import { RowActions } from "./row-actions";
 
-export function ResultList({
+export async function ResultList({
   rows,
   total,
   params,
@@ -18,6 +18,7 @@ export function ResultList({
   params: SearchParams;
   nextCursor: string | null;
 }) {
+  const messages = await getServerMessages();
   const m = messages.admission.results;
 
   return (

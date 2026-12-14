@@ -3,12 +3,12 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatKzt } from "@/features/budget/money";
 import { readCityId, writeCityId } from "@/features/budget/storage";
 import type { CityView, PriceView } from "@/features/budget/types";
-import messages from "@/messages/ru.json";
 import { parseAssistantRequest } from "./assistant";
 import { DIET_TAGS, EQUIPMENT_OPTIONS } from "./config";
 import { generatePlan, replaceMeal } from "./planner";
@@ -21,7 +21,18 @@ import type {
   StoreMode,
 } from "./types";
 
-const m = messages.food;
+const DIET_LABEL_KEYS = {
+  "без мяса": "noMeat",
+  вегетарианское: "vegetarian",
+  "без молочного": "dairyFree",
+  халяль: "halal",
+} as const;
+
+const EQUIPMENT_LABEL_KEYS = {
+  плита: "stove",
+  чайник: "kettle",
+  микроволновка: "microwave",
+} as const;
 
 type Form = {
   people: string;
@@ -54,6 +65,8 @@ export function FoodPlannerView({
   prices: PriceView[];
   cities: CityView[];
 }) {
+  const messages = useMessages();
+  const m = messages.food;
   const [form, setForm] = useState<Form>(initialForm);
   const [dietTags, setDietTags] = useState<DietTag[]>([]);
   const [equipment, setEquipment] = useState<EquipmentOption[]>([]);
@@ -365,7 +378,7 @@ export function FoodPlannerView({
                   </Checkbox.Indicator>
                 </Checkbox.Root>
                 <Label.Root htmlFor={id} className="text-sm">
-                  {tag}
+                  {messages.food.dietLabels[DIET_LABEL_KEYS[tag]]}
                 </Label.Root>
               </span>
             );
@@ -389,7 +402,7 @@ export function FoodPlannerView({
                   </Checkbox.Indicator>
                 </Checkbox.Root>
                 <Label.Root htmlFor={id} className="text-sm">
-                  {tool}
+                  {messages.food.equipmentLabels[EQUIPMENT_LABEL_KEYS[tool]]}
                 </Label.Root>
               </span>
             );

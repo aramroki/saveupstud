@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
-export const metadata: Metadata = {
-  title: messages.disclaimer.title,
-  description: messages.disclaimer.p1,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return {
+    title: messages.disclaimer.title,
+    description: messages.disclaimer.p1,
+  };
+}
 
-export default function DisclaimerPage() {
+export default async function DisclaimerPage() {
+  const messages = await getServerMessages();
   return (
     <main id="main" className="mx-auto w-full max-w-3xl px-6 py-10">
       <h1 className="text-2xl font-semibold">{messages.disclaimer.title}</h1>

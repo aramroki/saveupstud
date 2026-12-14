@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import { CategoryView } from "@/features/budget/category-view";
-import { CATEGORY_LABELS } from "@/features/budget/config";
+import { getServerMessages } from "@/lib/i18n-server";
 import { getDemoCatalog } from "@/features/budget/demo";
 import { getBudgetCatalog } from "@/features/budget/queries";
 import { BUDGET_CATEGORIES } from "@/features/budget/config";
 import type { SpendingCategory } from "@/features/budget/types";
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
+  const messages = await getServerMessages();
   const { category } = await params;
   if (!BUDGET_CATEGORIES.includes(category as SpendingCategory)) notFound();
 
@@ -17,7 +18,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
   return (
     <main id="main" className="mx-auto w-full max-w-[var(--app-content-width)] px-6 py-10">
-      <h1 className="text-2xl font-semibold">{CATEGORY_LABELS[category as SpendingCategory]}</h1>
+      <h1 className="text-2xl font-semibold">
+        {messages.budget.categories.labels[category as SpendingCategory]}
+      </h1>
       <div className="mt-8">
         <CategoryView category={category as SpendingCategory} catalog={catalog} />
       </div>

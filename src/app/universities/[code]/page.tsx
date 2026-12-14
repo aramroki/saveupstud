@@ -2,9 +2,10 @@ import Link from "next/link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Disclaimer } from "@/features/admission/components/disclaimer";
 import { getUniversityRows } from "@/features/admission/queries";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
 export default async function UniversityPage({ params }: { params: Promise<{ code: string }> }) {
+  const messages = await getServerMessages();
   const { code } = await params;
   const { rows, error } = await getUniversityRows(code);
   const title = rows[0]?.university_name ?? code;

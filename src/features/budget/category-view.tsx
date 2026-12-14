@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import messages from "@/messages/ru.json";
-import { CATEGORY_LABELS, STALE_PRICE_DAYS } from "./config";
+import { STALE_PRICE_DAYS } from "./config";
 import { formatKzt, kztToTiyn } from "./money";
 import { addToBasket, readCityId } from "./storage";
 import type { BasketPeriod, BudgetCatalog, SpendingCategory } from "./types";
-
-const m = messages.budget;
 
 type Row = {
   key: string;
@@ -33,6 +31,8 @@ export function CategoryView({
   category: SpendingCategory;
   catalog: BudgetCatalog;
 }) {
+  const messages = useMessages();
+  const m = messages.budget;
   const [cityId, setCityId] = useState<number | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [quantity, setQuantity] = useState<Record<string, string>>({});
@@ -99,14 +99,14 @@ export function CategoryView({
     .at(-1);
 
   if (rows.length === 0) {
-    return <EmptyState title={CATEGORY_LABELS[category]} description={m.city.missing} />;
+    return <EmptyState title={m.categories.labels[category]} description={m.city.missing} />;
   }
 
   return (
     <div className="flex flex-col gap-4">
       <div className="overflow-x-auto rounded-lg border border-line">
         <table className="w-full min-w-[42rem] border-collapse text-sm">
-          <caption className="sr-only">{CATEGORY_LABELS[category]}</caption>
+          <caption className="sr-only">{m.categories.labels[category]}</caption>
           <thead>
             <tr className="bg-surface text-left">
               <th scope="col" className="p-3">

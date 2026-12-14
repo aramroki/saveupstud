@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getStats } from "@/features/admission/queries";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
 export default async function Home() {
+  const messages = await getServerMessages();
   const stats = await getStats();
   const counters =
     stats.universities !== null && stats.programmes !== null

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { EmptyState } from "@/components/ui/empty-state";
-import messages from "@/messages/ru.json";
 import { compareKey, readCompare, readFavorites, type Favorite } from "./logic";
 
 export function CompareView() {
+  const messages = useMessages();
   const [items, setItems] = useState<Favorite[]>([]);
   const [loaded, setLoaded] = useState(false);
 

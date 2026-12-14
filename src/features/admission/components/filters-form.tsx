@@ -3,8 +3,8 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useState } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { Button } from "@/components/ui/button";
-import messages from "@/messages/ru.json";
 import { quotas, studyForms } from "@/lib/validation/grants";
 import { type SearchParams, universityCodes } from "../schema";
 
@@ -17,6 +17,7 @@ export function FiltersForm({
   params: SearchParams;
   universities: UniversityOption[];
 }) {
+  const messages = useMessages();
   const [selected, setSelected] = useState<string[]>(universityCodes(params));
   const m = messages.admission.filters;
 

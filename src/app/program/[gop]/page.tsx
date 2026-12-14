@@ -3,9 +3,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Disclaimer } from "@/features/admission/components/disclaimer";
 import { getProgramRows } from "@/features/admission/queries";
 import { sortRows } from "@/features/admission/logic";
-import messages from "@/messages/ru.json";
+import { getServerMessages } from "@/lib/i18n-server";
 
 export default async function ProgramPage({ params }: { params: Promise<{ gop: string }> }) {
+  const messages = await getServerMessages();
   const { gop } = await params;
   const { rows, error } = await getProgramRows(gop);
   const sorted = sortRows(rows, "min_score", 0);

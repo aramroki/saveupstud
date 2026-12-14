@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { Button } from "@/components/ui/button";
-import messages from "@/messages/ru.json";
 import {
   addFavorite,
   compareKey,
@@ -18,6 +18,7 @@ export function RowActions({
 }: {
   item: Favorite & { universityName: string; gopName: string; minScore: number };
 }) {
+  const messages = useMessages();
   const key = compareKey(item);
   const [favorite, setFavorite] = useState(false);
   const [compared, setCompared] = useState(false);

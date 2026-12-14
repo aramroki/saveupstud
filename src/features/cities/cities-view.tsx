@@ -3,18 +3,18 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
+import { useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatKzt } from "@/features/budget/money";
 import type { BudgetCatalog } from "@/features/budget/types";
-import messages from "@/messages/ru.json";
 import { MAX_COMPARE_CITIES, MIN_COMPARE_CITIES } from "./config";
 import { compareCities, type CompareResult } from "./logic";
 
-const m = messages.cities;
-
 export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
+  const messages = useMessages();
+  const m = messages.cities;
   const [selected, setSelected] = useState<number[]>([]);
   const [result, setResult] = useState<CompareResult | null>(null);
   const [loaded, setLoaded] = useState(false);

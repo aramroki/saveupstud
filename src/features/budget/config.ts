@@ -13,19 +13,6 @@ export const BUDGET_CATEGORIES: readonly SpendingCategory[] = [
   "other",
 ];
 
-export const CATEGORY_LABELS: Record<SpendingCategory, string> = {
-  food: "Продукты",
-  housing: "Жильё",
-  utilities: "Коммуналка",
-  transport: "Транспорт",
-  communication: "Связь",
-  education: "Образование",
-  clothes: "Одежда",
-  health: "Здоровье",
-  entertainment: "Развлечения",
-  other: "Другое",
-};
-
 // One month is counted as four weeks. Documented and covered by tests.
 export const PERIOD_MULTIPLIER = {
   once: 1,

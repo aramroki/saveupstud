@@ -1,10 +1,11 @@
-import messages from "@/messages/ru.json";
+import { dictionaries, type Lang } from "@/lib/i18n";
 import { BUDGET_HEURISTICS } from "./config";
 import { formatKzt, kztToTiyn } from "./money";
 import type { BudgetResult } from "./logic";
 import type { BasketItem, BenchmarkView, PriceView } from "./types";
 
 export type TipContext = {
+  lang?: Lang;
   incomeTiyn: number;
   budget: BudgetResult;
   basket: BasketItem[];
@@ -24,7 +25,7 @@ export type Tip = {
 type TipRule = {
   id: string;
   priority: number;
-  templateKey: keyof typeof messages.budget.tips;
+  templateKey: keyof (typeof dictionaries)["ru"]["budget"]["tips"];
   heuristic: boolean;
   condition: (context: TipContext) => boolean;
   saving: (context: TipContext) => number | null;
@@ -144,7 +145,7 @@ export function generateTips(context: TipContext, limit = 8): Tip[] {
     .filter((rule) => rule.condition(context))
     .map((rule) => {
       const savingTiyn = rule.saving(context);
-      const template = messages.budget.tips[rule.templateKey];
+      const template = dictionaries[context.lang ?? "ru"].budget.tips[rule.templateKey];
       const text = (template as string)
         .replace("{saving}", savingTiyn === null ? "" : formatKzt(savingTiyn))
         .replace(

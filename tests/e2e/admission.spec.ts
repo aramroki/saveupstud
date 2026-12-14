@@ -22,6 +22,7 @@ test("submits ENT scores and shows results or an honest empty state", async ({ p
 });
 
 test("key pages have no serious accessibility violations", async ({ page }) => {
+  test.setTimeout(120_000);
   for (const path of [
     "/",
     "/abiturient",

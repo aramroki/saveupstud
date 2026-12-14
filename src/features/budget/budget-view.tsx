@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLang, useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import messages from "@/messages/ru.json";
-import { BUDGET_CATEGORIES, CATEGORY_LABELS, DEFAULT_RESERVE_PERCENT } from "./config";
+import { BUDGET_CATEGORIES, DEFAULT_RESERVE_PERCENT } from "./config";
 import { basketTotals, calculateBudget, topCategories } from "./logic";
 import { formatKzt, formatPercent } from "./money";
 import {
@@ -21,9 +21,10 @@ import {
 import { generateTips } from "./tips";
 import type { BudgetCatalog, SpendingCategory } from "./types";
 
-const m = messages.budget;
-
 export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
+  const messages = useMessages();
+  const { lang } = useLang();
+  const m = messages.budget;
   const [cityId, setCityId] = useState<number | null>(null);
   const [basket, setBasket] = useState(() => [] as ReturnType<typeof readBasket>);
   const [income, setIncome] = useState("");
@@ -65,6 +66,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
     reservePercent: DEFAULT_RESERVE_PERCENT,
   });
   const tips = generateTips({
+    lang,
     incomeTiyn: budget.incomeTiyn,
     budget,
     basket,
@@ -112,7 +114,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                     className="flex min-h-11 items-center justify-between rounded-md border border-line bg-surface px-4 py-3 text-sm"
                     href={`/budget/${category}?city=${city.id}`}
                   >
-                    <span>{CATEGORY_LABELS[category]}</span>
+                    <span>{m.categories.labels[category]}</span>
                     <span aria-hidden="true">→</span>
                   </Link>
                 </li>
@@ -167,12 +169,12 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                 {BUDGET_CATEGORIES.map((category) => (
                   <tr key={category}>
                     <th scope="row" className="p-2 text-left font-medium">
-                      {CATEGORY_LABELS[category]}
+                      {m.categories.labels[category]}
                     </th>
                     <td className="p-2">{formatKzt(totals.byCategory[category])}</td>
                     <td className="p-2">
                       <input
-                        aria-label={`${CATEGORY_LABELS[category]} — ${m.calculator.manual}`}
+                        aria-label={`${m.categories.labels[category]} — ${m.calculator.manual}`}
                         type="number"
                         min={0}
                         value={manual[category] ?? ""}
@@ -244,7 +246,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                 {top.map((entry) => (
                   <li key={entry.category} className="flex flex-col gap-1">
                     <span className="text-sm">
-                      {CATEGORY_LABELS[entry.category]} — {formatKzt(entry.tiyn)}
+                      {m.categories.labels[entry.category]} — {formatKzt(entry.tiyn)}
                     </span>
                     <span
                       className="h-3 rounded-sm bg-accent"
