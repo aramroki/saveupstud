@@ -158,6 +158,10 @@
 2. **Ленивые чанки** → форма ЕНТ через `next/dynamic` (ssr:false) и планировщик рациона по клику (`import()` в обработчиках) → ЕНТ 186 КиБ, цель выполнена; на рационе планировщик мал, выигрыш ~1 КиБ.
 3. **Прочее** → индекс `grant_scores(year, min_score, id)`, `optimizePackageImports` для Radix, история цен ограничена 180 днями в выборке каталога.
 
+## Деплой на Vercel
+
+Приложение развёрнуто на Vercel: прод — https://saveupstud.vercel.app (проект `amir-site/saveupstud`, деплой `dpl_AdN5hsFMjc7pkE7Bjz7u1J4ADoSp`). В проде заданы только публичные переменные `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; секретный ключ и `DATABASE_URL` на хостинг не выносятся, `NEXT_PUBLIC_SHOW_DEMO` не задан (демо скрыто). Канонический адрес берётся из `VERCEL_PROJECT_PRODUCTION_URL` с фолбэком на `VERCEL_URL`. Сайт работает без локального ПК; обновление — `pnpm dlx vercel --prod` из папки проекта (позже можно подключить GitHub для автодеплоя по пушу).
+
 ## Дальше
 
 Отдельный промп с полным дизайном и анимациями поверх нового бренда.
