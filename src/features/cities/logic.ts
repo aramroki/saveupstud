@@ -49,7 +49,11 @@ export function compareCities(cityIds: number[], catalog: BudgetCatalog): Compar
     const missing: string[] = [];
 
     for (const row of catalog.benchmarks.filter(
-      (item) => item.cityId === cityId && BENCHMARK_CATEGORIES.includes(item.category),
+      (item) =>
+        item.cityId === cityId &&
+        BENCHMARK_CATEGORIES.includes(item.category) &&
+        // Dormitories are an alternative to renting, not an addition to it.
+        !(item.category === "housing" && !item.name.toLowerCase().includes("аренд")),
     )) {
       lines.push({
         label: row.name,

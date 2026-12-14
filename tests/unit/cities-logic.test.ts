@@ -88,6 +88,26 @@ describe("city comparison", () => {
     expect(result.rows[0]?.lines[0]?.date).toBe("2026-12-01");
   });
 
+  it("does not add dormitory cost on top of rent in the city total", () => {
+    const data = catalog();
+    data.prices.push(price(2, 6, "Яйца", "шт", "1800"));
+    const withoutDorm = compareCities([1, 2], data);
+    data.benchmarks.push({
+      id: 99,
+      cityId: 1,
+      category: "housing",
+      name: "Общежитие (КазНУ граждане РК)",
+      unit: "мес",
+      valueKzt: "15000",
+      priceDate: "2024-08-07",
+      sourceLabel: "fixture",
+      sourceUrl: null,
+      isDemo: false,
+    });
+    const withDorm = compareCities([1, 2], data);
+    expect(withDorm.rows[0]?.totalTiyn).toBe(withoutDorm.rows[0]?.totalTiyn);
+  });
+
   it("never invents an average for a city without data", () => {
     const result = compareCities([3], catalog());
     expect(result.rows).toEqual([]);
