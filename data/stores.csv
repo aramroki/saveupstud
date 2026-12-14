@@ -1,5 +1,7 @@
 city,name,category
-"Алматы","Kaspi Market","food"
-"Астана","Kaspi Market","food"
-"Алматы","Magnum","food"
-"Астана","Magnum","food"
+Алматы,Arbuz,food
+Алматы,Kaspi Market,food
+Алматы,Magnum,food
+Астана,Arbuz,food
+Астана,Kaspi Market,food
+Астана,Magnum,food
