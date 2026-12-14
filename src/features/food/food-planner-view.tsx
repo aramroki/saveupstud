@@ -456,6 +456,7 @@ export function FoodPlannerView({
 
             <section className="rounded-lg border border-line bg-surface p-5">
               <h2 className="text-lg font-semibold">{m.shopping}</h2>
+              <p className="mt-1 text-sm text-muted">{m.packNote}</p>
               <ul className="mt-3 flex flex-col gap-2 text-sm">
                 {plan.shopping.map((line) => (
                   <li key={`${line.itemName}-${line.storeName}`}>

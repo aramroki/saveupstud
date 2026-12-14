@@ -211,7 +211,8 @@ function fitBudget(
 }
 
 function shoppingList(meals: PlannedMeal[], options: Option[], people: number): ShoppingLine[] {
-  const byKey = new Map<string, ShoppingLine>();
+  type Accumulator = ShoppingLine & { unitPriceTiyn: number; rawQuantity: number };
+  const byKey = new Map<string, Accumulator>();
   for (const meal of meals) {
     const option = options.find((item) => item.recipe.id === meal.recipeId);
     if (!option) continue;
@@ -220,23 +221,30 @@ function shoppingList(meals: PlannedMeal[], options: Option[], people: number): 
       if (!ingredient) continue;
       const key = `${line.itemId}|${line.storeId}`;
       const quantity = ingredient.qtyPerServing * people;
-      const costTiyn = kztToTiyn(line.priceKzt) * quantity;
       const current = byKey.get(key);
       if (current) {
-        current.quantity += quantity;
-        current.costTiyn += costTiyn;
+        current.rawQuantity += quantity;
       } else {
         byKey.set(key, {
           itemName: line.itemName,
           unit: line.unit,
           storeName: line.storeName,
           quantity,
-          costTiyn,
+          costTiyn: 0,
+          unitPriceTiyn: kztToTiyn(line.priceKzt),
+          rawQuantity: quantity,
         });
       }
     }
   }
-  return [...byKey.values()].sort((a, b) => a.storeName.localeCompare(b.storeName, "ru"));
+  // Packs are bought whole; weighed goods are rounded to 2 decimals.
+  return [...byKey.values()]
+    .map(({ unitPriceTiyn, rawQuantity, ...line }) => {
+      const quantity =
+        line.unit === "шт" ? Math.ceil(rawQuantity - 1e-9) : Math.round(rawQuantity * 100) / 100;
+      return { ...line, quantity, costTiyn: quantity * unitPriceTiyn };
+    })
+    .sort((a, b) => a.storeName.localeCompare(b.storeName, "ru"));
 }
 
 function finalize(

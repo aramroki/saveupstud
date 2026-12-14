@@ -76,6 +76,27 @@ describe("food planner", () => {
     expect(plan.missing).toContain("Крупа");
   });
 
+  it("rounds pack goods up to whole packs in the shopping list", () => {
+    const snack = {
+      id: 99,
+      name: "Перекус",
+      mealType: "snack" as const,
+      dietTags: [],
+      equipment: [],
+      prepMinutes: 3,
+      ingredients: [{ itemId: 2, itemName: "Хлеб", qtyPerServing: 0.3, unit: "шт" }],
+    };
+    const plan = generatePlan(
+      input({ days: 1, mealsPerDay: 4, people: 1 }),
+      [...recipes, snack],
+      prices,
+    );
+    const bread = plan.shopping.find((line) => line.itemName === "Хлеб");
+    expect(bread).toBeDefined();
+    expect(Number.isInteger(bread!.quantity)).toBe(true);
+    expect(bread!.quantity).toBeGreaterThan(0);
+  });
+
   it("replaces one meal without rebuilding the whole menu", () => {
     const plan = generatePlan(input({ days: 1, mealsPerDay: 4 }), recipes, prices);
     const next = replaceMeal(plan, 0, input(), recipes, prices);
