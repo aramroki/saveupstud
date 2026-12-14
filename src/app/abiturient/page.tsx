@@ -1,4 +1,4 @@
-import { SubmitScoresForm } from "@/features/admission/components/submit-scores-form";
+import { SubmitScoresLazy } from "@/features/admission/components/submit-scores-lazy";
 import { getServerMessages } from "@/lib/i18n-server";
 
 export default async function AbiturientPage() {
@@ -8,7 +8,7 @@ export default async function AbiturientPage() {
       <h1 className="text-2xl font-semibold">{messages.admission.title}</h1>
       <p className="mt-2 text-sm text-muted">{messages.admission.form.hint}</p>
       <div className="mt-8">
-        <SubmitScoresForm />
+        <SubmitScoresLazy />
       </div>
     </main>
   );

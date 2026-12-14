@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: ["@radix-ui/react-checkbox", "@radix-ui/react-label"],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,

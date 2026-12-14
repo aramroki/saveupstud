@@ -122,8 +122,14 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
         region: row.region === null ? null : String(row.region),
       }));
 
+    const historyCutoff = new Date(Date.now() - 180 * 86_400_000).toISOString().slice(0, 10);
     const history = visible(historyRows)
-      .filter((row) => items.has(Number(row.item_id)) && stores.has(Number(row.store_id)))
+      .filter(
+        (row) =>
+          String(row.price_date) >= historyCutoff &&
+          items.has(Number(row.item_id)) &&
+          stores.has(Number(row.store_id)),
+      )
       .map((row) => ({
         itemId: Number(row.item_id),
         storeId: Number(row.store_id),

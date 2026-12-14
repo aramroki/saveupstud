@@ -11,7 +11,7 @@ import { readCityId, writeCityId } from "@/features/budget/storage";
 import type { CityView, PriceView } from "@/features/budget/types";
 import { parseAssistantRequest } from "./assistant";
 import { DIET_TAGS, EQUIPMENT_OPTIONS } from "./config";
-import { generatePlan, replaceMeal } from "./planner";
+
 import type {
   DietTag,
   EquipmentOption,
@@ -120,7 +120,7 @@ export function FoodPlannerView({
     setPlan(null);
   }
 
-  function askSeivi() {
+  async function askSeivi() {
     const parsed = parseAssistantRequest(assistantText);
     if (!parsed.recognized) {
       setAssistantAnswer(m.assistant.help);
@@ -173,6 +173,7 @@ export function FoodPlannerView({
       seed: Number(nextForm.seed) || 1,
       cityId,
     };
+    const { generatePlan } = await import("./planner");
     const nextPlan = generatePlan(nextInput, recipes, cityPrices);
     setPlan(nextPlan);
     const stores = [...new Set(nextPlan.meals.flatMap((meal) => meal.storeNames))].length;
@@ -409,7 +410,12 @@ export function FoodPlannerView({
           })}
         </fieldset>
 
-        <Button onClick={() => setPlan(generatePlan(input, recipes, cityPrices))}>
+        <Button
+          onClick={async () => {
+            const { generatePlan } = await import("./planner");
+            setPlan(generatePlan(input, recipes, cityPrices));
+          }}
+        >
           {m.generate}
         </Button>
       </div>
@@ -442,7 +448,8 @@ export function FoodPlannerView({
                     <div className="mt-2">
                       <Button
                         variant="secondary"
-                        onClick={() => {
+                        onClick={async () => {
+                          const { replaceMeal } = await import("./planner");
                           const next = replaceMeal(plan, index, input, recipes, cityPrices);
                           setPlan(next);
                         }}
@@ -456,7 +463,8 @@ export function FoodPlannerView({
               <div className="mt-4">
                 <Button
                   variant="secondary"
-                  onClick={() => {
+                  onClick={async () => {
+                    const { generatePlan } = await import("./planner");
                     const nextSeed = Number(form.seed) + 1;
                     setForm({ ...form, seed: String(nextSeed) });
                     setPlan(generatePlan({ ...input, seed: nextSeed }, recipes, cityPrices));
