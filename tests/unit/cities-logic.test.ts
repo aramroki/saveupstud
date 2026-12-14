@@ -44,6 +44,7 @@ const benchmark = (
 
 function catalog(): BudgetCatalog {
   return {
+    history: [],
     cities: [
       { id: 1, name: "Алматы", region: null },
       { id: 2, name: "Астана", region: null },

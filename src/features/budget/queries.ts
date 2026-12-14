@@ -24,7 +24,7 @@ async function fetchAll(client: SupabaseClient, table: string, columns: string):
   }
 }
 
-const emptyCatalog: BudgetCatalog = { cities: [], prices: [], benchmarks: [] };
+const emptyCatalog: BudgetCatalog = { cities: [], prices: [], benchmarks: [], history: [] };
 
 export async function getBudgetCatalog(): Promise<BudgetCatalog> {
   "use cache";
@@ -33,21 +33,23 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
   if (!client) return emptyCatalog;
 
   try {
-    const [cityRows, storeRows, itemRows, priceRows, benchmarkRows] = await Promise.all([
-      fetchAll(client, "cities", "id,name,region"),
-      fetchAll(client, "stores", "id,city_id,name,category,is_demo"),
-      fetchAll(client, "items", "id,name,category,unit,is_demo"),
-      fetchAll(
-        client,
-        "latest_prices",
-        "item_id,store_id,price_kzt,price_date,source_label,source_url,is_demo",
-      ),
-      fetchAll(
-        client,
-        "benchmarks",
-        "id,city_id,category,name,unit,value_kzt,price_date,source_label,source_url,is_demo",
-      ),
-    ]);
+    const [cityRows, storeRows, itemRows, priceRows, benchmarkRows, historyRows] =
+      await Promise.all([
+        fetchAll(client, "cities", "id,name,region"),
+        fetchAll(client, "stores", "id,city_id,name,category,is_demo"),
+        fetchAll(client, "items", "id,name,category,unit,is_demo"),
+        fetchAll(
+          client,
+          "latest_prices",
+          "item_id,store_id,price_kzt,price_date,source_label,source_url,is_demo",
+        ),
+        fetchAll(
+          client,
+          "benchmarks",
+          "id,city_id,category,name,unit,value_kzt,price_date,source_label,source_url,is_demo",
+        ),
+        fetchAll(client, "prices", "item_id,store_id,price_kzt,price_date,is_demo"),
+      ]);
 
     const showDemo = process.env.NEXT_PUBLIC_SHOW_DEMO === "true";
     const visible = (rows: Row[]) => (showDemo ? rows : rows.filter((row) => row.is_demo !== true));
@@ -120,7 +122,16 @@ export async function getBudgetCatalog(): Promise<BudgetCatalog> {
         region: row.region === null ? null : String(row.region),
       }));
 
-    return { cities, prices, benchmarks };
+    const history = visible(historyRows)
+      .filter((row) => items.has(Number(row.item_id)) && stores.has(Number(row.store_id)))
+      .map((row) => ({
+        itemId: Number(row.item_id),
+        storeId: Number(row.store_id),
+        date: String(row.price_date),
+        priceKzt: String(row.price_kzt),
+      }));
+
+    return { cities, prices, benchmarks, history };
   } catch {
     return emptyCatalog;
   }

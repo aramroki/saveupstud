@@ -44,10 +44,18 @@ export type BenchmarkView = {
   isDemo: boolean;
 };
 
+export type PriceHistoryPoint = {
+  itemId: number;
+  storeId: number;
+  date: string;
+  priceKzt: string;
+};
+
 export type BudgetCatalog = {
   cities: CityView[];
   prices: PriceView[];
   benchmarks: BenchmarkView[];
+  history: PriceHistoryPoint[];
 };
 
 export type BasketPeriod = "once" | "weekly" | "monthly";

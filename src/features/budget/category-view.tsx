@@ -5,6 +5,7 @@ import { useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { STALE_PRICE_DAYS } from "./config";
+import { buildPriceHistory, sparklinePoints, summarizeHistory } from "./history";
 import { formatKzt, kztToTiyn } from "./money";
 import { addToBasket, readCityId } from "./storage";
 import type { BasketPeriod, BudgetCatalog, SpendingCategory } from "./types";
@@ -136,6 +137,9 @@ export function CategoryView({
                 (today.getTime() - new Date(row.priceDate).getTime()) / 86_400_000,
               );
               const rowPeriod = period[row.key] ?? "monthly";
+              const historySummary = row.isBenchmark
+                ? null
+                : summarizeHistory(buildPriceHistory(catalog.history, row.itemId, row.storeId));
               return (
                 <tr key={row.key} className="border-t border-line">
                   <th scope="row" className="p-3 text-left font-medium">
@@ -148,6 +152,28 @@ export function CategoryView({
                       {isMin && <Badge tone="success">{m.table.min}</Badge>}
                       {row.isDemo && <Badge tone="warning">{m.city.demo}</Badge>}
                     </span>
+                    {historySummary && historySummary.points.length > 1 && (
+                      <span className="mt-1 flex flex-col gap-0.5">
+                        <svg
+                          viewBox="0 0 120 28"
+                          className="h-7 w-30"
+                          role="img"
+                          aria-label={`${m.table.history}: ${formatKzt(historySummary.firstTiyn)} (${historySummary.firstDate}) → ${formatKzt(historySummary.lastTiyn)} (${historySummary.lastDate})`}
+                        >
+                          <polyline
+                            points={sparklinePoints(historySummary.points)}
+                            fill="none"
+                            stroke="var(--app-color-accent)"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span className="text-xs text-muted">
+                          {m.table.history}: {formatKzt(historySummary.changeTiyn)}
+                        </span>
+                      </span>
+                    )}
                   </td>
                   <td className="p-3">
                     <span className="flex flex-wrap items-center gap-2">

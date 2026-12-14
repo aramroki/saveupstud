@@ -52,6 +52,20 @@ export function getDemoCatalog(): BudgetCatalog {
         ...demo,
       },
     ],
+    history: [
+      { itemId: -1, storeId: -1, date: "2026-11-15", priceKzt: "280" },
+      { itemId: -1, storeId: -1, date: "2026-11-29", priceKzt: "265" },
+      { itemId: -1, storeId: -1, date: priceDate, priceKzt: "250" },
+      { itemId: -1, storeId: -2, date: "2026-11-15", priceKzt: "240" },
+      { itemId: -1, storeId: -2, date: "2026-11-29", priceKzt: "230" },
+      { itemId: -1, storeId: -2, date: priceDate, priceKzt: "220" },
+      { itemId: -2, storeId: -1, date: "2026-11-15", priceKzt: "510" },
+      { itemId: -2, storeId: -1, date: "2026-11-29", priceKzt: "495" },
+      { itemId: -2, storeId: -1, date: priceDate, priceKzt: "480" },
+      { itemId: -3, storeId: -1, date: "2026-11-15", priceKzt: "110" },
+      { itemId: -3, storeId: -1, date: "2026-11-29", priceKzt: "115" },
+      { itemId: -3, storeId: -1, date: priceDate, priceKzt: "120" },
+    ],
     benchmarks: [
       {
         id: -1,
