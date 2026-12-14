@@ -3,8 +3,7 @@ import { Disclaimer } from "@/features/admission/components/disclaimer";
 import { FiltersForm } from "@/features/admission/components/filters-form";
 import { ResultList } from "@/features/admission/components/result-list";
 import { totalScore } from "@/lib/config/ent";
-import { paginateRows } from "@/features/admission/logic";
-import { getUniversities, searchAdmission } from "@/features/admission/queries";
+import { getUniversities, searchAdmissionPage } from "@/features/admission/queries";
 import { parseSearchParams } from "@/features/admission/schema";
 import messages from "@/messages/ru.json";
 
@@ -28,8 +27,11 @@ export default async function ResultsPage({
   }
 
   const total = totalScore(params);
-  const [result, universities] = await Promise.all([searchAdmission(params), getUniversities()]);
-  const { items, nextCursor } = paginateRows(result.rows, params.sort, total, params.cursor);
+  const [result, universities] = await Promise.all([
+    searchAdmissionPage(params, total),
+    getUniversities(),
+  ]);
+  const { rows: items, nextCursor } = result;
 
   return (
     <main id="main" className="mx-auto w-full max-w-[var(--app-content-width)] px-6 py-10">

@@ -16,7 +16,7 @@ export function deltaText(total: number, minScore: number): string {
   return "совпадает";
 }
 
-type Tuple = [string | number, number, number];
+export type Tuple = [string | number, number, number];
 
 function tupleFor(row: AdmissionRow, sort: SortMode, total: number): Tuple {
   switch (sort) {

@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { getAnonClient } from "@/lib/db/client";
 import type { AdmissionRow } from "@/lib/db/types";
+import { decodeCursor, encodeCursor, type Tuple } from "./logic";
 import { type SearchParams, universityCodes } from "./schema";
 
 type JoinedGrant = {
@@ -44,26 +45,74 @@ export type QueryResult = {
   error: string | null;
 };
 
-export async function searchAdmission(params: SearchParams): Promise<QueryResult> {
+export type SearchPageResult = QueryResult & { nextCursor: string | null };
+
+function cursorForRow(row: AdmissionRow, sort: SearchParams["sort"], total: number): Tuple {
+  switch (sort) {
+    case "delta":
+      return [Math.abs(total - row.min_score), row.min_score, row.id];
+    case "min_score":
+      return [row.min_score, row.id, 0];
+    case "university":
+      return [row.university_name, row.min_score, row.id];
+  }
+}
+
+export async function searchAdmissionPage(
+  params: SearchParams,
+  total: number,
+): Promise<SearchPageResult> {
   const client = getAnonClient();
-  if (!client) return { rows: [], error: "no-db" };
+  if (!client) return { rows: [], error: "no-db", nextCursor: null };
 
   try {
-    let query = client.from("grant_scores").select(selectColumns).eq("year", params.year);
-    const codes = universityCodes(params);
-    if (codes.length > 0) query = query.in("university_code", codes);
-    if (params.q) query = query.ilike("gop.name", `%${params.q}%`);
-    if (params.study_form) query = query.eq("study_form", params.study_form);
-    if (params.quota) query = query.eq("quota", params.quota);
+    const cursor = decodeCursor(params.cursor);
+    let cursorDelta: number | null = null;
+    let cursorMin: number | null = null;
+    let cursorId: number | null = null;
+    let cursorName: string | null = null;
+    if (cursor) {
+      if (params.sort === "delta") {
+        cursorDelta = Number(cursor[0]);
+        cursorMin = cursor[1];
+        cursorId = cursor[2];
+      } else if (params.sort === "min_score") {
+        cursorMin = Number(cursor[0]);
+        cursorId = cursor[1];
+      } else {
+        cursorName = String(cursor[0]);
+        cursorMin = cursor[1];
+        cursorId = cursor[2];
+      }
+    }
 
-    const { data, error } = await query.limit(2000);
-    if (error) return { rows: [], error: "db-error" };
+    const { data, error } = await client.rpc("search_admission", {
+      p_total: total,
+      p_q: params.q,
+      p_universities: universityCodes(params),
+      p_study_form: params.study_form ?? null,
+      p_quota: params.quota ?? null,
+      p_year: params.year,
+      p_sort: params.sort,
+      p_cursor_delta: cursorDelta,
+      p_cursor_min: cursorMin,
+      p_cursor_id: cursorId,
+      p_cursor_name: cursorName,
+      p_limit: 25,
+    });
+    if (error) return { rows: [], error: "db-error", nextCursor: null };
+
+    const fetched = (data ?? []) as unknown as AdmissionRow[];
+    const hasMore = fetched.length > 24;
+    const rows = hasMore ? fetched.slice(0, 24) : fetched;
+    const last = rows.at(-1);
     return {
-      rows: ((data ?? []) as unknown as JoinedGrant[]).map(toAdmissionRow),
+      rows,
       error: null,
+      nextCursor: hasMore && last ? encodeCursor(cursorForRow(last, params.sort, total)) : null,
     };
   } catch {
-    return { rows: [], error: "db-error" };
+    return { rows: [], error: "db-error", nextCursor: null };
   }
 }
 
@@ -104,6 +153,8 @@ export async function getUniversityRows(code: string): Promise<QueryResult> {
 }
 
 export async function getUniversities(): Promise<{ code: string; name: string }[]> {
+  "use cache";
+  cacheLife("days");
   const client = getAnonClient();
   if (!client) return [];
   try {
@@ -140,5 +191,31 @@ export async function getStats(): Promise<{
     };
   } catch {
     return { universities: null, programmes: null };
+  }
+}
+
+export async function getSitemapCodes(): Promise<{
+  gops: string[];
+  universities: string[];
+}> {
+  "use cache";
+  cacheLife("days");
+  const client = getAnonClient();
+  if (!client) return { gops: [], universities: [] };
+  try {
+    const [gops, universities] = await Promise.all([
+      client.from("gop").select("code"),
+      client.from("universities").select("code"),
+    ]);
+    return {
+      gops: gops.error
+        ? []
+        : ((gops.data ?? []) as unknown as { code: string }[]).map((row) => row.code),
+      universities: universities.error
+        ? []
+        : ((universities.data ?? []) as unknown as { code: string }[]).map((row) => row.code),
+    };
+  } catch {
+    return { gops: [], universities: [] };
   }
 }

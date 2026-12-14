@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife } from "next/cache";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAnonClient } from "@/lib/db/client";
 import type { CityView, PriceView } from "@/features/budget/types";
@@ -25,6 +26,8 @@ async function fetchAll(client: SupabaseClient, table: string, columns: string):
 const empty = { recipes: [] as Recipe[], prices: [] as PriceView[], cities: [] as CityView[] };
 
 export async function getFoodCatalog(): Promise<typeof empty> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
   const client = getAnonClient();
   if (!client) return empty;
   try {
