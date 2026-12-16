@@ -160,7 +160,9 @@
 
 ## Деплой на Vercel
 
-Приложение развёрнуто на Vercel: прод — https://saveupstud.vercel.app (проект `amir-site/saveupstud`, деплой `dpl_AdN5hsFMjc7pkE7Bjz7u1J4ADoSp`). В проде заданы только публичные переменные `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; секретный ключ и `DATABASE_URL` на хостинг не выносятся, `NEXT_PUBLIC_SHOW_DEMO` не задан (демо скрыто). Канонический адрес берётся из `VERCEL_PROJECT_PRODUCTION_URL` с фолбэком на `VERCEL_URL`. Сайт работает без локального ПК; обновление — `pnpm dlx vercel --prod` из папки проекта (позже можно подключить GitHub для автодеплоя по пушу).
+Приложение развёрнуто на Vercel: прод — https://saveupstud.vercel.app (проект `amir-site/saveupstud`, деплой `dpl_AdN5hsFMjc7pkE7Bjz7u1J4ADoSp`). В проде заданы только публичные переменные `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; секретный ключ и `DATABASE_URL` на хостинг не выносятся, `NEXT_PUBLIC_SHOW_DEMO` не задан (демо скрыто). Канонический адрес берётся из `VERCEL_PROJECT_PRODUCTION_URL` с фолбэком на `VERCEL_URL`. Сайт работает без локального ПК.
+
+Исходный код опубликован на GitHub: https://github.com/aramroki/saveupstud (публичный, MIT). Проект Vercel подключён к репозиторию — каждый пуш в `main` автоматически деплоится в прод; ручной деплой `pnpm dlx vercel --prod` остаётся запасным вариантом.
 
 ## Дальше
 
