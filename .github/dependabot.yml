@@ -5,6 +5,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # ESLint 10 is not supported by eslint-config-next plugins yet (pinned to 9.39.5).
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # TypeScript majors are adopted manually after a local build check.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Types must match the Node 24 runtime used in CI/production.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
