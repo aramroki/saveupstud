@@ -29,7 +29,14 @@ jobs:
           ls "$SDK_ROOT/cmdline-tools" || true
           SDKMGR="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)"
           echo "Using sdkmanager: $SDKMGR"
-          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --channel=3 "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          "$SDKMGR" --sdk_root="$SDK_ROOT" --channel=3 --list > /tmp/pkgs.txt 2>&1 || true
+          echo "--- available platforms (preview channel) ---"
+          grep -oE 'platforms;android-[A-Za-z0-9._-]+' /tmp/pkgs.txt | sort -uV || true
+          PLATFORM="$(grep -oE 'platforms;android-[0-9]+(\.[0-9]+)?' /tmp/pkgs.txt | sort -uV | tail -n 1)"
+          echo "Chosen platform package: $PLATFORM"
+          test -n "$PLATFORM"
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --channel=3 "$PLATFORM" "platform-tools"
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --channel=3 "build-tools;37.0.0" || echo "build-tools 37.0.0 not installed (AGP will try auto-download)"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
       - run: pnpm install --frozen-lockfile
