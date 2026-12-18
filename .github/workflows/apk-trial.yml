@@ -22,13 +22,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK 37 from the preview channel
         run: |
-          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "SDK root: $SDK_ROOT"
+          ls "$SDK_ROOT/cmdline-tools" || true
           SDKMGR="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)"
-          echo "Using sdkmanager: $SDKMGR (SDK root: $SDK_ROOT)"
-          yes | "$SDKMGR" --channel=3 "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          echo "Using sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --channel=3 "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
       - run: pnpm install --frozen-lockfile
       - name: Build debug and release APKs
         run: |
