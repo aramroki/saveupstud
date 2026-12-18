@@ -166,7 +166,7 @@
 
 ## Пробный APK (Capacitor)
 
-Для оценки веса в сторах на отдельной ветке `trial/apk` собран Capacitor 9 shell с удалённой загрузкой прода (`server.url = https://saveupstud.vercel.app`): debug APK — 4,75 МБ, release APK (unsigned) — 1,11 МБ. Сборка идёт на GitHub Actions (Java 21 + Android SDK 37 из preview-канала, пакет `platforms;android-37.0`); в main ветка не смержена — смержится, когда будет принято решение о публикации в сторах (понадобятся ключ подписи, иконки дизайнера и аккаунты магазинов).
+Для оценки веса в сторах собран Capacitor 9 shell с удалённой загрузкой прода (`server.url = https://saveupstud.vercel.app`): debug APK — 4,75 МБ, release APK (unsigned) — 1,11 МБ. Оболочка смержена в main; сборка APK/AAB — ручной workflow «Android build (manual)» на GitHub Actions (Java 21 + Android SDK 37 из preview-канала, пакет `platforms;android-37.0`). Для публикации в сторах понадобятся ключ подписи, иконки дизайнера и аккаунты магазинов.
 
 ## Дальше
 
