@@ -65,7 +65,8 @@ export const PRICE_GROUPS: PriceGroup[] = [
     unit: "шт",
     category: "food",
     terms: ["макароны", "макарон"],
-    test: (n) => n.includes("макарон"),
+    test: (n) =>
+      n.includes("макарон") && !["лапш", "рамён", "рамен", "доширак"].some((x) => n.includes(x)),
   },
   {
     item: "Мука",
@@ -153,7 +154,9 @@ export const PRICE_GROUPS: PriceGroup[] = [
     unit: "шт",
     category: "food",
     terms: ["сыр"],
-    test: (n) => has(/(?<![а-я])сыр(?![а-я])/, n) || has(/^сыр[\s«]/, n),
+    test: (n) =>
+      (has(/(?<![а-я])сыр(?![а-я])/, n) || has(/^сыр[\s«]/, n)) &&
+      !["лапш", "рамён", "рамен", "доширак", "cheese", "соус"].some((x) => n.includes(x)),
   },
   {
     item: "Творог",

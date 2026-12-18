@@ -38,6 +38,32 @@ describe("Magnum collector selection", () => {
     expect(chooseCheapest([snack, real], cheese.test, "2026-12-13")?.id).toBe(5);
   });
 
+  it("does not match cheese-flavoured instant noodles as cheese", () => {
+    const cheese = PRICE_GROUPS.find((group) => group.item === "Сыр")!;
+    const noodles = product({
+      name: "ЛАПША «ДОШИРАК» CHEESE РАМЁН СЫР 110 Г",
+      final_price: 449,
+      action_end: "2026-12-31",
+    });
+    const real = product({
+      id: 7,
+      name: "СЫР «PRETTO» ГАУДА 200 Г",
+      final_price: 699,
+      action_end: "2026-12-31",
+    });
+    expect(chooseCheapest([noodles], cheese.test, "2026-12-18")).toBeNull();
+    expect(chooseCheapest([noodles, real], cheese.test, "2026-12-18")?.id).toBe(7);
+  });
+
+  it("does not match instant noodles as макароны", () => {
+    const pasta = PRICE_GROUPS.find((group) => group.item === "Макароны")!;
+    const noodles = product({
+      name: "ЛАПША СО ВКУСОМ МАКАРОН «ДОШИРАК» 90 Г",
+      action_end: "2026-12-31",
+    });
+    expect(chooseCheapest([noodles], pasta.test, "2026-12-18")).toBeNull();
+  });
+
   it("does not match фасоль as соль", () => {
     const salt = PRICE_GROUPS.find((group) => group.item === "Соль")!;
     const beans = product({ name: "ФАСОЛЬ «BONDUELLE» 425 МЛ" });
