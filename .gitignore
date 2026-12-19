@@ -49,3 +49,7 @@ next-env.d.ts
 
 .vercel
 .env*
+# Android signing keys must never be committed
+*.p12
+*.jks
+*-keystore*

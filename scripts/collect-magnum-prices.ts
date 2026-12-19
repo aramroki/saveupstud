@@ -22,6 +22,13 @@ export type PriceGroup = {
 
 const has = (pattern: RegExp, text: string) => pattern.test(text);
 
+// NOTE (verified 2026-12-19): the Magnum Strapi API behind magnum.kz:1337 is a
+// PROMO feed — even the website's own search returns no loose/staple products
+// (картофель, лук, гречка, сахар, соль, подсолнечное масло, хлеб, ...). Those
+// groups legitimately report "НЕ НАЙДЕНО" here and are sourced from the kept
+// Kaspi Market / Arbuz rows in prices.csv. The strict predicates below also
+// correctly reject promo false positives (e.g. "МУКА ХЛЕБОПЕКАРНАЯ" for хлеб,
+// "КУКУРУЗА САХАРНАЯ" for сахар, фасоль for соль).
 export const PRICE_GROUPS: PriceGroup[] = [
   {
     item: "Хлеб",
