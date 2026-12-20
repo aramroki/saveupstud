@@ -1,13 +1,43 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Disclaimer } from "@/features/admission/components/disclaimer";
 import { getUniversityRows } from "@/features/admission/queries";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const instant = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ code: string }>;
+}): Promise<Metadata> {
+  const messages = await getServerMessages();
+  const { code } = await params;
+  const { rows, error } = await getUniversityRows(code);
+  if (!error && rows.length === 0) {
+    return pageMetadata({
+      title: messages.errors.notFoundTitle,
+      description: messages.errors.notFoundText,
+      path: `/universities/${code}`,
+      index: false,
+    });
+  }
+  const name = rows[0]?.university_name ?? code;
+  return pageMetadata({
+    title: messages.admission.university.title.replace("{name}", name),
+    description: messages.admission.results.disclaimer,
+    path: `/universities/${code}`,
+  });
+}
 
 export default async function UniversityPage({ params }: { params: Promise<{ code: string }> }) {
   const messages = await getServerMessages();
   const { code } = await params;
   const { rows, error } = await getUniversityRows(code);
+  if (!error && rows.length === 0) notFound();
   const title = rows[0]?.university_name ?? code;
 
   return (

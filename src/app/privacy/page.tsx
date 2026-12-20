@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const messages = await getServerMessages();
-  return {
+  return pageMetadata({
     title: messages.privacy.title,
     description: messages.privacy.localStorage,
-  };
+    path: "/privacy",
+  });
 }
 
 export default async function PrivacyPage() {

@@ -1,5 +1,6 @@
 import { dictionaries, type Lang } from "@/lib/i18n";
 import { BUDGET_HEURISTICS } from "./config";
+import { isOutdatedPrice } from "./freshness";
 import { formatKzt, kztToTiyn } from "./money";
 import type { BudgetResult } from "./logic";
 import type { BasketItem, BenchmarkView, PriceView } from "./types";
@@ -76,8 +77,12 @@ function analogSaving(context: TipContext): number | null {
 }
 
 function dormVsRent(context: TipContext): number | null {
-  const rent = context.benchmarks.find((row) => row.name.toLowerCase().includes("аренд"));
-  const dorm = context.benchmarks.find((row) => row.name.toLowerCase().includes("общежит"));
+  const rent = context.benchmarks.find(
+    (row) => row.name.toLowerCase().includes("аренд") && !isOutdatedPrice(row.priceDate),
+  );
+  const dorm = context.benchmarks.find(
+    (row) => row.name.toLowerCase().includes("общежит") && !isOutdatedPrice(row.priceDate),
+  );
   if (!rent || !dorm) return null;
   const saving = kztToTiyn(rent.valueKzt) - kztToTiyn(dorm.valueKzt);
   return saving > 0 ? saving : null;

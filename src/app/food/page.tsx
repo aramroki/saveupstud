@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import { FoodPlannerView } from "@/features/food/food-planner-view";
 import { getFoodDemo } from "@/features/food/demo";
 import { getFoodCatalog } from "@/features/food/queries";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return pageMetadata({
+    title: messages.food.title,
+    description: messages.food.disclaimer,
+    path: "/food",
+  });
+}
 
 export default async function FoodPage() {
   const messages = await getServerMessages();

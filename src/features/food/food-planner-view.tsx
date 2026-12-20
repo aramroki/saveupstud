@@ -1,10 +1,10 @@
 "use client";
 
-import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatKzt } from "@/features/budget/money";
 import { readCityId, writeCityId } from "@/features/budget/storage";
@@ -368,16 +368,11 @@ export function FoodPlannerView({
             const id = `diet-${tag}`;
             return (
               <span key={tag} className="flex items-center gap-2">
-                <Checkbox.Root
+                <Checkbox
                   id={id}
                   checked={dietTags.includes(tag)}
                   onCheckedChange={() => setDietTags((current) => toggle(current, tag))}
-                  className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
-                >
-                  <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
-                    ✓
-                  </Checkbox.Indicator>
-                </Checkbox.Root>
+                />
                 <Label.Root htmlFor={id} className="text-sm">
                   {messages.food.dietLabels[DIET_LABEL_KEYS[tag]]}
                 </Label.Root>
@@ -392,16 +387,11 @@ export function FoodPlannerView({
             const id = `equipment-${tool}`;
             return (
               <span key={tool} className="flex items-center gap-2">
-                <Checkbox.Root
+                <Checkbox
                   id={id}
                   checked={equipment.includes(tool)}
                   onCheckedChange={() => setEquipment((current) => toggle(current, tool))}
-                  className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
-                >
-                  <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
-                    ✓
-                  </Checkbox.Indicator>
-                </Checkbox.Root>
+                />
                 <Label.Root htmlFor={id} className="text-sm">
                   {messages.food.equipmentLabels[EQUIPMENT_LABEL_KEYS[tool]]}
                 </Label.Root>

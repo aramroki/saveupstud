@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import { BudgetView } from "@/features/budget/budget-view";
 import { getDemoCatalog } from "@/features/budget/demo";
 import { getBudgetCatalog } from "@/features/budget/queries";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return pageMetadata({
+    title: messages.budget.title,
+    description: messages.meta.description,
+    path: "/budget",
+  });
+}
 
 export default async function BudgetPage() {
   const messages = await getServerMessages();

@@ -62,7 +62,7 @@ export function SubmitScoresForm() {
           return (
             <div key={key} className="flex flex-col gap-2">
               <Label.Root htmlFor={key} className="text-sm font-medium">
-                {subject.label} (0–{subject.max})
+                {messages.admission.form.subjects[key]} (0–{subject.max})
               </Label.Root>
               <input
                 id={key}
