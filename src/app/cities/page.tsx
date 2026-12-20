@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
 import { CitiesView } from "@/features/cities/cities-view";
 import { getBudgetCatalog } from "@/features/budget/queries";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return pageMetadata({
+    title: messages.cities.title,
+    description: messages.cities.hint,
+    path: "/cities",
+  });
+}
 
 export default async function CitiesPage() {
   const messages = await getServerMessages();

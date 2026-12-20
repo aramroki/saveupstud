@@ -7,7 +7,11 @@ test("food planner shows inputs and an honest empty state", async ({ page }) => 
   await expect(page.getByLabel("Людей (1–10)")).toBeVisible();
   await expect(page.getByLabel("Срок, дней (1–31)")).toBeVisible();
   await expect(page.getByRole("button", { name: "Составить меню" })).toBeVisible();
-  await expect(page.getByText("Нет рецептов или цен. Загрузите данные.")).toBeVisible();
+  await expect(
+    page.getByText(
+      "Для выбранного города пока нет рецептов или цен. Выберите другой город или зайдите позже.",
+    ),
+  ).toBeVisible();
 });
 
 test("food assistant answers honestly without invented recipes", async ({ page }) => {

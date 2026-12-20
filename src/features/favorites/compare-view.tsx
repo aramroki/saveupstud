@@ -29,7 +29,12 @@ export function CompareView() {
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-line">
+    <div
+      className="overflow-x-auto rounded-lg border border-line"
+      tabIndex={0}
+      role="region"
+      aria-label={messages.compare.title}
+    >
       <table className="w-full min-w-[36rem] border-collapse text-sm">
         <caption className="sr-only">{messages.compare.title}</caption>
         <thead>

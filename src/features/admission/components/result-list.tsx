@@ -32,7 +32,13 @@ export async function ResultList({
           >
             <div className="flex flex-wrap items-center gap-3">
               <Badge tone={label}>{messages.admission.labels[label]}</Badge>
-              <span className="text-sm font-medium">{deltaText(total, row.min_score)}</span>
+              <span className="text-sm font-medium">
+                {deltaText(total, row.min_score, {
+                  surplus: m.deltaSurplus,
+                  shortfall: m.deltaShortfall,
+                  equal: m.deltaEqual,
+                })}
+              </span>
             </div>
             <h3 className="text-lg font-semibold">
               <Link

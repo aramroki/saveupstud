@@ -11,5 +11,5 @@ export function getSiteUrl(): string {
   if (vercelUrl) {
     return `https://${vercelUrl}`;
   }
-  return configured ?? "http://localhost:3000";
+  return "https://saveupstud.vercel.app";
 }

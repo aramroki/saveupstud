@@ -105,6 +105,87 @@ describe("budget tips", () => {
     expect(tips[0]?.id).toBe("dorm-vs-rent");
   });
 
+  it("skips a saving based only on an outdated dorm price", () => {
+    const tips = generateTips(
+      context({
+        benchmarks: [
+          {
+            id: 1,
+            cityId: 1,
+            category: "housing",
+            name: "Аренда 1к",
+            unit: "мес",
+            valueKzt: "232952",
+            priceDate: "2026-12-12",
+            sourceLabel: "fixture",
+            sourceUrl: null,
+            isDemo: false,
+          },
+          {
+            id: 2,
+            cityId: 1,
+            category: "housing",
+            name: "Общежитие (КазНУ граждане РК)",
+            unit: "мес",
+            valueKzt: "15000",
+            priceDate: "2024-08-07",
+            sourceLabel: "fixture",
+            sourceUrl: null,
+            isDemo: false,
+          },
+        ],
+      }),
+    );
+    expect(tips.find((tip) => tip.id === "dorm-vs-rent")).toBeUndefined();
+  });
+
+  it("uses a fresh dorm price when an outdated dorm is listed first", () => {
+    const tips = generateTips(
+      context({
+        benchmarks: [
+          {
+            id: 1,
+            cityId: 1,
+            category: "housing",
+            name: "Аренда 1к",
+            unit: "мес",
+            valueKzt: "232952",
+            priceDate: "2026-12-12",
+            sourceLabel: "fixture",
+            sourceUrl: null,
+            isDemo: false,
+          },
+          {
+            id: 2,
+            cityId: 1,
+            category: "housing",
+            name: "Общежитие (КазНУ граждане РК)",
+            unit: "мес",
+            valueKzt: "15000",
+            priceDate: "2024-08-07",
+            sourceLabel: "fixture",
+            sourceUrl: null,
+            isDemo: false,
+          },
+          {
+            id: 3,
+            cityId: 1,
+            category: "housing",
+            name: "Общежитие (свежий источник)",
+            unit: "мес",
+            valueKzt: "65000",
+            priceDate: "2026-12-01",
+            sourceLabel: "fixture",
+            sourceUrl: null,
+            isDemo: false,
+          },
+        ],
+      }),
+    );
+    const dorm = tips.find((tip) => tip.id === "dorm-vs-rent");
+    expect(dorm?.savingTiyn).toBe(16795200);
+  });
+
   it("limits the list to at most eight tips", () => {
     const totals = emptyCategoryTotals();
     totals.food = 25000000;

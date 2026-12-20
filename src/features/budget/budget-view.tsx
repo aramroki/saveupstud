@@ -248,12 +248,14 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                     <span className="text-sm">
                       {m.categories.labels[entry.category]} — {formatKzt(entry.tiyn)}
                     </span>
-                    <span
-                      className="h-3 rounded-sm bg-accent"
-                      style={{
-                        width: `${Math.max(4, Math.round((entry.tiyn / top[0].tiyn) * 100))}%`,
-                      }}
-                    />
+                    <svg className="h-3 w-full" aria-hidden="true">
+                      <rect
+                        width={`${Math.max(4, Math.round((entry.tiyn / top[0].tiyn) * 100))}%`}
+                        height="100%"
+                        rx="2"
+                        className="fill-accent"
+                      />
+                    </svg>
                   </li>
                 ))}
               </ul>

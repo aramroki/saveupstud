@@ -1,11 +1,11 @@
 "use client";
 
-import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatKzt } from "@/features/budget/money";
 import type { BudgetCatalog } from "@/features/budget/types";
@@ -62,16 +62,11 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
                 const id = `city-compare-${city.id}`;
                 return (
                   <span key={city.id} className="flex items-center gap-2">
-                    <Checkbox.Root
+                    <Checkbox
                       id={id}
                       checked={selected.includes(city.id)}
                       onCheckedChange={() => toggle(city.id)}
-                      className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
-                    >
-                      <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
-                        ✓
-                      </Checkbox.Indicator>
-                    </Checkbox.Root>
+                    />
                     <Label.Root htmlFor={id} className="text-sm">
                       {city.name}
                     </Label.Root>
