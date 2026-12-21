@@ -108,12 +108,13 @@ export function validatePricesIntegrity(
       issues.push(error("orphan_item", `Unknown item: ${row.item}`));
     }
 
-    const values = byItem.get(row.item) ?? [];
+    const group = `${row.city}|${row.item}|${row.unit}`;
+    const values = byItem.get(group) ?? [];
     values.push(row.price_kzt);
-    byItem.set(row.item, values);
+    byItem.set(group, values);
   }
 
-  for (const [item, values] of byItem) {
+  for (const [group, values] of byItem) {
     if (values.length < 5) continue;
     const sorted = [...values].sort((a, b) => a - b);
     const first = percentile(sorted, 0.25);
@@ -122,9 +123,12 @@ export function validatePricesIntegrity(
     if (iqr <= 0) continue;
     const lower = first - 1.5 * iqr;
     const upper = third + 1.5 * iqr;
+    const [city, item, unit] = group.split("|");
     for (const value of values) {
       if (value < lower || value > upper) {
-        issues.push(error("price_outlier", `Price outlier for ${item}: ${value}`));
+        issues.push(
+          error("price_outlier", `Price outlier for ${item} (${city}, ${unit}): ${value}`),
+        );
       }
     }
   }
