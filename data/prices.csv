@@ -10,17 +10,6 @@ city,store,store_category,item,item_category,unit,price_kzt,date,source_label,so
 Алматы,Kaspi Market,food,Овсяные хлопья,food,шт,439,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=овсяные+хлопья
 Алматы,Kaspi Market,food,Соль,food,шт,136,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=соль+пищевая
 Алматы,Kaspi Market,food,Вода,food,шт,315,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=вода+питьевая+без+газа
-Астана,Kaspi Market,food,Хлеб,food,шт,200,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=хлеб
-Астана,Kaspi Market,food,Масло подсолнечное,food,шт,919,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=масло+подсолнечное
-Астана,Kaspi Market,food,Сахар,food,шт,399,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=сахар+песок
-Астана,Kaspi Market,food,Картофель,food,кг,249,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=картофель
-Астана,Kaspi Market,food,Лук,food,кг,199,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=лук+репчатый
-Астана,Kaspi Market,food,Морковь,food,кг,235,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=морковь
-Астана,Kaspi Market,food,Курица,food,шт,2475,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=курица+охлажденная
-Астана,Kaspi Market,food,Гречка,food,шт,599,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=гречка
-Астана,Kaspi Market,food,Овсяные хлопья,food,шт,439,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=овсяные+хлопья
-Астана,Kaspi Market,food,Соль,food,шт,136,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=соль+пищевая
-Астана,Kaspi Market,food,Вода,food,шт,315,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=вода+питьевая+без+газа
 Алматы,Magnum,food,Молоко,food,л,549,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213490?city=almaty
 Алматы,Magnum,food,Яйца,food,шт,1939,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213310?city=almaty
 Алматы,Magnum,food,Рис,food,кг,845,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213294?city=almaty
@@ -51,54 +40,107 @@ city,store,store_category,item,item_category,unit,price_kzt,date,source_label,so
 Астана,Magnum,food,Кофе,food,шт,1699,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11685?city=astana
 Астана,Magnum,food,Тунец консервированный,food,шт,809,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213336?city=astana
 Астана,Magnum,food,Печенье,food,шт,365,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213736?city=astana
-Алматы,Arbuz,food,Хлеб,food,шт,250,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/287731
-Алматы,Arbuz,food,Молоко,food,шт,449,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/218440
-Алматы,Arbuz,food,Яйца,food,шт,1068,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/246952
-Алматы,Arbuz,food,Рис,food,шт,585,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/226767
-Алматы,Arbuz,food,Макароны,food,шт,346,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/19714
-Алматы,Arbuz,food,Мука,food,шт,343,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/228970
-Алматы,Arbuz,food,Масло сливочное,food,шт,685,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/226684
-Алматы,Arbuz,food,Масло подсолнечное,food,шт,2718,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/247629
-Алматы,Arbuz,food,Сахар,food,кг,390,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/330976
-Алматы,Arbuz,food,Чай,food,шт,1000,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/235363
-Алматы,Arbuz,food,Картофель,food,кг,220,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/190079
-Алматы,Arbuz,food,Лук,food,кг,199,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/19367
-Алматы,Arbuz,food,Морковь,food,кг,275,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/292578
-Алматы,Arbuz,food,Курица,food,кг,2080,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/239303
-Алматы,Arbuz,food,Говядина,food,шт,3359,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/314838
-Алматы,Arbuz,food,Сыр,food,шт,799,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/240664
-Алматы,Arbuz,food,Творог,food,шт,449,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/329378
-Алматы,Arbuz,food,Кефир,food,шт,471,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/191340
-Алматы,Arbuz,food,Сметана,food,шт,554,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/191692
-Алматы,Arbuz,food,Гречка,food,шт,353,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/226300
-Алматы,Arbuz,food,Овсяные хлопья,food,шт,289,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/339345
-Алматы,Arbuz,food,Соль,food,шт,136,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/19663
-Алматы,Arbuz,food,Кофе,food,шт,1569,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/224609
-Алматы,Arbuz,food,Вода,food,шт,475,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/244654
-Алматы,Arbuz,food,Тунец консервированный,food,шт,819,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/237481
-Алматы,Arbuz,food,Печенье,food,шт,525,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/almaty/catalog/item/219874
-Астана,Arbuz,food,Хлеб,food,шт,299,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/264463
-Астана,Arbuz,food,Молоко,food,шт,455,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/288318
-Астана,Arbuz,food,Яйца,food,шт,1206,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/242662
-Астана,Arbuz,food,Рис,food,шт,665,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/226302
-Астана,Arbuz,food,Макароны,food,шт,429,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/268452
-Астана,Arbuz,food,Мука,food,шт,343,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/228970
-Астана,Arbuz,food,Масло сливочное,food,шт,1000,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/281794
-Астана,Arbuz,food,Сахар,food,кг,379,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/19657
-Астана,Arbuz,food,Чай,food,шт,805,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/322561
-Астана,Arbuz,food,Картофель,food,кг,246,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/190079
-Астана,Arbuz,food,Лук,food,кг,222,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/242732
-Астана,Arbuz,food,Морковь,food,кг,218,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/292578
-Астана,Arbuz,food,Курица,food,кг,2080,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/239303
-Астана,Arbuz,food,Говядина,food,шт,3359,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/314838
-Астана,Arbuz,food,Сыр,food,шт,759,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/343428
-Астана,Arbuz,food,Творог,food,шт,436,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/257460
-Астана,Arbuz,food,Кефир,food,шт,509,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/267349
-Астана,Arbuz,food,Сметана,food,шт,805,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/20095
-Астана,Arbuz,food,Гречка,food,шт,365,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/334101
-Астана,Arbuz,food,Овсяные хлопья,food,шт,370,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/330572
-Астана,Arbuz,food,Соль,food,шт,135,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/19663
-Астана,Arbuz,food,Кофе,food,шт,1585,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/224609
-Астана,Arbuz,food,Вода,food,шт,535,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/316482
-Астана,Arbuz,food,Тунец консервированный,food,шт,760,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/237481
-Астана,Arbuz,food,Печенье,food,шт,388,2026-12-14,"Arbuz.kz (адресная витрина, 14.12.2026)",https://arbuz.kz/ru/astana/catalog/item/229961
+Алматы,Arbuz,food,Хлеб,food,шт,195,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/346175-diskont_hleb_aksai_nan_borodinskii_v_upakovke_400_g
+Алматы,Arbuz,food,Молоко,food,шт,449,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/218440-moloko_petropavlovskoe_2_5_m_u_0_9_l
+Алматы,Arbuz,food,Яйца,food,шт,735,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/246950-yaica_qarqus_pervaya_kategoriya_10_sht
+Алматы,Arbuz,food,Рис,food,шт,534,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/339337-ris_arnau_ak_marzhan_premium_1_kg
+Алматы,Arbuz,food,Макароны,food,шт,346,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/19714-makarony_sultan_spagetti_400_g
+Алматы,Arbuz,food,Мука,food,шт,343,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/228970-muka_cesna_pervyi_sort_1_kg
+Алматы,Arbuz,food,Масло сливочное,food,шт,685,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/226684-maslo_krestyanskoe_sladkoslivochnoe_osoboe_82_5_ekolin_180_g
+Алматы,Arbuz,food,Масло подсолнечное,food,шт,573,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/231828-maslo_zolotaya_semechka_podsolnechnoe_rafinirovannoe_500_ml
+Алматы,Arbuz,food,Сахар,food,кг,390,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/330976-sahar_pesok_kg
+Алматы,Arbuz,food,Чай,food,шт,415,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/225332-chai_assam_premium_25_pak_klassicheskii_
+Алматы,Arbuz,food,Картофель,food,кг,229,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/190079-kartofel_kg
+Алматы,Arbuz,food,Лук,food,кг,198,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/19367-luk_repchatyi_kg
+Алматы,Arbuz,food,Морковь,food,кг,258,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/292578-morkov_kg
+Алматы,Arbuz,food,Курица,food,кг,1295,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/354049-diskont_cyplenok_broilera_alel_ohlazhdennyi_na_podlozhke_kg
+Алматы,Arbuz,food,Говядина,food,шт,2299,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/333259-farsh_qaz_et_govyazhii_klassicheskii_zamorozhennyi_v_u_0_5_kg
+Алматы,Arbuz,food,Сыр,food,шт,600,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/321356-syr_bonfesto_ricotta_myagkii_persik_125_g
+Алматы,Arbuz,food,Творог,food,шт,507,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/188612-tvorog_adal_tradicionnyi_5_200_g
+Алматы,Arbuz,food,Кефир,food,шт,380,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/243013-kefir_n_tige_2_5_450_g
+Алматы,Arbuz,food,Сметана,food,шт,380,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/329998-smetana_molochnyi_bidonchik_20_0_2_kg_
+Алматы,Arbuz,food,Гречка,food,шт,353,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/226300-grechka_naturalnaya_kuhnya_700_g
+Алматы,Arbuz,food,Овсяные хлопья,food,шт,289,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/339345-hlopya_ovsyanye_arnau_gerkules_400_g
+Алматы,Arbuz,food,Соль,food,шт,132,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/252132-sol_assol_iodirovannaya_1_kg
+Алматы,Arbuz,food,Кофе,food,шт,1795,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/267463-kofe_nescafe_classic_crema_naturalnyi_rastvorimyi_poroshkoobraznyi_95_g
+Алматы,Arbuz,food,Вода,food,шт,195,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/295583-voda_arbuz_select_negazirovannaya_0_5_l
+Алматы,Arbuz,food,Тунец консервированный,food,шт,1159,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/244588-tunec_morskoi_rif_v_kuskah_v_sobstvennom_soku_185_g
+Алматы,Arbuz,food,Печенье,food,шт,265,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/240898-pechene_sultan_balkaimak_s_kremom_80_g
+Астана,Arbuz,food,Хлеб,food,шт,235,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/264459-hleb_stolichnyi_hleb_zhanat_pshenichnyi_450_g
+Астана,Arbuz,food,Молоко,food,шт,385,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/348390-diskont_moloko_rodina_2_5_1_l
+Астана,Arbuz,food,Яйца,food,шт,643,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/325381-yaica_kurinye_zhas_kanat_s1_10_sht
+Астана,Arbuz,food,Рис,food,шт,499,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/339337-ris_arnau_ak_marzhan_premium_1_kg
+Астана,Arbuz,food,Макароны,food,шт,321,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/335999-makarony_natura_bogata_rozhki_400_g
+Астана,Arbuz,food,Мука,food,шт,343,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/228970-muka_cesna_pervyi_sort_1_kg
+Астана,Arbuz,food,Масло сливочное,food,шт,989,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/281794-maslo_irtysh_slivochnoe_72_5_180_g
+Астана,Arbuz,food,Масло подсолнечное,food,шт,795,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/229047-maslo_car_podsolnechnoe_1_l
+Астана,Arbuz,food,Сахар,food,кг,379,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/330976-sahar_pesok_kg
+Астана,Arbuz,food,Чай,food,шт,420,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/346461-chai_bayce_keniya_masai_mara_granulirovannyi_25_paketikov
+Астана,Arbuz,food,Картофель,food,кг,249,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/190079-kartofel_kg
+Астана,Arbuz,food,Лук,food,кг,222,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/242732-luk_repchatyi_kg
+Астана,Arbuz,food,Морковь,food,кг,215,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/292578-morkov_kg
+Астана,Arbuz,food,Курица,food,кг,1604,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/215137-cyplenok_ukpf_zamorozhennyi_kg
+Астана,Arbuz,food,Говядина,food,шт,2628,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/323090-farsh_adal_food_govyazhii_500_g
+Астана,Arbuz,food,Сыр,food,шт,609,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/321356-syr_bonfesto_ricotta_myagkii_persik_125_g
+Астана,Arbuz,food,Творог,food,шт,436,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/257460-tvorog_zenchenko_i_ko_fasovannyi_5_200_g
+Астана,Arbuz,food,Кефир,food,шт,380,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/243013-kefir_n_tige_2_5_450_g
+Астана,Arbuz,food,Сметана,food,шт,359,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/331561-smetana_golden_milk_20_200_g
+Астана,Arbuz,food,Гречка,food,шт,353,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/226300-grechka_naturalnaya_kuhnya_700_g
+Астана,Arbuz,food,Овсяные хлопья,food,шт,297,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/244227-hlopya_cesna_gerkules_ovsyanye_400_g
+Астана,Arbuz,food,Соль,food,шт,135,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/19663-sol_araltuz_iodirovannaya_1_kg
+Астана,Arbuz,food,Кофе,food,шт,1215,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/260386-kofe_maccoffee_original_10_paketikov_200_g
+Астана,Arbuz,food,Вода,food,шт,205,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/239464-voda_dalina_premium_negazirovannaya_1_l
+Астана,Arbuz,food,Тунец консервированный,food,шт,1209,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/230638-tunec_sk_skipdzhek_file_v_masle_140_g
+Астана,Arbuz,food,Печенье,food,шт,265,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/astana/catalog/item/240898-pechene_sultan_balkaimak_s_kremom_80_g
+Алматы,Galmart,food,Хлеб,food,шт,214,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/13873
+Алматы,Galmart,food,Молоко,food,шт,525,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/191635
+Алматы,Galmart,food,Яйца,food,шт,730,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/11192
+Алматы,Galmart,food,Рис,food,шт,496,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/36438
+Алматы,Galmart,food,Макароны,food,шт,385,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9014
+Алматы,Galmart,food,Мука,food,шт,341,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/103177
+Алматы,Galmart,food,Масло сливочное,food,шт,1093,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/14248
+Алматы,Galmart,food,Масло подсолнечное,food,шт,879,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/12532
+Алматы,Galmart,food,Сахар,food,кг,582,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/112822
+Алматы,Galmart,food,Чай,food,шт,250,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/85153
+Алматы,Galmart,food,Картофель,food,кг,308,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/27314
+Алматы,Galmart,food,Лук,food,кг,143,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9609
+Алматы,Galmart,food,Морковь,food,кг,280,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/18535
+Алматы,Galmart,food,Курица,food,кг,1805,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/10048
+Алматы,Galmart,food,Говядина,food,шт,2752,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/206941
+Алматы,Galmart,food,Сыр,food,шт,1410,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/155798
+Алматы,Galmart,food,Творог,food,шт,551,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/10653
+Алматы,Galmart,food,Кефир,food,шт,378,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/11384
+Алматы,Galmart,food,Сметана,food,шт,456,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/6984
+Алматы,Galmart,food,Гречка,food,шт,352,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/14475
+Алматы,Galmart,food,Овсяные хлопья,food,шт,430,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/15376
+Алматы,Galmart,food,Соль,food,шт,132,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/145248
+Алматы,Galmart,food,Кофе,food,шт,2455,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/181527
+Алматы,Galmart,food,Вода,food,шт,245,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/229113
+Алматы,Galmart,food,Тунец консервированный,food,шт,1465,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/224823
+Алматы,Galmart,food,Печенье,food,шт,275,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9186
+Астана,Galmart,food,Хлеб,food,шт,191,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/13873
+Астана,Galmart,food,Молоко,food,шт,513,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/16027
+Астана,Galmart,food,Яйца,food,шт,515,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/230276
+Астана,Galmart,food,Рис,food,шт,741,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/191511
+Астана,Galmart,food,Макароны,food,шт,466,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9014
+Астана,Galmart,food,Мука,food,шт,341,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/103177
+Астана,Galmart,food,Масло сливочное,food,шт,415,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/53690
+Астана,Galmart,food,Масло подсолнечное,food,шт,969,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/12542
+Астана,Galmart,food,Сахар,food,шт,616,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/180965
+Астана,Galmart,food,Чай,food,шт,250,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/85153
+Астана,Galmart,food,Картофель,food,кг,352,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9597
+Астана,Galmart,food,Лук,food,кг,285,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9609
+Астана,Galmart,food,Морковь,food,кг,278,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9622
+Астана,Galmart,food,Курица,food,кг,1741,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/10048
+Астана,Galmart,food,Говядина,food,шт,2752,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/206941
+Астана,Galmart,food,Сыр,food,шт,1430,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/155798
+Астана,Galmart,food,Творог,food,шт,434,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/11071
+Астана,Galmart,food,Кефир,food,шт,378,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/11384
+Астана,Galmart,food,Сметана,food,шт,434,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/11076
+Астана,Galmart,food,Гречка,food,шт,352,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/14475
+Астана,Galmart,food,Овсяные хлопья,food,шт,300,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/233107
+Астана,Galmart,food,Соль,food,шт,140,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/11836
+Астана,Galmart,food,Кофе,food,шт,3190,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/231076
+Астана,Galmart,food,Вода,food,шт,290,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/14926
+Астана,Galmart,food,Тунец консервированный,food,шт,1535,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/207740
+Астана,Galmart,food,Печенье,food,шт,285,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9186
