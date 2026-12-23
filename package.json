@@ -59,7 +59,7 @@
     "@axe-core/playwright": "4.14.1",
     "@capacitor/cli": "^9.2.0",
     "@lhci/cli": "0.17.0",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
