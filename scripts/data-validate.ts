@@ -78,8 +78,9 @@ const knownItems = new Set(
 );
 
 const benchmarkRowsRaw = readCsv(file("benchmarks.csv"));
+const benchmarkSchema = benchmarkRowSchema();
 const benchmarkRows = benchmarkRowsRaw.flatMap((row) => {
-  const parsed = benchmarkRowSchema.safeParse(row);
+  const parsed = benchmarkSchema.safeParse(row);
   if (!parsed.success) {
     issues.push({
       level: "error",
@@ -91,6 +92,7 @@ const benchmarkRows = benchmarkRowsRaw.flatMap((row) => {
   return [parsed.data];
 });
 const seenBenchmarks = new Set<string>();
+const staleBenchmarkBefore = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
 for (const row of benchmarkRows) {
   const key = benchmarkKey(row);
   if (seenBenchmarks.has(key)) {
@@ -106,6 +108,13 @@ for (const row of benchmarkRows) {
       level: "error",
       code: "missing_source",
       message: `Missing source for benchmark: ${key}`,
+    });
+  }
+  if (row.price_date < staleBenchmarkBefore) {
+    issues.push({
+      level: "warning",
+      code: "stale_benchmark",
+      message: `Benchmark older than 90 days: ${key}`,
     });
   }
 }

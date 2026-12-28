@@ -48,6 +48,7 @@ function catalog(): BudgetCatalog {
     cities: [
       { id: 1, name: "Алматы", region: null },
       { id: 2, name: "Астана", region: null },
+      { id: 3, name: "Шымкент", region: null },
     ],
     prices: [
       price(1, 1, "Хлеб", "шт", "200"),
@@ -67,16 +68,24 @@ function catalog(): BudgetCatalog {
       benchmark(1, "utilities", "Коммуналка", "20000"),
       benchmark(2, "housing", "Аренда", "120000"),
       benchmark(2, "utilities", "Коммуналка", "18000"),
+      benchmark(3, "housing", "Аренда 1-комнатной квартиры (вне центра)", "160500"),
+      benchmark(3, "utilities", "Коммунальные услуги (85 м²)", "16666.67"),
     ],
   };
 }
 
 describe("city comparison", () => {
-  it("excludes a city missing a typical basket position", () => {
+  it("keeps a city with benchmarks and shows a dash when the grocery basket is incomplete", () => {
     const result = compareCities([1, 2], catalog());
-    expect(result.rows).toHaveLength(1);
+    expect(result.rows).toHaveLength(2);
     expect(result.rows[0]?.cityName).toBe("Алматы");
-    expect(result.excluded).toEqual([{ cityId: 2, cityName: "Астана", missing: ["Яйца"] }]);
+    expect(result.rows[0]?.basketComplete).toBe(true);
+    expect(result.rows[1]?.cityName).toBe("Астана");
+    expect(result.rows[1]?.basketComplete).toBe(false);
+    expect(result.rows[1]?.basketTiyn).toBeNull();
+    expect(result.rows[1]?.totalTiyn).toBeNull();
+    expect(result.rows[1]?.missing).toEqual(["Яйца"]);
+    expect(result.cheapestCityId).toBe(1);
   });
 
   it("marks the cheapest complete city and keeps sources", () => {
@@ -97,20 +106,42 @@ describe("city comparison", () => {
       id: 99,
       cityId: 1,
       category: "housing",
-      name: "Общежитие (КазНУ граждане РК)",
+      name: "Общежитие (AlmaU Student Point)",
       unit: "мес",
-      valueKzt: "15000",
-      priceDate: "2024-08-07",
+      valueKzt: "65000",
+      priceDate: "2026-07-28",
       sourceLabel: "fixture",
       sourceUrl: null,
       isDemo: false,
     });
     const withDorm = compareCities([1, 2], data);
     expect(withDorm.rows[0]?.totalTiyn).toBe(withoutDorm.rows[0]?.totalTiyn);
+    expect(withDorm.rows[0]?.dormLines).toEqual([
+      expect.objectContaining({ label: "Общежитие (AlmaU Student Point)", unit: "мес" }),
+    ]);
+  });
+
+  it("compares a city that has cost-of-living benchmarks but no grocery prices", () => {
+    const result = compareCities([1, 3], catalog());
+    const shymkent = result.rows.find((row) => row.cityName === "Шымкент");
+    expect(shymkent).toBeDefined();
+    expect(shymkent?.basketComplete).toBe(false);
+    expect(shymkent?.basketTiyn).toBeNull();
+    expect(shymkent?.totalTiyn).toBeNull();
+    expect(shymkent?.benchmarkTiyn).toBeGreaterThan(0);
+    expect(shymkent?.missing).toEqual([
+      "Хлеб",
+      "Молоко",
+      "Макароны",
+      "Картофель",
+      "Курица",
+      "Яйца",
+    ]);
+    expect(result.excluded).toEqual([]);
   });
 
   it("never invents an average for a city without data", () => {
-    const result = compareCities([3], catalog());
+    const result = compareCities([4], catalog());
     expect(result.rows).toEqual([]);
     expect(result.cheapestCityId).toBeNull();
   });

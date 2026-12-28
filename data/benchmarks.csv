@@ -1,15 +1,75 @@
 city,category,name,unit,value_kzt,price_date,source_label,source_url
-Алматы,housing,Аренда 1-комнатной квартиры (вне центра),мес,232952,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
-Алматы,utilities,Коммунальные услуги (85 м²),мес,39290,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
-Алматы,transport,Проездной месячный,мес,9900,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
-Алматы,communication,Мобильная связь,мес,4999,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
-Алматы,communication,Интернет широкополосный,мес,7237,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
-Астана,housing,Аренда 1-комнатной квартиры (вне центра),мес,188750,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
-Астана,utilities,Коммунальные услуги (85 м²),мес,29455,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
-Астана,transport,Проездной месячный,мес,7500,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
-Астана,communication,Мобильная связь,мес,4776,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
-Астана,communication,Интернет широкополосный,мес,7131,2026-12-12,Numbeo (обновл. 12.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
-Алматы,housing,Общежитие (КазНУ граждане РК),мес,15000,2024-08-07,Informburo.kz (07.08.2024),https://informburo.kz/stati/skolko-stoit-koiko-mesto-v-studenceskix-obshhezitiyax-almaty-i-kakovy-usloviya-prozivaniya
+Алматы,housing,Аренда 1-комнатной квартиры (вне центра),мес,232952.38,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,utilities,Коммунальные услуги (85 м²),мес,39289.55,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,transport,Проездной месячный,мес,9900,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,communication,Мобильная связь,мес,4998.90,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
+Алматы,communication,Интернет широкополосный,мес,7389.60,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Almaty
 Алматы,housing,Общежитие (AlmaU Student Point),мес,65000,2026-07-28,Youth.kz (28.07.2026),https://youth.kz/article/skolko-stoyat-mesta-v-obshezhitiyah-kazahstana-v-2026-godu-kgHm4D9Iaabh1h9CyS8x
+Астана,housing,Аренда 1-комнатной квартиры (вне центра),мес,188750,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,utilities,Коммунальные услуги (85 м²),мес,29455.39,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,transport,Проездной месячный,мес,7500,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,communication,Мобильная связь,мес,4848,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
+Астана,communication,Интернет широкополосный,мес,6573.15,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Astana
 Астана,housing,Общежитие (КазАТИУ от),мес,14300,2026-07-28,Youth.kz (28.07.2026),https://youth.kz/article/skolko-stoyat-mesta-v-obshezhitiyah-kazahstana-v-2026-godu-kgHm4D9Iaabh1h9CyS8x
 Астана,housing,Общежитие (ЕНУ от),мес,22000,2026-07-28,Youth.kz (28.07.2026),https://youth.kz/article/skolko-stoyat-mesta-v-obshezhitiyah-kazahstana-v-2026-godu-kgHm4D9Iaabh1h9CyS8x
+Шымкент,housing,Аренда 1-комнатной квартиры (вне центра),мес,160500,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Shymkent-Kazakhstan
+Шымкент,utilities,Коммунальные услуги (85 м²),мес,16666.67,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Shymkent-Kazakhstan
+Шымкент,communication,Мобильная связь,мес,4731.25,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Shymkent-Kazakhstan
+Шымкент,communication,Интернет широкополосный,мес,6407.98,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Shymkent-Kazakhstan
+Шымкент,housing,Общежитие (ЮКУ Ауэзова №5),мес,8000,2026-08-28,Ońtústik TV (28.08.2026),https://ontustiktv.kz/ru/news/63735
+Караганда,housing,Аренда 1-комнатной квартиры (вне центра),мес,168714.29,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Karagandy-Kazakhstan
+Караганда,utilities,Коммунальные услуги (85 м²),мес,27071.43,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Karagandy-Kazakhstan
+Караганда,transport,Проездной месячный,мес,7000,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Karagandy-Kazakhstan
+Караганда,communication,Мобильная связь,мес,4248.12,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Karagandy-Kazakhstan
+Караганда,communication,Интернет широкополосный,мес,5500,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Karagandy-Kazakhstan
+Караганда,housing,Общежитие (КМУ №2 №4 №7),мес,30000,2026-12-23,КМУ имени Петра Поспелова (23.12.2026),https://muk.qmu.kz/ru/obyavleniya/uvazhaemye-obuchayushchiesya-nao-kmu-imeni-petra-pospelova0812/
+Караганда,housing,Общежитие (КМУ №3 №6),мес,35000,2026-12-23,КМУ имени Петра Поспелова (23.12.2026),https://muk.qmu.kz/ru/obyavleniya/uvazhaemye-obuchayushchiesya-nao-kmu-imeni-petra-pospelova0812/
+Караганда,housing,Общежитие (КМУ №1),мес,40000,2026-12-23,КМУ имени Петра Поспелова (23.12.2026),https://muk.qmu.kz/ru/obyavleniya/uvazhaemye-obuchayushchiesya-nao-kmu-imeni-petra-pospelova0812/
+Караганда,housing,Общежитие (КМУ №5),мес,45000,2026-12-23,КМУ имени Петра Поспелова (23.12.2026),https://muk.qmu.kz/ru/obyavleniya/uvazhaemye-obuchayushchiesya-nao-kmu-imeni-petra-pospelova0812/
+Караганда,housing,Общежитие (КарТУ Студенттер үйі и №3),мес,12800,2026-07-23,КарТУ имени А. Сагинова (23.07.2026),https://www.kstu.kz/saginov-technical-university-zhata-hanasyna-ornalasu/
+Караганда,housing,Общежитие (КарТУ Армандастар Ордасы),мес,20500,2026-07-23,КарТУ имени А. Сагинова (23.07.2026),https://www.kstu.kz/saginov-technical-university-zhata-hanasyna-ornalasu/
+Актобе,housing,Аренда 1-комнатной квартиры (вне центра),мес,129285.71,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Aktobe-Kazakhstan
+Актобе,utilities,Коммунальные услуги (85 м²),мес,26166.67,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Aktobe-Kazakhstan
+Актобе,transport,Проездной месячный,мес,8000,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Aktobe-Kazakhstan
+Актобе,communication,Мобильная связь,мес,4772.41,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Aktobe-Kazakhstan
+Актобе,communication,Интернет широкополосный,мес,7400,2026-12-26,Numbeo (обновл. 26.12.2026),https://www.numbeo.com/cost-of-living/in/Aktobe-Kazakhstan
+Актобе,housing,Общежитие (ЗКМУ №5 шестиместная),мес,16000,2026-07-03,ЗКМУ имени Марата Оспанова (03.07.2026),https://ospanov.university/priem/pdf/price/price_dormitory-26-en.pdf
+Актобе,housing,Общежитие (ЗКМУ №5 пятиместная),мес,18000,2026-07-03,ЗКМУ имени Марата Оспанова (03.07.2026),https://ospanov.university/priem/pdf/price/price_dormitory-26-en.pdf
+Актобе,housing,Общежитие (ЗКМУ №3 трёхместная),мес,20000,2026-07-03,ЗКМУ имени Марата Оспанова (03.07.2026),https://ospanov.university/priem/pdf/price/price_dormitory-26-en.pdf
+Актобе,housing,Общежитие (ЗКМУ №5 двухместная),мес,22000,2026-07-03,ЗКМУ имени Марата Оспанова (03.07.2026),https://ospanov.university/priem/pdf/price/price_dormitory-26-en.pdf
+Актобе,housing,Общежитие (ЗКМУ №1 №2 №3 №4),мес,25000,2026-07-03,ЗКМУ имени Марата Оспанова (03.07.2026),https://ospanov.university/priem/pdf/price/price_dormitory-26-en.pdf
+Павлодар,housing,Аренда 1-комнатной квартиры (вне центра),мес,253000,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Pavlodar-Kazakhstan
+Павлодар,utilities,Коммунальные услуги (85 м²),мес,28310.19,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Pavlodar-Kazakhstan
+Павлодар,communication,Мобильная связь,мес,5332.25,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Pavlodar-Kazakhstan
+Павлодар,communication,Интернет широкополосный,мес,10166.67,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Pavlodar-Kazakhstan
+Павлодар,housing,Общежитие (Торайгыров университет),10 мес,158000,2026-12-28,Торайгыров университет (официальная страница общежитий 2026–2027),https://tou.edu.kz/ru/abiturient/2014-06-19-03-19-33/dom-studentov-obshchezhitie
+Павлодар,housing,Общежитие (Маргулан университет №1),мес,21000,2026-08-01,Маргулан университет (прейскурант с 01.08.2026),https://www.ppu.edu.kz/doc/2026/iuli/0807/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%9E%D0%91%D0%A9%D0%95%D0%96%D0%98%D0%A2%D0%98%D0%95%202026-2027%20%D1%83%D1%87%20%D0%B3%D0%BE%D0%B4.PDF
+Павлодар,housing,Общежитие (Маргулан университет №2),мес,26000,2026-08-01,Маргулан университет (прейскурант с 01.08.2026),https://www.ppu.edu.kz/doc/2026/iuli/0807/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%9E%D0%91%D0%A9%D0%95%D0%96%D0%98%D0%A2%D0%98%D0%95%202026-2027%20%D1%83%D1%87%20%D0%B3%D0%BE%D0%B4.PDF
+Усть-Каменогорск,housing,Аренда 1-комнатной квартиры (вне центра),мес,77500,2026-11-23,Numbeo (обновл. 23.11.2026),https://www.numbeo.com/cost-of-living/in/Oskemen-Kazakhstan
+Усть-Каменогорск,utilities,Коммунальные услуги (85 м²),мес,22500,2026-11-23,Numbeo (обновл. 23.11.2026),https://www.numbeo.com/cost-of-living/in/Oskemen-Kazakhstan
+Усть-Каменогорск,communication,Мобильная связь,мес,6500,2026-11-23,Numbeo (обновл. 23.11.2026),https://www.numbeo.com/cost-of-living/in/Oskemen-Kazakhstan
+Усть-Каменогорск,communication,Интернет широкополосный,мес,12500,2026-11-23,Numbeo (обновл. 23.11.2026),https://www.numbeo.com/cost-of-living/in/Oskemen-Kazakhstan
+Усть-Каменогорск,housing,Общежитие (ВКУ имени Аманжолова),мес,15000,2026-08-11,ВКУ имени Сарсена Аманжолова (11.08.2026),https://vku.edu.kz/%d0%bf%d0%be%d1%80%d1%8f%d0%b4%d0%be%d0%ba-%d0%b7%d0%b0%d1%81%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1%d1%83%d1%87%d0%b0%d1%8e%d1%89%d0%b8%d1%85%d1%81%d1%8f-%d0%b2-%d0%b4%d0%be%d0%bc%d0%b0-3/
+Костанай,housing,Аренда 1-комнатной квартиры (вне центра),мес,164800,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Kustanay-Kazakhstan
+Костанай,utilities,Коммунальные услуги (85 м²),мес,34954.55,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Kustanay-Kazakhstan
+Костанай,communication,Мобильная связь,мес,5632.25,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Kustanay-Kazakhstan
+Костанай,communication,Интернет широкополосный,мес,7166.67,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Kustanay-Kazakhstan
+Костанай,housing,Общежитие (КРУ имени Байтұрсынұлы),мес,16000,2026-07-13,КРУ имени Ахмет Байтұрсынұлы (13.07.2026),https://ksu.edu.kz/rectors-blog/rules/?p=6
+Атырау,housing,Аренда 1-комнатной квартиры (вне центра),мес,213500,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Atyrau-Kazakhstan
+Атырау,utilities,Коммунальные услуги (85 м²),мес,25208.33,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Atyrau-Kazakhstan
+Атырау,transport,Проездной месячный,мес,10000,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Atyrau-Kazakhstan
+Атырау,communication,Мобильная связь,мес,4997.31,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Atyrau-Kazakhstan
+Атырау,communication,Интернет широкополосный,мес,5833.33,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Atyrau-Kazakhstan
+Атырау,housing,Общежитие (Атырауский университет №1),мес,10000,2025-11-28,Атырауский университет имени Х. Досмухамедова (28.11.2025),https://www.atyrau.edu.kz/en/Information/Info?name=%D0%9E%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D1%8F
+Атырау,housing,Общежитие (Атырауский университет №2),мес,12000,2025-11-28,Атырауский университет имени Х. Досмухамедова (28.11.2025),https://www.atyrau.edu.kz/en/Information/Info?name=%D0%9E%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D1%8F
+Атырау,housing,Общежитие (Атырауский университет №3),мес,15000,2025-11-28,Атырауский университет имени Х. Досмухамедова (28.11.2025),https://www.atyrau.edu.kz/en/Information/Info?name=%D0%9E%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D1%8F
+Тараз,utilities,Коммунальные услуги (85 м²),мес,30000,2026-10-02,Numbeo (обновл. 02.10.2026),https://www.numbeo.com/cost-of-living/in/Taraz-Kazakhstan
+Тараз,communication,Мобильная связь,мес,5000,2026-10-02,Numbeo (обновл. 02.10.2026),https://www.numbeo.com/cost-of-living/in/Taraz-Kazakhstan
+Тараз,communication,Интернет широкополосный,мес,5000,2026-10-02,Numbeo (обновл. 02.10.2026),https://www.numbeo.com/cost-of-living/in/Taraz-Kazakhstan
+Актау,housing,Аренда 1-комнатной квартиры (вне центра),мес,160500,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Aktau-Kazakhstan
+Актау,utilities,Коммунальные услуги (85 м²),мес,22500,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Aktau-Kazakhstan
+Актау,communication,Мобильная связь,мес,4622.31,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Aktau-Kazakhstan
+Актау,communication,Интернет широкополосный,мес,5666.67,2026-12-14,Numbeo (обновл. 14.12.2026),https://www.numbeo.com/cost-of-living/in/Aktau-Kazakhstan
+Актау,housing,Общежитие (YU №1 от),мес,7000,2026-12-28,Yessenov University (приём 2026–2027),https://dormitory.yu.edu.kz/
+Актау,housing,Общежитие (YU №2 и №3 от),мес,10500,2026-12-28,Yessenov University (приём 2026–2027),https://dormitory.yu.edu.kz/
+Актау,housing,Общежитие (YU №4 от),мес,11500,2026-12-28,Yessenov University (приём 2026–2027),https://dormitory.yu.edu.kz/

@@ -21,8 +21,9 @@ async function main(): Promise<void> {
   const valid: BenchmarkRow[] = [];
   const rejected: string[] = [];
   const seen = new Set<string>();
+  const schema = benchmarkRowSchema();
   rawRows.forEach((row, index) => {
-    const parsed = benchmarkRowSchema.safeParse(row);
+    const parsed = schema.safeParse(row);
     if (!parsed.success) {
       rejected.push(`line ${index + 2}: ${parsed.error.message}`);
       return;
