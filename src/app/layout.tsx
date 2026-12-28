@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BrandMark } from "@/components/brand-mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { golosText, literata } from "@/lib/fonts";
 import { getServerLang, getServerMessages } from "@/lib/i18n-server";
 import { LangProvider } from "@/lib/i18n-client";
 import { getSiteUrl } from "@/lib/site-url";
@@ -20,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: {
       default: messages.meta.title,
-      template: `%s — ${messages.common.appName}`,
+      template: `%s · ${messages.common.appName}`,
     },
     description: messages.meta.description,
     applicationName: messages.common.appName,
@@ -48,54 +50,66 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   await connection();
   const lang = await getServerLang();
   const messages = await getServerMessages();
+  const navItems = [
+    { href: "/abiturient", label: messages.nav.admission },
+    { href: "/budget", label: messages.nav.budget },
+    { href: "/food", label: messages.nav.food },
+    { href: "/cities", label: messages.nav.cities },
+    { href: "/favorites", label: messages.nav.favorites },
+    { href: "/compare", label: messages.nav.compare },
+  ];
+
   return (
-    <html lang={lang} data-scroll-behavior="smooth">
+    <html
+      lang={lang}
+      data-scroll-behavior="smooth"
+      className={`${golosText.variable} ${literata.variable}`}
+    >
       <body className="flex min-h-screen flex-col antialiased">
         <LangProvider initialLang={lang}>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-4 focus:py-2"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-paper focus:px-4 focus:py-2"
           >
             {messages.nav.skipToContent}
           </a>
-          <header className="border-b border-line">
-            <nav
-              aria-label={messages.nav.mainNavigation}
-              className="mx-auto flex max-w-[var(--app-content-width)] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4"
-            >
-              <Link href="/" className="font-semibold">
-                {messages.common.appName}
+          <header className="border-b border-line bg-paper">
+            <div className="mx-auto flex max-w-[var(--app-content-width)] flex-col gap-3 px-6 py-4">
+              <Link href="/" className="flex w-fit items-center gap-3 text-text">
+                <BrandMark className="size-8 text-text" />
+                <span className="font-display text-xl tracking-tight">
+                  {messages.common.appName}
+                </span>
               </Link>
-              <ul className="flex flex-wrap gap-4 text-sm">
-                <li>
-                  <Link href="/abiturient">{messages.nav.admission}</Link>
-                </li>
-                <li>
-                  <Link href="/budget">{messages.nav.budget}</Link>
-                </li>
-                <li>
-                  <Link href="/food">{messages.nav.food}</Link>
-                </li>
-                <li>
-                  <Link href="/cities">{messages.nav.cities}</Link>
-                </li>
-                <li>
-                  <Link href="/favorites">{messages.nav.favorites}</Link>
-                </li>
-                <li>
-                  <Link href="/compare">{messages.nav.compare}</Link>
-                </li>
-              </ul>
-              <LanguageSwitcher />
-            </nav>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <nav aria-label={messages.nav.mainNavigation}>
+                  <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                    {navItems.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="inline-flex min-h-11 items-center text-muted hover:text-text"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <LanguageSwitcher />
+              </div>
+            </div>
           </header>
           <div className="flex-1">{children}</div>
-          <footer className="border-t border-line">
-            <div className="mx-auto flex max-w-[var(--app-content-width)] flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">
-              <Link href="/about">{messages.nav.about}</Link>
-              <Link href="/privacy">{messages.privacy.title}</Link>
-              <Link href="/disclaimer">{messages.disclaimer.title}</Link>
-              <a href={`mailto:${messages.common.contact}`}>{messages.common.contact}</a>
+          <footer className="border-t border-line bg-paper">
+            <div className="mx-auto flex max-w-[var(--app-content-width)] flex-col gap-3 px-6 py-6 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <p className="font-display text-text">{messages.common.appName}</p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                <Link href="/about">{messages.nav.about}</Link>
+                <Link href="/privacy">{messages.privacy.title}</Link>
+                <Link href="/disclaimer">{messages.disclaimer.title}</Link>
+                <a href={`mailto:${messages.common.contact}`}>{messages.common.contact}</a>
+              </div>
             </div>
           </footer>
         </LangProvider>

@@ -6,7 +6,11 @@ const SubmitScoresForm = dynamic(
   () => import("./submit-scores-form").then((module) => module.SubmitScoresForm),
   {
     ssr: false,
-    loading: () => <p aria-busy="true">…</p>,
+    loading: () => (
+      <p className="text-sm text-muted" aria-busy="true">
+        …
+      </p>
+    ),
   },
 );
 

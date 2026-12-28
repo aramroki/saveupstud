@@ -28,7 +28,13 @@ export function FavoritesView() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
   if (favorites.length === 0) {
     return <EmptyState title={messages.favorites.title} description={messages.favorites.empty} />;
   }
@@ -38,14 +44,11 @@ export function FavoritesView() {
       {favorites.map((item) => {
         const key = compareKey(item);
         return (
-          <article
-            key={key}
-            className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5"
-          >
-            <h2 className="text-base font-semibold">{item.gopName ?? item.gop_code}</h2>
+          <article key={key} className="panel flex flex-col gap-3 p-5">
+            <h2 className="text-base">{item.gopName ?? item.gop_code}</h2>
             <p className="text-sm text-muted">{item.universityName ?? item.university_code}</p>
             {item.minScore !== undefined && (
-              <p className="text-sm">
+              <p className="num text-sm">
                 {messages.admission.results.minScoreLabel}: {item.minScore}
               </p>
             )}
@@ -68,7 +71,7 @@ export function FavoritesView() {
       })}
       <p className="text-sm text-muted">{messages.favorites.limit}</p>
       <Link
-        className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-contrast"
+        className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-4 py-2 text-sm font-medium text-accent-contrast"
         href="/compare"
       >
         {messages.favorites.compareSelected}

@@ -18,7 +18,13 @@ export function CompareView() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
   if (items.length < 2) {
     return (
       <EmptyState
@@ -29,8 +35,8 @@ export function CompareView() {
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-line">
-      <table className="w-full min-w-[36rem] border-collapse text-sm">
+    <div className="panel overflow-x-auto">
+      <table className="num w-full min-w-[36rem] border-collapse text-sm">
         <caption className="sr-only">{messages.compare.title}</caption>
         <thead>
           <tr className="bg-surface text-left">

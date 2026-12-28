@@ -76,22 +76,20 @@ export function SubmitScoresForm() {
                 onChange={(event) =>
                   setDraft((current) => ({ ...current, [key]: event.target.value }))
                 }
-                className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
+                className="field num"
               />
             </div>
           );
         })}
       </fieldset>
 
-      <p className="text-sm text-muted" aria-live="polite">
+      <p className="num text-sm text-muted" aria-live="polite">
         {messages.admission.form.total
           .replace("{total}", String(total))
           .replace("{max}", String(ENT_MAX_TOTAL))}
       </p>
       <p className="text-sm text-muted">{messages.admission.form.subjectsSaved}</p>
-      <p className="rounded-md border border-line bg-surface p-3 text-sm text-muted">
-        {messages.admission.form.subjectFilterSoon}
-      </p>
+      <p className="panel p-3 text-sm text-muted">{messages.admission.form.subjectFilterSoon}</p>
       {error && (
         <p className="text-sm text-danger" role="alert">
           {error}

@@ -1,8 +1,9 @@
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { Disclaimer } from "@/features/admission/components/disclaimer";
 import { FiltersForm } from "@/features/admission/components/filters-form";
 import { ResultList } from "@/features/admission/components/result-list";
-import { totalScore } from "@/lib/config/ent";
+import { ENT_MAX_TOTAL, totalScore } from "@/lib/config/ent";
 import { getUniversities, searchAdmissionPage } from "@/features/admission/queries";
 import { parseSearchParams } from "@/features/admission/schema";
 import { getServerMessages } from "@/lib/i18n-server";
@@ -36,17 +37,23 @@ export default async function ResultsPage({
 
   return (
     <main id="main" className="mx-auto w-full max-w-[var(--app-content-width)] px-6 py-10">
-      <h1 className="text-2xl font-semibold">{messages.admission.results.title}</h1>
-      <p className="mt-2 text-sm text-muted" aria-live="polite">
+      <PageHeader title={messages.admission.results.title} />
+      <p className="num mt-3 text-sm text-muted" aria-live="polite">
         {messages.admission.results.count.replace("{count}", String(items.length))}
+        {" · "}
+        <span className="text-text">
+          {messages.admission.form.total
+            .replace("{total}", String(total))
+            .replace("{max}", String(ENT_MAX_TOTAL))}
+        </span>
       </p>
       <div className="mt-6">
         <Disclaimer />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[20rem_1fr]">
-        <aside aria-label={messages.admission.filters.title}>
-          <h2 className="mb-4 text-lg font-semibold">{messages.admission.filters.title}</h2>
+        <aside aria-label={messages.admission.filters.title} className="panel h-fit p-5">
+          <h2 className="mb-4 text-lg">{messages.admission.filters.title}</h2>
           <FiltersForm params={params} universities={universities} />
         </aside>
 

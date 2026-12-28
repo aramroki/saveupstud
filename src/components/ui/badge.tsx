@@ -5,18 +5,18 @@ type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 const tones = {
-  above: "bg-success/15 text-success",
-  near: "bg-warning/15 text-warning",
-  below: "bg-danger/15 text-danger",
-  neutral: "bg-surface text-muted",
-  success: "bg-success/15 text-success",
-  warning: "bg-warning/15 text-warning",
+  above: "border-success text-success",
+  near: "border-warning text-warning",
+  below: "border-danger text-danger",
+  neutral: "border-line text-muted",
+  success: "border-success text-success",
+  warning: "border-warning text-warning",
 };
 
 export function Badge({ tone = "neutral", className = "", ...props }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-sm px-2 py-1 text-xs font-medium ${tones[tone]} ${className}`}
+      className={`inline-flex items-center rounded-sm border bg-paper px-2 py-0.5 text-xs font-medium ${tones[tone]} ${className}`}
       {...props}
     />
   );

@@ -31,7 +31,13 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
 
   function toggle(id: number) {
     setSelected((current) => {
@@ -55,7 +61,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
         <EmptyState title={m.title} description={m.empty} />
       ) : (
         <>
-          <fieldset className="rounded-lg border border-line bg-surface p-5">
+          <fieldset className="panel p-5">
             <legend className="text-sm font-medium">{m.select}</legend>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
               {catalog.cities.map((city) => {
@@ -66,7 +72,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
                       id={id}
                       checked={selected.includes(city.id)}
                       onCheckedChange={() => toggle(city.id)}
-                      className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
+                      className="flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                     >
                       <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                         ✓
@@ -91,13 +97,11 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
             </div>
           </fieldset>
 
-          <p className="text-sm text-muted">{m.hint}</p>
-
           {result && (
             <>
               {result.rows.length > 0 && (
-                <div className="overflow-x-auto rounded-lg border border-line">
-                  <table className="w-full min-w-[36rem] border-collapse text-sm">
+                <div className="panel overflow-x-auto">
+                  <table className="num w-full min-w-[36rem] border-collapse text-sm">
                     <caption className="sr-only">{m.title}</caption>
                     <thead>
                       <tr className="bg-surface text-left">
@@ -154,9 +158,9 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
 
               <ul className="flex flex-col gap-3">
                 {result.rows.map((row) => (
-                  <li key={row.cityId} className="rounded-md border border-line bg-surface p-4">
+                  <li key={row.cityId} className="panel p-4">
                     <h3 className="text-sm font-semibold">{row.cityName}</h3>
-                    <ul className="mt-2 flex flex-col gap-1 text-xs text-muted">
+                    <ul className="num mt-2 flex flex-col gap-1 text-xs text-muted">
                       {row.lines.map((line, index) => (
                         <li key={`${line.label}-${index}`}>
                           {line.label}: {formatKzt(line.tiyn)} ·{" "}
@@ -169,7 +173,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
               </ul>
 
               {result.excluded.length > 0 && (
-                <section className="rounded-md border border-line bg-surface p-4">
+                <section className="panel p-4">
                   <h3 className="text-sm font-semibold">{m.excluded}</h3>
                   <ul className="mt-2 flex flex-col gap-1 text-sm text-muted">
                     {result.excluded.map((city) => (

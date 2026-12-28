@@ -49,7 +49,13 @@ export function CategoryView({
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
 
   const rows: Row[] = [
     ...catalog.prices
@@ -105,7 +111,7 @@ export function CategoryView({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="panel overflow-x-auto">
         <table className="w-full min-w-[42rem] border-collapse text-sm">
           <caption className="sr-only">{m.categories.labels[category]}</caption>
           <thead>
@@ -146,7 +152,7 @@ export function CategoryView({
                     {row.itemName} ({row.unit})
                   </th>
                   <td className="p-3">{row.storeName}</td>
-                  <td className="p-3">
+                  <td className="num p-3">
                     <span className="flex flex-wrap items-center gap-2">
                       <strong>{formatKzt(kztToTiyn(row.priceKzt))}</strong>
                       {isMin && <Badge tone="success">{m.table.min}</Badge>}
@@ -175,7 +181,7 @@ export function CategoryView({
                       </span>
                     )}
                   </td>
-                  <td className="p-3">
+                  <td className="num p-3">
                     <span className="flex flex-wrap items-center gap-2">
                       {row.priceDate}
                       {ageDays > STALE_PRICE_DAYS && <Badge tone="warning">{m.table.stale}</Badge>}
@@ -205,7 +211,7 @@ export function CategoryView({
                         onChange={(event) =>
                           setQuantity((current) => ({ ...current, [row.key]: event.target.value }))
                         }
-                        className="min-h-11 w-20 rounded-md border border-line bg-bg px-2"
+                        className="field num w-20"
                       />
                       <select
                         aria-label={`${row.itemName} — ${m.basket.period}`}
@@ -216,7 +222,7 @@ export function CategoryView({
                             [row.key]: event.target.value as BasketPeriod,
                           }))
                         }
-                        className="min-h-11 rounded-md border border-line bg-bg px-2"
+                        className="field"
                       >
                         <option value="once">{m.basket.once}</option>
                         <option value="weekly">{m.basket.weekly}</option>
@@ -224,7 +230,7 @@ export function CategoryView({
                       </select>
                       <button
                         type="button"
-                        className="min-h-11 rounded-md bg-accent px-3 py-2 text-sm text-accent-contrast"
+                        className="min-h-11 rounded-sm bg-accent px-3 py-2 text-sm text-accent-contrast"
                         onClick={() => {
                           addToBasket({
                             key: `${row.key}-${rowPeriod}`,

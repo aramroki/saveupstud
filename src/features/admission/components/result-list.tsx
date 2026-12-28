@@ -26,15 +26,12 @@ export async function ResultList({
       {rows.map((row) => {
         const label: Label = labelFor(total, row.min_score);
         return (
-          <article
-            key={row.id}
-            className="flex flex-col gap-3 rounded-lg border border-line bg-bg p-5"
-          >
+          <article key={row.id} className="panel flex flex-col gap-3 p-5">
             <div className="flex flex-wrap items-center gap-3">
               <Badge tone={label}>{messages.admission.labels[label]}</Badge>
-              <span className="text-sm font-medium">{deltaText(total, row.min_score)}</span>
+              <span className="num text-sm font-medium">{deltaText(total, row.min_score)}</span>
             </div>
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-lg">
               <Link
                 className="underline-offset-4 hover:underline"
                 href={`/program/${row.gop_code}`}
@@ -50,10 +47,10 @@ export async function ResultList({
                 {row.university_name}
               </Link>
             </p>
-            <p className="text-sm">
+            <p className="num text-sm">
               {m.minScoreLabel}: <strong>{row.min_score}</strong>
             </p>
-            <p className="text-sm text-muted">
+            <p className="num text-sm text-muted">
               {m.grantsCount.replace("{count}", String(row.grants_count))}
             </p>
             <p className="text-xs text-muted">
@@ -82,7 +79,7 @@ export async function ResultList({
       })}
       {nextCursor && (
         <Link
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-contrast"
+          className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-4 py-2 text-sm font-medium text-accent-contrast"
           href={resultsHref(params, nextCursor)}
         >
           {messages.common.showMore}

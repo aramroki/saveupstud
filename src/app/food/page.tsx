@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import { FoodPlannerView } from "@/features/food/food-planner-view";
 import { getFoodDemo } from "@/features/food/demo";
 import { getFoodCatalog } from "@/features/food/queries";
@@ -12,7 +13,7 @@ export default async function FoodPage() {
 
   return (
     <main id="main" className="mx-auto w-full max-w-[var(--app-content-width)] px-6 py-10">
-      <h1 className="text-2xl font-semibold">{messages.food.title}</h1>
+      <PageHeader kicker={messages.food.kicker} title={messages.food.title} />
       <div className="mt-8">
         <FoodPlannerView {...catalog} />
       </div>
