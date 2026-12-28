@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HeroMotif } from "@/components/hero-motif";
-import { Reveal } from "@/components/reveal";
 import { getStats } from "@/features/admission/queries";
 import { getServerMessages } from "@/lib/i18n-server";
 
@@ -103,26 +102,22 @@ export default async function Home() {
         <ol className="rule-list mt-6">
           {tools.map((tool, index) => (
             <li key={tool.href}>
-              <Reveal delay={(index + 1) as 1 | 2 | 3 | 4}>
-                <div className="tool-row">
-                  <span className="num font-display text-2xl text-accent">{tool.index}</span>
-                  <span>
-                    <span className="block font-display text-xl">{tool.title}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted">
-                      {tool.text}
-                    </span>
+              <div className={`tool-row enter enter-${index + 2}`}>
+                <span className="num font-display text-2xl text-accent">{tool.index}</span>
+                <span>
+                  <span className="block font-display text-xl">{tool.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{tool.text}</span>
+                </span>
+                <Link
+                  href={tool.href}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent"
+                >
+                  {tool.action}
+                  <span className="tool-arrow" aria-hidden="true">
+                    →
                   </span>
-                  <Link
-                    href={tool.href}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent"
-                  >
-                    {tool.action}
-                    <span className="tool-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </div>
-              </Reveal>
+                </Link>
+              </div>
             </li>
           ))}
         </ol>

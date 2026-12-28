@@ -258,6 +258,9 @@
   .enter-4 {
     animation-delay: 240ms;
   }
+  .enter-5 {
+    animation-delay: 320ms;
+  }
 
   .meter-fill {
     transform-box: fill-box;
