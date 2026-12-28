@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const messages = await getServerMessages();
-  return {
+  return pageMetadata({
     title: messages.about.title,
     description: messages.about.p1,
-  };
+    path: "/about",
+  });
 }
 
 export default async function AboutPage() {

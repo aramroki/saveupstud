@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import { CompareView } from "@/features/favorites/compare-view";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return pageMetadata({
+    title: messages.compare.title,
+    description: messages.compare.hint,
+    path: "/compare",
+  });
+}
 
 export default async function ComparePage() {
   const messages = await getServerMessages();

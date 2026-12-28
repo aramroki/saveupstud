@@ -58,6 +58,28 @@ function cursorForRow(row: AdmissionRow, sort: SearchParams["sort"], total: numb
   }
 }
 
+export async function countAdmissionMatches(params: SearchParams): Promise<number | null> {
+  const client = getAnonClient();
+  if (!client) return null;
+
+  try {
+    let query = client
+      .from("grant_scores")
+      .select("id, gop!inner(name)", { count: "exact", head: true })
+      .eq("year", params.year);
+    const codes = universityCodes(params);
+    if (codes.length > 0) query = query.in("university_code", codes);
+    if (params.study_form) query = query.eq("study_form", params.study_form);
+    if (params.quota) query = query.eq("quota", params.quota);
+    if (params.q) query = query.ilike("gop.name", `%${params.q}%`);
+    const { count, error } = await query;
+    if (error) return null;
+    return count;
+  } catch {
+    return null;
+  }
+}
+
 export async function searchAdmissionPage(
   params: SearchParams,
   total: number,

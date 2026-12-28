@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { STALE_PRICE_DAYS } from "./config";
+import { isOutdatedPrice } from "./freshness";
 import { buildPriceHistory, sparklinePoints, summarizeHistory } from "./history";
+import { isComparableMinimum } from "./min-price";
 import { formatKzt, kztToTiyn } from "./money";
 import { addToBasket, readCityId } from "./storage";
 import type { BasketPeriod, BudgetCatalog, SpendingCategory } from "./types";
@@ -86,14 +87,14 @@ export function CategoryView({
       })),
   ];
 
-  const minByItem = new Map<number, number>();
+  const pricesByItem = new Map<number, number[]>();
   for (const row of rows) {
     const price = kztToTiyn(row.priceKzt);
-    const current = minByItem.get(row.itemId);
-    if (current === undefined || price < current) minByItem.set(row.itemId, price);
+    const current = pricesByItem.get(row.itemId) ?? [];
+    current.push(price);
+    pricesByItem.set(row.itemId, current);
   }
 
-  const today = new Date();
   const latestDate = rows
     .map((row) => row.priceDate)
     .sort()
@@ -105,7 +106,12 @@ export function CategoryView({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div
+        className="overflow-x-auto rounded-lg border border-line"
+        tabIndex={0}
+        role="region"
+        aria-label={m.table.scrollRegion}
+      >
         <table className="w-full min-w-[42rem] border-collapse text-sm">
           <caption className="sr-only">{m.categories.labels[category]}</caption>
           <thead>
@@ -132,9 +138,9 @@ export function CategoryView({
           </thead>
           <tbody>
             {rows.map((row) => {
-              const isMin = minByItem.get(row.itemId) === kztToTiyn(row.priceKzt);
-              const ageDays = Math.floor(
-                (today.getTime() - new Date(row.priceDate).getTime()) / 86_400_000,
+              const isMin = isComparableMinimum(
+                pricesByItem.get(row.itemId) ?? [],
+                kztToTiyn(row.priceKzt),
               );
               const rowPeriod = period[row.key] ?? "monthly";
               const historySummary = row.isBenchmark
@@ -170,7 +176,7 @@ export function CategoryView({
                           />
                         </svg>
                         <span className="text-xs text-muted">
-                          {m.table.history}: {formatKzt(historySummary.changeTiyn)}
+                          {m.table.historyChange}: {formatKzt(historySummary.changeTiyn)}
                         </span>
                       </span>
                     )}
@@ -178,7 +184,9 @@ export function CategoryView({
                   <td className="p-3">
                     <span className="flex flex-wrap items-center gap-2">
                       {row.priceDate}
-                      {ageDays > STALE_PRICE_DAYS && <Badge tone="warning">{m.table.stale}</Badge>}
+                      {isOutdatedPrice(row.priceDate) && (
+                        <Badge tone="warning">{m.table.stale}</Badge>
+                      )}
                     </span>
                   </td>
                   <td className="p-3">

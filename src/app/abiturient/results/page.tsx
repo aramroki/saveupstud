@@ -1,11 +1,27 @@
+import type { Metadata } from "next";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Disclaimer } from "@/features/admission/components/disclaimer";
 import { FiltersForm } from "@/features/admission/components/filters-form";
 import { ResultList } from "@/features/admission/components/result-list";
 import { totalScore } from "@/lib/config/ent";
-import { getUniversities, searchAdmissionPage } from "@/features/admission/queries";
+import { admissionCountText } from "@/features/admission/count-label";
+import {
+  countAdmissionMatches,
+  getUniversities,
+  searchAdmissionPage,
+} from "@/features/admission/queries";
 import { parseSearchParams } from "@/features/admission/schema";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return pageMetadata({
+    title: messages.admission.results.title,
+    description: messages.admission.results.disclaimer,
+    path: "/abiturient/results",
+  });
+}
 
 type SearchParamsInput = Record<string, string | string[] | undefined>;
 
@@ -28,9 +44,10 @@ export default async function ResultsPage({
   }
 
   const total = totalScore(params);
-  const [result, universities] = await Promise.all([
+  const [result, universities, totalCount] = await Promise.all([
     searchAdmissionPage(params, total),
     getUniversities(),
+    countAdmissionMatches(params),
   ]);
   const { rows: items, nextCursor } = result;
 
@@ -38,7 +55,13 @@ export default async function ResultsPage({
     <main id="main" className="mx-auto w-full max-w-[var(--app-content-width)] px-6 py-10">
       <h1 className="text-2xl font-semibold">{messages.admission.results.title}</h1>
       <p className="mt-2 text-sm text-muted" aria-live="polite">
-        {messages.admission.results.count.replace("{count}", String(items.length))}
+        {admissionCountText({
+          pageSize: items.length,
+          totalCount,
+          hasMore: nextCursor !== null,
+          foundTemplate: messages.admission.results.count,
+          shownTemplate: messages.admission.results.shown,
+        })}
       </p>
       <div className="mt-6">
         <Disclaimer />

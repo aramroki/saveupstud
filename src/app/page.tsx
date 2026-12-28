@@ -1,6 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getStats } from "@/features/admission/queries";
 import { getServerMessages } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const messages = await getServerMessages();
+  return {
+    ...pageMetadata({
+      title: messages.meta.title,
+      description: messages.meta.description,
+      path: "/",
+    }),
+    title: { absolute: messages.meta.title },
+  };
+}
 
 export default async function Home() {
   const messages = await getServerMessages();

@@ -9,11 +9,19 @@ export function labelFor(total: number, minScore: number, margin = 5): Label {
   return "below";
 }
 
-export function deltaText(total: number, minScore: number): string {
+export function deltaText(
+  total: number,
+  minScore: number,
+  labels: { surplus: string; shortfall: string; equal: string } = {
+    surplus: "запас {delta}",
+    shortfall: "не хватает {delta}",
+    equal: "совпадает",
+  },
+): string {
   const delta = total - minScore;
-  if (delta > 0) return `запас ${delta}`;
-  if (delta < 0) return `не хватает ${Math.abs(delta)}`;
-  return "совпадает";
+  if (delta > 0) return labels.surplus.replace("{delta}", String(delta));
+  if (delta < 0) return labels.shortfall.replace("{delta}", String(Math.abs(delta)));
+  return labels.equal;
 }
 
 export type Tuple = [string | number, number, number];

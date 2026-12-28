@@ -3,11 +3,11 @@ import { z } from "zod";
 // TODO: Verify the current ENT format on nct.kz before launch.
 // Проверить актуальный формат ЕНТ на nct.kz перед запуском.
 export const ENT_SUBJECTS = {
-  history: { max: 20, label: "История Казахстана" },
-  mathLiteracy: { max: 10, label: "Математическая грамотность" },
-  readingLiteracy: { max: 10, label: "Грамотность чтения" },
-  profileA: { max: 50, label: "Профильный предмет 1" },
-  profileB: { max: 50, label: "Профильный предмет 2" },
+  history: { max: 20 },
+  mathLiteracy: { max: 10 },
+  readingLiteracy: { max: 10 },
+  profileA: { max: 50 },
+  profileB: { max: 50 },
 } as const;
 
 export const ENT_MAX_TOTAL = Object.values(ENT_SUBJECTS).reduce(

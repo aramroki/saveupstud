@@ -1,10 +1,10 @@
 "use client";
 
-import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { quotas, studyForms } from "@/lib/validation/grants";
 import { type SearchParams, universityCodes } from "../schema";
 
@@ -55,16 +55,11 @@ export function FiltersForm({
               const id = `university-${university.code}`;
               return (
                 <div key={university.code} className="flex items-center gap-3 py-1">
-                  <Checkbox.Root
+                  <Checkbox
                     id={id}
                     checked={selected.includes(university.code)}
-                    onCheckedChange={(checked) => toggle(university.code, checked === true)}
-                    className="flex size-6 shrink-0 items-center justify-center rounded-sm border border-line bg-bg data-[state=checked]:bg-accent"
-                  >
-                    <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
-                      ✓
-                    </Checkbox.Indicator>
-                  </Checkbox.Root>
+                    onCheckedChange={(checked) => toggle(university.code, checked)}
+                  />
                   <Label.Root htmlFor={id} className="text-sm">
                     {university.name}
                   </Label.Root>
@@ -92,7 +87,7 @@ export function FiltersForm({
             <option value="">—</option>
             {studyForms.map((form) => (
               <option key={form} value={form}>
-                {form}
+                {messages.admission.studyForms[form]}
               </option>
             ))}
           </select>
@@ -111,7 +106,7 @@ export function FiltersForm({
             <option value="">—</option>
             {quotas.map((quota) => (
               <option key={quota} value={quota}>
-                {quota}
+                {messages.admission.quotas[quota]}
               </option>
             ))}
           </select>
