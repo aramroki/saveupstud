@@ -10,36 +10,6 @@ city,store,store_category,item,item_category,unit,price_kzt,date,source_label,so
 Алматы,Kaspi Market,food,Овсяные хлопья,food,шт,439,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=овсяные+хлопья
 Алматы,Kaspi Market,food,Соль,food,шт,136,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=соль+пищевая
 Алматы,Kaspi Market,food,Вода,food,шт,315,2026-12-13,Kaspi Market (kaspi.kz),https://kaspi.kz/shop/search/?text=вода+питьевая+без+газа
-Алматы,Magnum,food,Молоко,food,л,549,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213490?city=almaty
-Алматы,Magnum,food,Яйца,food,шт,1939,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213310?city=almaty
-Алматы,Magnum,food,Рис,food,кг,845,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213294?city=almaty
-Алматы,Magnum,food,Макароны,food,шт,345,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213214?city=almaty
-Алматы,Magnum,food,Мука,food,шт,929,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213466?city=almaty
-Алматы,Magnum,food,Масло сливочное,food,шт,949,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/12437?city=almaty
-Алматы,Magnum,food,Чай,food,шт,799,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11683?city=almaty
-Алматы,Magnum,food,Говядина,food,кг,3990,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/102106?city=almaty
-Алматы,Magnum,food,Сыр,food,шт,699,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11933?city=almaty
-Алматы,Magnum,food,Творог,food,шт,359,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/12435?city=almaty
-Алматы,Magnum,food,Кефир,food,л,469,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11837?city=almaty
-Алматы,Magnum,food,Сметана,food,шт,405,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213476?city=almaty
-Алматы,Magnum,food,Кофе,food,шт,1699,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11685?city=almaty
-Алматы,Magnum,food,Тунец консервированный,food,шт,809,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213336?city=almaty
-Алматы,Magnum,food,Печенье,food,шт,365,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213736?city=almaty
-Астана,Magnum,food,Молоко,food,л,549,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213490?city=astana
-Астана,Magnum,food,Яйца,food,шт,1939,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213310?city=astana
-Астана,Magnum,food,Рис,food,кг,845,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213294?city=astana
-Астана,Magnum,food,Макароны,food,шт,345,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213214?city=astana
-Астана,Magnum,food,Мука,food,шт,929,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213466?city=astana
-Астана,Magnum,food,Масло сливочное,food,шт,949,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/12437?city=astana
-Астана,Magnum,food,Чай,food,шт,799,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11683?city=astana
-Астана,Magnum,food,Говядина,food,кг,3990,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/102106?city=astana
-Астана,Magnum,food,Сыр,food,шт,699,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11933?city=astana
-Астана,Magnum,food,Творог,food,шт,359,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/12435?city=astana
-Астана,Magnum,food,Кефир,food,л,469,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11837?city=astana
-Астана,Magnum,food,Сметана,food,шт,405,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213476?city=astana
-Астана,Magnum,food,Кофе,food,шт,1699,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/11685?city=astana
-Астана,Magnum,food,Тунец консервированный,food,шт,809,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213336?city=astana
-Астана,Magnum,food,Печенье,food,шт,365,2026-12-14,Magnum (magnum.kz),https://www.magnum.kz/products/213736?city=astana
 Алматы,Arbuz,food,Хлеб,food,шт,195,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/346175-diskont_hleb_aksai_nan_borodinskii_v_upakovke_400_g
 Алматы,Arbuz,food,Молоко,food,шт,449,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/218440-moloko_petropavlovskoe_2_5_m_u_0_9_l
 Алматы,Arbuz,food,Яйца,food,шт,735,2026-12-21,Arbuz.kz (arbuz.kz),https://arbuz.kz/ru/almaty/catalog/item/246950-yaica_qarqus_pervaya_kategoriya_10_sht
@@ -144,3 +114,33 @@ city,store,store_category,item,item_category,unit,price_kzt,date,source_label,so
 Астана,Galmart,food,Вода,food,шт,290,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/14926
 Астана,Galmart,food,Тунец консервированный,food,шт,1535,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/207740
 Астана,Galmart,food,Печенье,food,шт,285,2026-12-21,Galmart (galmart.kz),https://galmart.kz/product/9186
+Алматы,Magnum,food,Молоко,food,л,609,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15784?city=almaty
+Алматы,Magnum,food,Яйца,food,шт,1669,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15410?city=almaty
+Алматы,Magnum,food,Макароны,food,шт,425,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215084?city=almaty
+Алматы,Magnum,food,Мука,food,шт,749,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15738?city=almaty
+Алматы,Magnum,food,Масло сливочное,food,шт,619,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215947?city=almaty
+Алматы,Magnum,food,Чай,food,шт,95,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215264?city=almaty
+Алматы,Magnum,food,Говядина,food,кг,3990,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/102106?city=almaty
+Алматы,Magnum,food,Сыр,food,шт,799,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/16306?city=almaty
+Алматы,Magnum,food,Творог,food,шт,599,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/16436?city=almaty
+Алматы,Magnum,food,Кефир,food,л,515,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215442?city=almaty
+Алматы,Magnum,food,Сметана,food,шт,529,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/16432?city=almaty
+Алматы,Magnum,food,Кофе,food,шт,2245,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215150?city=almaty
+Алматы,Magnum,food,Вода,food,шт,249,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15770?city=almaty
+Алматы,Magnum,food,Тунец консервированный,food,шт,749,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215184?city=almaty
+Алматы,Magnum,food,Печенье,food,шт,735,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/214980?city=almaty
+Астана,Magnum,food,Молоко,food,л,609,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15784?city=astana
+Астана,Magnum,food,Яйца,food,шт,1669,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15410?city=astana
+Астана,Magnum,food,Макароны,food,шт,425,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215084?city=astana
+Астана,Magnum,food,Мука,food,шт,749,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15738?city=astana
+Астана,Magnum,food,Масло сливочное,food,шт,619,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215947?city=astana
+Астана,Magnum,food,Чай,food,шт,95,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215264?city=astana
+Астана,Magnum,food,Говядина,food,кг,3990,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/102106?city=astana
+Астана,Magnum,food,Сыр,food,шт,799,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/16306?city=astana
+Астана,Magnum,food,Творог,food,шт,599,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/16436?city=astana
+Астана,Magnum,food,Кефир,food,л,515,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215442?city=astana
+Астана,Magnum,food,Сметана,food,шт,529,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/16432?city=astana
+Астана,Magnum,food,Кофе,food,шт,2245,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215150?city=astana
+Астана,Magnum,food,Вода,food,шт,249,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/15770?city=astana
+Астана,Magnum,food,Тунец консервированный,food,шт,749,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/215184?city=astana
+Астана,Magnum,food,Печенье,food,шт,735,2026-12-28,Magnum (magnum.kz),https://www.magnum.kz/products/214980?city=astana
