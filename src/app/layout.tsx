@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { SiteNav } from "@/components/site-nav";
 import { golosText, literata } from "@/lib/fonts";
 import { getServerLang, getServerMessages } from "@/lib/i18n-server";
 import { LangProvider } from "@/lib/i18n-client";
@@ -73,7 +74,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           >
             {messages.nav.skipToContent}
           </a>
-          <header className="border-b border-line bg-paper">
+          <header className="site-header">
             <div className="mx-auto flex max-w-[var(--app-content-width)] flex-col gap-3 px-6 py-4">
               <Link href="/" className="flex w-fit items-center gap-3 text-text">
                 <BrandMark className="size-8 text-text" />
@@ -82,20 +83,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 </span>
               </Link>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <nav aria-label={messages.nav.mainNavigation}>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                    {navItems.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className="inline-flex min-h-11 items-center text-muted hover:text-text"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+                <SiteNav items={navItems} label={messages.nav.mainNavigation} />
                 <LanguageSwitcher />
               </div>
             </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getServerMessages } from "@/lib/i18n-server";
+import { Meter } from "@/components/meter";
 import { Badge } from "@/components/ui/badge";
 import type { AdmissionRow } from "@/lib/db/types";
 import { labelFor, deltaText, type Label } from "../logic";
@@ -50,6 +51,7 @@ export async function ResultList({
             <p className="num text-sm">
               {m.minScoreLabel}: <strong>{row.min_score}</strong>
             </p>
+            <Meter value={row.min_score} max={140} label={`${m.minScoreLabel}: ${row.min_score}`} />
             <p className="num text-sm text-muted">
               {m.grantsCount.replace("{count}", String(row.grants_count))}
             </p>

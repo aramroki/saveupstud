@@ -229,7 +229,7 @@ export function FoodPlannerView({
               onKeyDown={(event) => {
                 if (event.key === "Enter") askSeivi();
               }}
-              className="field min-w-64 flex-1"
+              className="field min-w-0 flex-1"
             />
             <Button onClick={askSeivi}>{m.assistant.ask}</Button>
           </div>

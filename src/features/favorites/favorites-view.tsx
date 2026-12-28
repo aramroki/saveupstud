@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
 import Link from "next/link";
+import { Meter } from "@/components/meter";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -48,9 +49,16 @@ export function FavoritesView() {
             <h2 className="text-base">{item.gopName ?? item.gop_code}</h2>
             <p className="text-sm text-muted">{item.universityName ?? item.university_code}</p>
             {item.minScore !== undefined && (
-              <p className="num text-sm">
-                {messages.admission.results.minScoreLabel}: {item.minScore}
-              </p>
+              <>
+                <p className="num text-sm">
+                  {messages.admission.results.minScoreLabel}: {item.minScore}
+                </p>
+                <Meter
+                  value={item.minScore}
+                  max={140}
+                  label={`${messages.admission.results.minScoreLabel}: ${item.minScore}`}
+                />
+              </>
             )}
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" onClick={() => setFavorites(removeFavorite(item))}>

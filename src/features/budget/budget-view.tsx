@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLang, useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BUDGET_CATEGORIES, DEFAULT_RESERVE_PERCENT } from "./config";
@@ -117,11 +118,13 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
               {BUDGET_CATEGORIES.map((category) => (
                 <li key={category}>
                   <Link
-                    className="flex min-h-11 items-center justify-between border-b border-line bg-paper px-4 py-3 text-sm"
+                    className="flex min-h-11 items-center justify-between border-b border-line bg-paper px-4 py-3 text-sm hover:bg-surface"
                     href={`/budget/${category}?city=${city.id}`}
                   >
                     <span>{m.categories.labels[category]}</span>
-                    <span aria-hidden="true">→</span>
+                    <span className="tool-arrow" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -199,7 +202,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
               </tbody>
             </table>
 
-            <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <dl className="sticky top-28 z-10 mt-6 grid grid-cols-1 gap-3 border border-line bg-paper p-4 sm:grid-cols-3">
               <div>
                 <dt className="text-sm text-muted">{m.calculator.total}</dt>
                 <dd className="num text-lg font-semibold">{formatKzt(budget.spentTiyn)}</dd>
@@ -254,14 +257,11 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                     <span className="num text-sm">
                       {m.categories.labels[entry.category]}: {formatKzt(entry.tiyn)}
                     </span>
-                    <svg viewBox="0 0 100 8" className="h-2 w-full" aria-hidden="true">
-                      <rect width="100" height="8" fill="var(--app-color-surface)" />
-                      <rect
-                        width={Math.max(4, Math.round((entry.tiyn / top[0].tiyn) * 100))}
-                        height="8"
-                        fill="var(--app-color-accent)"
-                      />
-                    </svg>
+                    <Meter
+                      value={entry.tiyn}
+                      max={top[0].tiyn}
+                      label={`${m.categories.labels[entry.category]}: ${formatKzt(entry.tiyn)}`}
+                    />
                   </li>
                 ))}
               </ul>

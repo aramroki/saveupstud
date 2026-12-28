@@ -11,7 +11,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex min-h-11 items-center justify-center rounded-sm px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
+    "btn-ink inline-flex min-h-11 items-center justify-center rounded-sm px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
   const styles =
     variant === "primary"
       ? "bg-accent text-accent-contrast hover:bg-accent-hover"

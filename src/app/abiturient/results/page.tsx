@@ -52,7 +52,10 @@ export default async function ResultsPage({
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[20rem_1fr]">
-        <aside aria-label={messages.admission.filters.title} className="panel h-fit p-5">
+        <aside
+          aria-label={messages.admission.filters.title}
+          className="panel h-fit p-5 lg:sticky lg:top-28"
+        >
           <h2 className="mb-4 text-lg">{messages.admission.filters.title}</h2>
           <FiltersForm params={params} universities={universities} />
         </aside>

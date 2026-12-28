@@ -73,7 +73,7 @@ export function FiltersForm({
         </fieldset>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4">
         <div className="flex flex-col gap-2">
           <Label.Root htmlFor="study_form" className="text-sm font-medium">
             {m.studyForm}

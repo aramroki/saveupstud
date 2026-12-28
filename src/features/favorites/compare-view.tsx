@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { EmptyState } from "@/components/ui/empty-state";
 import { compareKey, readCompare, readFavorites, type Favorite } from "./logic";
 
@@ -67,7 +68,16 @@ export function CompareView() {
             </th>
             {items.map((item) => (
               <td key={compareKey(item)} className="p-3">
-                {item.minScore ?? "—"}
+                <span className="flex flex-col gap-2">
+                  {item.minScore ?? "—"}
+                  {item.minScore !== undefined && (
+                    <Meter
+                      value={item.minScore}
+                      max={140}
+                      label={`${messages.admission.results.minScoreLabel}: ${item.minScore}`}
+                    />
+                  )}
+                </span>
               </td>
             ))}
           </tr>

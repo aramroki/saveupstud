@@ -4,6 +4,7 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -100,60 +101,82 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
           {result && (
             <>
               {result.rows.length > 0 && (
-                <div className="panel overflow-x-auto">
-                  <table className="num w-full min-w-[36rem] border-collapse text-sm">
-                    <caption className="sr-only">{m.title}</caption>
-                    <thead>
-                      <tr className="bg-surface text-left">
-                        <th scope="col" className="p-3">
-                          —
-                        </th>
-                        {result.rows.map((row) => (
-                          <th key={row.cityId} scope="col" className="p-3">
-                            <span className="flex flex-wrap items-center gap-2">
-                              {row.cityName}
-                              {row.cityId === result.cheapestCityId && (
-                                <Badge tone="success">{m.cheapest}</Badge>
-                              )}
-                            </span>
+                <>
+                  <ul className="flex flex-col gap-3">
+                    {result.rows.map((row) => {
+                      const maxTotal = Math.max(...result.rows.map((item) => item.totalTiyn), 1);
+                      return (
+                        <li key={`bar-${row.cityId}`} className="flex flex-col gap-1">
+                          <span className="num flex flex-wrap items-center gap-2 text-sm">
+                            {row.cityName}: {formatKzt(row.totalTiyn)}
+                            {row.cityId === result.cheapestCityId && (
+                              <Badge tone="success">{m.cheapest}</Badge>
+                            )}
+                          </span>
+                          <Meter
+                            value={row.totalTiyn}
+                            max={maxTotal}
+                            label={`${row.cityName}: ${formatKzt(row.totalTiyn)}`}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="panel overflow-x-auto">
+                    <table className="num w-full min-w-[36rem] border-collapse text-sm">
+                      <caption className="sr-only">{m.title}</caption>
+                      <thead>
+                        <tr className="bg-surface text-left">
+                          <th scope="col" className="p-3">
+                            —
                           </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row" className="p-3 text-left font-medium">
-                          {m.benchmarks}
-                        </th>
-                        {result.rows.map((row) => (
-                          <td key={row.cityId} className="p-3">
-                            {formatKzt(row.benchmarkTiyn)}
-                          </td>
-                        ))}
-                      </tr>
-                      <tr>
-                        <th scope="row" className="p-3 text-left font-medium">
-                          {m.basket}
-                        </th>
-                        {result.rows.map((row) => (
-                          <td key={row.cityId} className="p-3">
-                            {formatKzt(row.basketTiyn)}
-                          </td>
-                        ))}
-                      </tr>
-                      <tr className="border-t border-line font-semibold">
-                        <th scope="row" className="p-3 text-left">
-                          {m.total}
-                        </th>
-                        {result.rows.map((row) => (
-                          <td key={row.cityId} className="p-3">
-                            {formatKzt(row.totalTiyn)}
-                          </td>
-                        ))}
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                          {result.rows.map((row) => (
+                            <th key={row.cityId} scope="col" className="p-3">
+                              <span className="flex flex-wrap items-center gap-2">
+                                {row.cityName}
+                                {row.cityId === result.cheapestCityId && (
+                                  <Badge tone="success">{m.cheapest}</Badge>
+                                )}
+                              </span>
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row" className="p-3 text-left font-medium">
+                            {m.benchmarks}
+                          </th>
+                          {result.rows.map((row) => (
+                            <td key={row.cityId} className="p-3">
+                              {formatKzt(row.benchmarkTiyn)}
+                            </td>
+                          ))}
+                        </tr>
+                        <tr>
+                          <th scope="row" className="p-3 text-left font-medium">
+                            {m.basket}
+                          </th>
+                          {result.rows.map((row) => (
+                            <td key={row.cityId} className="p-3">
+                              {formatKzt(row.basketTiyn)}
+                            </td>
+                          ))}
+                        </tr>
+                        <tr className="border-t border-line font-semibold">
+                          <th scope="row" className="p-3 text-left">
+                            {m.total}
+                          </th>
+                          {result.rows.map((row) => (
+                            <td key={row.cityId} className="p-3">
+                              {formatKzt(row.totalTiyn)}
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               )}
 
               <ul className="flex flex-col gap-3">
