@@ -51,17 +51,17 @@ export default async function Home() {
     >
       <section className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(15rem,0.75fr)]">
         <div>
-          <p className="enter text-xs font-medium uppercase tracking-[0.16em] text-accent">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
             {messages.home.kicker}
           </p>
-          <h1 className="enter enter-2 mt-3 max-w-3xl text-4xl leading-[1.05] sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] sm:text-6xl">
             {messages.home.headline}
           </h1>
-          <p className="enter enter-3 mt-5 max-w-2xl text-base leading-relaxed text-muted">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
             {messages.home.intro}
           </p>
         </div>
-        <aside className="enter enter-4 flex flex-col items-start gap-5">
+        <aside className="flex flex-col items-start gap-5">
           <HeroMotif />
           <p className="text-sm leading-relaxed text-muted" role="status">
             {counters}
@@ -100,9 +100,9 @@ export default async function Home() {
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">{messages.home.phaseNote}</p>
         <ol className="rule-list mt-6">
-          {tools.map((tool, index) => (
+          {tools.map((tool) => (
             <li key={tool.href}>
-              <div className={`tool-row enter enter-${index + 2}`}>
+              <div className="tool-row">
                 <span className="num font-display text-2xl text-accent">{tool.index}</span>
                 <span>
                   <span className="block font-display text-xl">{tool.title}</span>

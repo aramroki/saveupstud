@@ -6,7 +6,7 @@ type PageHeaderProps = {
 
 export function PageHeader({ kicker, title, lede }: PageHeaderProps) {
   return (
-    <header className="enter max-w-3xl">
+    <header className="max-w-3xl">
       {kicker ? (
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">{kicker}</p>
       ) : null}
