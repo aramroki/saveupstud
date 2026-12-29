@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import { BudgetView } from "@/features/budget/budget-view";
 import { getDemoCatalog } from "@/features/budget/demo";
 import { getBudgetCatalog } from "@/features/budget/queries";
@@ -12,7 +13,7 @@ export default async function BudgetPage() {
 
   return (
     <main id="main" className="mx-auto w-full max-w-[var(--app-content-width)] px-6 py-10">
-      <h1 className="text-2xl font-semibold">{messages.budget.title}</h1>
+      <PageHeader kicker={messages.budget.kicker} title={messages.budget.title} />
       <div className="mt-8">
         <BudgetView catalog={catalog} />
       </div>

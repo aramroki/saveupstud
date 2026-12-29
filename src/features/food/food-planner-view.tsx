@@ -86,7 +86,13 @@ export function FoodPlannerView({
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
 
   const cityPrices = prices.filter((price) => price.storeCityId === cityId);
   const hasData = recipes.length > 0 && cityPrices.length > 0;
@@ -208,7 +214,7 @@ export function FoodPlannerView({
     <div className="flex flex-col gap-8">
       <section
         aria-label={m.assistant.title}
-        className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-center"
+        className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
       >
         <div className="flex flex-1 flex-col gap-3">
           <Label.Root htmlFor="assistant-question" className="text-sm font-medium">
@@ -223,7 +229,7 @@ export function FoodPlannerView({
               onKeyDown={(event) => {
                 if (event.key === "Enter") askSeivi();
               }}
-              className="min-h-11 min-w-64 flex-1 rounded-md border border-line bg-bg px-3 py-2 text-base"
+              className="field min-w-0 flex-1"
             />
             <Button onClick={askSeivi}>{m.assistant.ask}</Button>
           </div>
@@ -234,7 +240,7 @@ export function FoodPlannerView({
           )}
         </div>
       </section>
-      <div className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5">
+      <div className="panel flex flex-col gap-4 p-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="flex flex-col gap-2">
             <Label.Root htmlFor="food-city" className="text-sm font-medium">
@@ -244,7 +250,7 @@ export function FoodPlannerView({
               id="food-city"
               value={cityId ?? ""}
               onChange={(event) => changeCity(Number(event.target.value))}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             >
               <option value="">—</option>
               {cities.map((city) => (
@@ -265,7 +271,7 @@ export function FoodPlannerView({
               max={10}
               value={form.people}
               onChange={(event) => setForm({ ...form, people: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -279,7 +285,7 @@ export function FoodPlannerView({
               max={31}
               value={form.days}
               onChange={(event) => setForm({ ...form, days: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -293,7 +299,7 @@ export function FoodPlannerView({
               max={4}
               value={form.mealsPerDay}
               onChange={(event) => setForm({ ...form, mealsPerDay: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -306,7 +312,7 @@ export function FoodPlannerView({
               min={0}
               value={form.budgetKzt}
               onChange={(event) => setForm({ ...form, budgetKzt: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -319,7 +325,7 @@ export function FoodPlannerView({
               min={1}
               value={form.maxPrepMinutes}
               onChange={(event) => setForm({ ...form, maxPrepMinutes: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -330,7 +336,7 @@ export function FoodPlannerView({
               id="exclusions"
               value={form.exclusions}
               onChange={(event) => setForm({ ...form, exclusions: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -343,7 +349,7 @@ export function FoodPlannerView({
               min={1}
               value={form.seed}
               onChange={(event) => setForm({ ...form, seed: event.target.value })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -354,7 +360,7 @@ export function FoodPlannerView({
               id="mode"
               value={form.mode}
               onChange={(event) => setForm({ ...form, mode: event.target.value as StoreMode })}
-              className="min-h-11 rounded-md border border-line bg-bg px-3"
+              className="field"
             >
               <option value="one-store">{m.oneStore}</option>
               <option value="up-to-3-stores">{m.upTo3}</option>
@@ -367,12 +373,12 @@ export function FoodPlannerView({
           {DIET_TAGS.map((tag) => {
             const id = `diet-${tag}`;
             return (
-              <span key={tag} className="flex items-center gap-2">
+              <span key={tag} className="chip">
                 <Checkbox.Root
                   id={id}
                   checked={dietTags.includes(tag)}
                   onCheckedChange={() => setDietTags((current) => toggle(current, tag))}
-                  className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
+                  className="check flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                 >
                   <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                     ✓
@@ -391,12 +397,12 @@ export function FoodPlannerView({
           {EQUIPMENT_OPTIONS.map((tool) => {
             const id = `equipment-${tool}`;
             return (
-              <span key={tool} className="flex items-center gap-2">
+              <span key={tool} className="chip">
                 <Checkbox.Root
                   id={id}
                   checked={equipment.includes(tool)}
                   onCheckedChange={() => setEquipment((current) => toggle(current, tool))}
-                  className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
+                  className="check flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                 >
                   <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                     ✓
@@ -426,23 +432,20 @@ export function FoodPlannerView({
         plan && (
           <div className="flex flex-col gap-6">
             {plan.missing.length > 0 && (
-              <p className="rounded-md border border-line bg-surface p-3 text-sm text-muted">
+              <p className="panel p-3 text-sm text-muted">
                 {m.missing.replace("{items}", plan.missing.join(", "))}
               </p>
             )}
             <section>
-              <h2 className="text-lg font-semibold">{m.menu}</h2>
+              <h2 className="text-lg">{m.menu}</h2>
               <ol className="mt-3 flex flex-col gap-4">
                 {plan.meals.map((meal, index) => (
-                  <li
-                    key={`${meal.day}-${meal.mealType}-${index}`}
-                    className="rounded-md border border-line bg-surface p-4"
-                  >
+                  <li key={`${meal.day}-${meal.mealType}-${index}`} className="panel p-4">
                     <p className="text-sm font-medium">
                       {m.day} {meal.day + 1} · {m.mealTypes[meal.mealType]}
                     </p>
                     <p className="mt-1 text-sm">{meal.recipeName}</p>
-                    <p className="mt-1 text-xs text-muted">
+                    <p className="num mt-1 text-xs text-muted">
                       {formatKzt(meal.servingCostTiyn)} · {meal.storeNames.join(", ")}
                     </p>
                     <div className="mt-2">
@@ -475,10 +478,10 @@ export function FoodPlannerView({
               </div>
             </section>
 
-            <section className="rounded-lg border border-line bg-surface p-5">
-              <h2 className="text-lg font-semibold">{m.shopping}</h2>
+            <section className="panel p-5">
+              <h2 className="text-lg">{m.shopping}</h2>
               <p className="mt-1 text-sm text-muted">{m.packNote}</p>
-              <ul className="mt-3 flex flex-col gap-2 text-sm">
+              <ul className="num mt-3 flex flex-col gap-2 text-sm">
                 {plan.shopping.map((line) => (
                   <li key={`${line.itemName}-${line.storeName}`}>
                     {line.storeName}: {line.itemName} — {line.quantity} {line.unit} —{" "}
@@ -520,20 +523,20 @@ export function FoodPlannerView({
             <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <p className="text-sm text-muted">{m.total}</p>
-                <p className="text-lg font-semibold">{formatKzt(plan.totalTiyn)}</p>
+                <p className="num text-lg font-semibold">{formatKzt(plan.totalTiyn)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted">{m.perPerson}</p>
-                <p className="text-lg font-semibold">{formatKzt(plan.perPersonTiyn)}</p>
+                <p className="num text-lg font-semibold">{formatKzt(plan.perPersonTiyn)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted">{m.perDay}</p>
-                <p className="text-lg font-semibold">{formatKzt(plan.perDayTiyn)}</p>
+                <p className="num text-lg font-semibold">{formatKzt(plan.perDayTiyn)}</p>
               </div>
             </section>
             {plan.budgetTiyn !== null && (
-              <p className="text-sm">
-                {m.budgetCompare}: {formatKzt(plan.budgetTiyn)} —{" "}
+              <p className="num text-sm">
+                {m.budgetCompare}: {formatKzt(plan.budgetTiyn)}.{" "}
                 {plan.withinBudget ? m.within : m.over}
               </p>
             )}

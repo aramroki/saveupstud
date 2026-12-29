@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLang, useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BUDGET_CATEGORIES, DEFAULT_RESERVE_PERCENT } from "./config";
@@ -43,7 +44,13 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
 
   const city = catalog.cities.find((item) => item.id === cityId) ?? null;
   const cityPrices = catalog.prices.filter((price) => price.storeCityId === cityId);
@@ -86,7 +93,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
           id="city"
           value={cityId ?? ""}
           onChange={(event) => changeCity(Number(event.target.value))}
-          className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
+          className="field"
         >
           <option value="">—</option>
           {catalog.cities.map((item) => (
@@ -106,24 +113,26 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
       ) : (
         <>
           <section>
-            <h2 className="text-lg font-semibold">{m.categories.title}</h2>
-            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="text-lg">{m.categories.title}</h2>
+            <ul className="mt-4 grid grid-cols-1 border-t border-line sm:grid-cols-2">
               {BUDGET_CATEGORIES.map((category) => (
                 <li key={category}>
                   <Link
-                    className="flex min-h-11 items-center justify-between rounded-md border border-line bg-surface px-4 py-3 text-sm"
+                    className="flex min-h-11 items-center justify-between border-b border-line bg-paper px-4 py-3 text-sm hover:bg-surface"
                     href={`/budget/${category}?city=${city.id}`}
                   >
                     <span>{m.categories.labels[category]}</span>
-                    <span aria-hidden="true">→</span>
+                    <span className="tool-arrow" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="rounded-lg border border-line bg-surface p-5">
-            <h2 className="text-lg font-semibold">{m.calculator.title}</h2>
+          <section className="panel p-5">
+            <h2 className="text-lg">{m.calculator.title}</h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-2">
                 <label htmlFor="income" className="text-sm font-medium">
@@ -138,16 +147,16 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                     setIncome(event.target.value);
                     writeIncome(event.target.value);
                   }}
-                  className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
+                  className="field num"
                 />
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-medium">{m.calculator.reservePercent}</span>
-                <span className="min-h-11 px-3 py-2 text-base">{DEFAULT_RESERVE_PERCENT}%</span>
+                <span className="num min-h-11 px-3 py-2 text-base">{DEFAULT_RESERVE_PERCENT}%</span>
               </div>
             </div>
 
-            <table className="mt-6 w-full border-collapse text-sm">
+            <table className="mt-6 w-full border-collapse text-sm num">
               <caption className="sr-only">{m.calculator.title}</caption>
               <thead>
                 <tr className="text-left">
@@ -184,7 +193,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                           setManual(next);
                           writeManual(next);
                         }}
-                        className="min-h-11 w-32 rounded-md border border-line bg-bg px-2 py-1 text-base"
+                        className="field num w-32"
                       />
                     </td>
                     <td className="p-2">{formatPercent(budget.sharesBp[category])}</td>
@@ -193,24 +202,24 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
               </tbody>
             </table>
 
-            <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <dl className="sticky top-28 z-10 mt-6 grid grid-cols-1 gap-3 border border-line bg-paper p-4 sm:grid-cols-3">
               <div>
                 <dt className="text-sm text-muted">{m.calculator.total}</dt>
-                <dd className="text-lg font-semibold">{formatKzt(budget.spentTiyn)}</dd>
+                <dd className="num text-lg font-semibold">{formatKzt(budget.spentTiyn)}</dd>
               </div>
               <div>
                 <dt className="text-sm text-muted">{m.calculator.remaining}</dt>
-                <dd className="text-lg font-semibold">{formatKzt(budget.remainingTiyn)}</dd>
+                <dd className="num text-lg font-semibold">{formatKzt(budget.remainingTiyn)}</dd>
               </div>
               <div>
                 <dt className="text-sm text-muted">{m.calculator.reserve}</dt>
-                <dd className="text-lg font-semibold">{formatKzt(budget.reserveTiyn)}</dd>
+                <dd className="num text-lg font-semibold">{formatKzt(budget.reserveTiyn)}</dd>
               </div>
             </dl>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold">{m.basket.title}</h2>
+            <h2 className="text-lg">{m.basket.title}</h2>
             {basket.length === 0 ? (
               <p className="mt-3 text-sm text-muted">{m.basket.empty}</p>
             ) : (
@@ -218,7 +227,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                 {basket.map((item) => (
                   <li
                     key={item.key}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface p-3 text-sm"
+                    className="panel flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
                   >
                     <span>
                       {item.itemName} · {item.storeName} · {item.quantity} × {item.period}
@@ -227,7 +236,7 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
                       <span>{formatKzt(totals.byCategory[item.category])}</span>
                       <button
                         type="button"
-                        className="min-h-11 rounded-md border border-line px-3"
+                        className="min-h-11 rounded-sm border border-line px-3"
                         onClick={() => setBasket(removeFromBasket(item.key))}
                       >
                         {m.basket.remove}
@@ -241,18 +250,17 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
 
           {top.length > 0 && (
             <section>
-              <h2 className="text-lg font-semibold">{m.top.title}</h2>
+              <h2 className="text-lg">{m.top.title}</h2>
               <ul className="mt-3 flex flex-col gap-2">
                 {top.map((entry) => (
                   <li key={entry.category} className="flex flex-col gap-1">
-                    <span className="text-sm">
-                      {m.categories.labels[entry.category]} — {formatKzt(entry.tiyn)}
+                    <span className="num text-sm">
+                      {m.categories.labels[entry.category]}: {formatKzt(entry.tiyn)}
                     </span>
-                    <span
-                      className="h-3 rounded-sm bg-accent"
-                      style={{
-                        width: `${Math.max(4, Math.round((entry.tiyn / top[0].tiyn) * 100))}%`,
-                      }}
+                    <Meter
+                      value={entry.tiyn}
+                      max={top[0].tiyn}
+                      label={`${m.categories.labels[entry.category]}: ${formatKzt(entry.tiyn)}`}
                     />
                   </li>
                 ))}
@@ -261,13 +269,13 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
           )}
 
           <section>
-            <h2 className="text-lg font-semibold">{m.tips.title}</h2>
+            <h2 className="text-lg">{m.tips.title}</h2>
             {tips.length === 0 ? (
               <p className="mt-3 text-sm text-muted">{m.basket.empty}</p>
             ) : (
               <ul className="mt-3 flex flex-col gap-2">
                 {tips.map((tip) => (
-                  <li key={tip.id} className="rounded-md border border-line bg-surface p-3 text-sm">
+                  <li key={tip.id} className="panel p-3 text-sm">
                     <p>{tip.text}</p>
                     {tip.heuristic && <p className="mt-1 text-xs text-muted">{m.tips.note}</p>}
                   </li>

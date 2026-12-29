@@ -6,7 +6,13 @@ const SubmitScoresForm = dynamic(
   () => import("./submit-scores-form").then((module) => module.SubmitScoresForm),
   {
     ssr: false,
-    loading: () => <p aria-busy="true">…</p>,
+    loading: () => (
+      <div className="grid gap-3" aria-busy="true">
+        <span className="skeleton h-11 w-full" />
+        <span className="skeleton h-11 w-full" />
+        <span className="skeleton h-11 w-full" />
+      </div>
+    ),
   },
 );
 

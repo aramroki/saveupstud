@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
 import { getServerMessages } from "@/lib/i18n-server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +14,7 @@ export default async function PrivacyPage() {
   const messages = await getServerMessages();
   return (
     <main id="main" className="mx-auto w-full max-w-3xl px-6 py-10">
-      <h1 className="text-2xl font-semibold">{messages.privacy.title}</h1>
+      <PageHeader title={messages.privacy.title} />
       <div className="mt-6 flex flex-col gap-4 text-sm leading-relaxed text-muted">
         <p>{messages.privacy.localStorage}</p>
         <p>{messages.privacy.data}</p>

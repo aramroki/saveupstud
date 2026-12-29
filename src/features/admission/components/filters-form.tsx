@@ -39,46 +39,44 @@ export function FiltersForm({
         <Label.Root htmlFor="q" className="text-sm font-medium">
           {m.query}
         </Label.Root>
-        <input
-          id="q"
-          name="q"
-          defaultValue={params.q}
-          className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
-        />
+        <input id="q" name="q" defaultValue={params.q} className="field" />
       </div>
 
       {universities.length > 0 && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-medium">{m.universities}</legend>
-          <div className="max-h-56 overflow-y-auto rounded-md border border-line p-3">
-            {universities.map((university) => {
-              const id = `university-${university.code}`;
-              return (
-                <div key={university.code} className="flex items-center gap-3 py-1">
-                  <Checkbox.Root
-                    id={id}
-                    checked={selected.includes(university.code)}
-                    onCheckedChange={(checked) => toggle(university.code, checked === true)}
-                    className="flex size-6 shrink-0 items-center justify-center rounded-sm border border-line bg-bg data-[state=checked]:bg-accent"
-                  >
-                    <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
-                      ✓
-                    </Checkbox.Indicator>
-                  </Checkbox.Root>
-                  <Label.Root htmlFor={id} className="text-sm">
-                    {university.name}
-                  </Label.Root>
-                </div>
-              );
-            })}
-          </div>
+          <legend className="sr-only">{m.universities}</legend>
+          <details className="fold">
+            <summary>{m.universities}</summary>
+            <div className="fold-body max-h-56 overflow-y-auto">
+              {universities.map((university) => {
+                const id = `university-${university.code}`;
+                return (
+                  <div key={university.code} className="flex items-center gap-3 py-1">
+                    <Checkbox.Root
+                      id={id}
+                      checked={selected.includes(university.code)}
+                      onCheckedChange={(checked) => toggle(university.code, checked === true)}
+                      className="check flex size-6 shrink-0 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
+                    >
+                      <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
+                        ✓
+                      </Checkbox.Indicator>
+                    </Checkbox.Root>
+                    <Label.Root htmlFor={id} className="text-sm">
+                      {university.name}
+                    </Label.Root>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
           {selected.map((code) => (
             <input key={code} type="hidden" name="universities" value={code} />
           ))}
         </fieldset>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4">
         <div className="flex flex-col gap-2">
           <Label.Root htmlFor="study_form" className="text-sm font-medium">
             {m.studyForm}
@@ -87,7 +85,7 @@ export function FiltersForm({
             id="study_form"
             name="study_form"
             defaultValue={params.study_form ?? ""}
-            className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
+            className="field"
           >
             <option value="">—</option>
             {studyForms.map((form) => (
@@ -102,12 +100,7 @@ export function FiltersForm({
           <Label.Root htmlFor="quota" className="text-sm font-medium">
             {m.quota}
           </Label.Root>
-          <select
-            id="quota"
-            name="quota"
-            defaultValue={params.quota ?? ""}
-            className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
-          >
+          <select id="quota" name="quota" defaultValue={params.quota ?? ""} className="field">
             <option value="">—</option>
             {quotas.map((quota) => (
               <option key={quota} value={quota}>
@@ -128,7 +121,7 @@ export function FiltersForm({
             min={2020}
             max={2100}
             defaultValue={params.year}
-            className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
+            className="field"
           />
         </div>
 
@@ -136,12 +129,7 @@ export function FiltersForm({
           <Label.Root htmlFor="sort" className="text-sm font-medium">
             {m.sort}
           </Label.Root>
-          <select
-            id="sort"
-            name="sort"
-            defaultValue={params.sort}
-            className="min-h-11 rounded-md border border-line bg-bg px-3 py-2 text-base"
-          >
+          <select id="sort" name="sort" defaultValue={params.sort} className="field">
             <option value="delta">{m.sortDelta}</option>
             <option value="min_score">{m.sortMinScore}</option>
             <option value="university">{m.sortUniversity}</option>

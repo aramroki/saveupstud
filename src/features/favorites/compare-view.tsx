@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { EmptyState } from "@/components/ui/empty-state";
 import { compareKey, readCompare, readFavorites, type Favorite } from "./logic";
 
@@ -18,7 +19,13 @@ export function CompareView() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
   if (items.length < 2) {
     return (
       <EmptyState
@@ -29,8 +36,8 @@ export function CompareView() {
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-line">
-      <table className="w-full min-w-[36rem] border-collapse text-sm">
+    <div className="panel overflow-x-auto">
+      <table className="num w-full min-w-[36rem] border-collapse text-sm">
         <caption className="sr-only">{messages.compare.title}</caption>
         <thead>
           <tr className="bg-surface text-left">
@@ -61,7 +68,16 @@ export function CompareView() {
             </th>
             {items.map((item) => (
               <td key={compareKey(item)} className="p-3">
-                {item.minScore ?? "—"}
+                <span className="flex flex-col gap-2">
+                  {item.minScore ?? "—"}
+                  {item.minScore !== undefined && (
+                    <Meter
+                      value={item.minScore}
+                      max={140}
+                      label={`${messages.admission.results.minScoreLabel}: ${item.minScore}`}
+                    />
+                  )}
+                </span>
               </td>
             ))}
           </tr>

@@ -4,6 +4,7 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Label from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -31,7 +32,13 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!loaded) return <p>{messages.common.loading}</p>;
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted" role="status">
+        {messages.common.loading}
+      </p>
+    );
+  }
 
   function toggle(id: number) {
     setSelected((current) => {
@@ -55,18 +62,18 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
         <EmptyState title={m.title} description={m.empty} />
       ) : (
         <>
-          <fieldset className="rounded-lg border border-line bg-surface p-5">
+          <fieldset className="panel p-5">
             <legend className="text-sm font-medium">{m.select}</legend>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
               {catalog.cities.map((city) => {
                 const id = `city-compare-${city.id}`;
                 return (
-                  <span key={city.id} className="flex items-center gap-2">
+                  <span key={city.id} className="chip">
                     <Checkbox.Root
                       id={id}
                       checked={selected.includes(city.id)}
                       onCheckedChange={() => toggle(city.id)}
-                      className="flex size-6 items-center justify-center rounded-sm border border-line data-[state=checked]:bg-accent"
+                      className="check flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                     >
                       <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                         ✓
@@ -91,72 +98,92 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
             </div>
           </fieldset>
 
-          <p className="text-sm text-muted">{m.hint}</p>
-
           {result && (
             <>
               {result.rows.length > 0 && (
-                <div className="overflow-x-auto rounded-lg border border-line">
-                  <table className="w-full min-w-[36rem] border-collapse text-sm">
-                    <caption className="sr-only">{m.title}</caption>
-                    <thead>
-                      <tr className="bg-surface text-left">
-                        <th scope="col" className="p-3">
-                          —
-                        </th>
-                        {result.rows.map((row) => (
-                          <th key={row.cityId} scope="col" className="p-3">
-                            <span className="flex flex-wrap items-center gap-2">
-                              {row.cityName}
-                              {row.cityId === result.cheapestCityId && (
-                                <Badge tone="success">{m.cheapest}</Badge>
-                              )}
-                            </span>
+                <>
+                  <ul className="flex flex-col gap-3">
+                    {result.rows.map((row) => {
+                      const maxTotal = Math.max(...result.rows.map((item) => item.totalTiyn), 1);
+                      return (
+                        <li key={`bar-${row.cityId}`} className="flex flex-col gap-1">
+                          <span className="num flex flex-wrap items-center gap-2 text-sm">
+                            {row.cityName}: {formatKzt(row.totalTiyn)}
+                            {row.cityId === result.cheapestCityId && (
+                              <Badge tone="success">{m.cheapest}</Badge>
+                            )}
+                          </span>
+                          <Meter
+                            value={row.totalTiyn}
+                            max={maxTotal}
+                            label={`${row.cityName}: ${formatKzt(row.totalTiyn)}`}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="panel overflow-x-auto">
+                    <table className="num w-full min-w-[36rem] border-collapse text-sm">
+                      <caption className="sr-only">{m.title}</caption>
+                      <thead>
+                        <tr className="bg-surface text-left">
+                          <th scope="col" className="p-3">
+                            —
                           </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row" className="p-3 text-left font-medium">
-                          {m.benchmarks}
-                        </th>
-                        {result.rows.map((row) => (
-                          <td key={row.cityId} className="p-3">
-                            {formatKzt(row.benchmarkTiyn)}
-                          </td>
-                        ))}
-                      </tr>
-                      <tr>
-                        <th scope="row" className="p-3 text-left font-medium">
-                          {m.basket}
-                        </th>
-                        {result.rows.map((row) => (
-                          <td key={row.cityId} className="p-3">
-                            {formatKzt(row.basketTiyn)}
-                          </td>
-                        ))}
-                      </tr>
-                      <tr className="border-t border-line font-semibold">
-                        <th scope="row" className="p-3 text-left">
-                          {m.total}
-                        </th>
-                        {result.rows.map((row) => (
-                          <td key={row.cityId} className="p-3">
-                            {formatKzt(row.totalTiyn)}
-                          </td>
-                        ))}
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                          {result.rows.map((row) => (
+                            <th key={row.cityId} scope="col" className="p-3">
+                              <span className="flex flex-wrap items-center gap-2">
+                                {row.cityName}
+                                {row.cityId === result.cheapestCityId && (
+                                  <Badge tone="success">{m.cheapest}</Badge>
+                                )}
+                              </span>
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row" className="p-3 text-left font-medium">
+                            {m.benchmarks}
+                          </th>
+                          {result.rows.map((row) => (
+                            <td key={row.cityId} className="p-3">
+                              {formatKzt(row.benchmarkTiyn)}
+                            </td>
+                          ))}
+                        </tr>
+                        <tr>
+                          <th scope="row" className="p-3 text-left font-medium">
+                            {m.basket}
+                          </th>
+                          {result.rows.map((row) => (
+                            <td key={row.cityId} className="p-3">
+                              {formatKzt(row.basketTiyn)}
+                            </td>
+                          ))}
+                        </tr>
+                        <tr className="border-t border-line font-semibold">
+                          <th scope="row" className="p-3 text-left">
+                            {m.total}
+                          </th>
+                          {result.rows.map((row) => (
+                            <td key={row.cityId} className="p-3">
+                              {formatKzt(row.totalTiyn)}
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               )}
 
               <ul className="flex flex-col gap-3">
                 {result.rows.map((row) => (
-                  <li key={row.cityId} className="rounded-md border border-line bg-surface p-4">
+                  <li key={row.cityId} className="panel p-4">
                     <h3 className="text-sm font-semibold">{row.cityName}</h3>
-                    <ul className="mt-2 flex flex-col gap-1 text-xs text-muted">
+                    <ul className="num mt-2 flex flex-col gap-1 text-xs text-muted">
                       {row.lines.map((line, index) => (
                         <li key={`${line.label}-${index}`}>
                           {line.label}: {formatKzt(line.tiyn)} ·{" "}
@@ -169,7 +196,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
               </ul>
 
               {result.excluded.length > 0 && (
-                <section className="rounded-md border border-line bg-surface p-4">
+                <section className="panel p-4">
                   <h3 className="text-sm font-semibold">{m.excluded}</h3>
                   <ul className="mt-2 flex flex-col gap-1 text-sm text-muted">
                     {result.excluded.map((city) => (
