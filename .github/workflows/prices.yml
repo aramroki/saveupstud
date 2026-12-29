@@ -1,4 +1,4 @@
-name: Refresh Magnum prices
+name: Refresh grocery prices
 
 on:
   schedule:
@@ -20,6 +20,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm prices:collect
+      - run: pnpm prices:collect:arbuz
+      - run: pnpm prices:collect:galmart
       - run: pnpm data:validate
       - name: Commit refreshed CSVs
         run: |
@@ -30,5 +32,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/prices.csv data/items.csv data/stores.csv
-          git commit -m "chore(data): refresh Magnum prices"
+          git commit -m "chore(data): refresh grocery prices"
           git push
