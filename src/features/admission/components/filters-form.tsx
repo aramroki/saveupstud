@@ -44,29 +44,32 @@ export function FiltersForm({
 
       {universities.length > 0 && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-medium">{m.universities}</legend>
-          <div className="max-h-56 overflow-y-auto rounded-sm border border-line bg-paper p-3">
-            {universities.map((university) => {
-              const id = `university-${university.code}`;
-              return (
-                <div key={university.code} className="flex items-center gap-3 py-1">
-                  <Checkbox.Root
-                    id={id}
-                    checked={selected.includes(university.code)}
-                    onCheckedChange={(checked) => toggle(university.code, checked === true)}
-                    className="flex size-6 shrink-0 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
-                  >
-                    <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
-                      ✓
-                    </Checkbox.Indicator>
-                  </Checkbox.Root>
-                  <Label.Root htmlFor={id} className="text-sm">
-                    {university.name}
-                  </Label.Root>
-                </div>
-              );
-            })}
-          </div>
+          <legend className="sr-only">{m.universities}</legend>
+          <details className="fold">
+            <summary>{m.universities}</summary>
+            <div className="fold-body max-h-56 overflow-y-auto">
+              {universities.map((university) => {
+                const id = `university-${university.code}`;
+                return (
+                  <div key={university.code} className="flex items-center gap-3 py-1">
+                    <Checkbox.Root
+                      id={id}
+                      checked={selected.includes(university.code)}
+                      onCheckedChange={(checked) => toggle(university.code, checked === true)}
+                      className="check flex size-6 shrink-0 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
+                    >
+                      <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
+                        ✓
+                      </Checkbox.Indicator>
+                    </Checkbox.Root>
+                    <Label.Root htmlFor={id} className="text-sm">
+                      {university.name}
+                    </Label.Root>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
           {selected.map((code) => (
             <input key={code} type="hidden" name="universities" value={code} />
           ))}

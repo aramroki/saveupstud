@@ -373,12 +373,12 @@ export function FoodPlannerView({
           {DIET_TAGS.map((tag) => {
             const id = `diet-${tag}`;
             return (
-              <span key={tag} className="flex items-center gap-2">
+              <span key={tag} className="chip">
                 <Checkbox.Root
                   id={id}
                   checked={dietTags.includes(tag)}
                   onCheckedChange={() => setDietTags((current) => toggle(current, tag))}
-                  className="flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
+                  className="check flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                 >
                   <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                     ✓
@@ -397,12 +397,12 @@ export function FoodPlannerView({
           {EQUIPMENT_OPTIONS.map((tool) => {
             const id = `equipment-${tool}`;
             return (
-              <span key={tool} className="flex items-center gap-2">
+              <span key={tool} className="chip">
                 <Checkbox.Root
                   id={id}
                   checked={equipment.includes(tool)}
                   onCheckedChange={() => setEquipment((current) => toggle(current, tool))}
-                  className="flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
+                  className="check flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                 >
                   <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                     ✓

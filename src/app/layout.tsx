@@ -89,14 +89,28 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </div>
           </header>
           <div className="flex-1">{children}</div>
-          <footer className="border-t border-line bg-paper">
+          <footer className="site-footer">
             <div className="mx-auto flex max-w-[var(--app-content-width)] flex-col gap-3 px-6 py-6 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              <p className="font-display text-text">{messages.common.appName}</p>
+              <div className="flex items-center gap-3">
+                <BrandMark className="size-6 text-text" />
+                <div>
+                  <p className="font-display text-text">{messages.common.appName}</p>
+                  <p className="mt-1 text-xs">{messages.common.footerNote}</p>
+                </div>
+              </div>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
-                <Link href="/about">{messages.nav.about}</Link>
-                <Link href="/privacy">{messages.privacy.title}</Link>
-                <Link href="/disclaimer">{messages.disclaimer.title}</Link>
-                <a href={`mailto:${messages.common.contact}`}>{messages.common.contact}</a>
+                <Link className="text-link" href="/about">
+                  {messages.nav.about}
+                </Link>
+                <Link className="text-link" href="/privacy">
+                  {messages.privacy.title}
+                </Link>
+                <Link className="text-link" href="/disclaimer">
+                  {messages.disclaimer.title}
+                </Link>
+                <a className="text-link" href={`mailto:${messages.common.contact}`}>
+                  {messages.common.contact}
+                </a>
               </div>
             </div>
           </footer>

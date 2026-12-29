@@ -7,9 +7,11 @@ const SubmitScoresForm = dynamic(
   {
     ssr: false,
     loading: () => (
-      <p className="text-sm text-muted" aria-busy="true">
-        …
-      </p>
+      <div className="grid gap-3" aria-busy="true">
+        <span className="skeleton h-11 w-full" />
+        <span className="skeleton h-11 w-full" />
+        <span className="skeleton h-11 w-full" />
+      </div>
     ),
   },
 );

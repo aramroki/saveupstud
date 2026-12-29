@@ -110,7 +110,7 @@ export default async function Home() {
                 </span>
                 <Link
                   href={tool.href}
-                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent"
+                  className="btn btn-secondary btn-ink inline-flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-accent"
                 >
                   {tool.action}
                   <span className="tool-arrow" aria-hidden="true">

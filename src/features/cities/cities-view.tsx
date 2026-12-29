@@ -73,7 +73,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
                       id={id}
                       checked={selected.includes(city.id)}
                       onCheckedChange={() => toggle(city.id)}
-                      className="flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
+                      className="check flex size-6 items-center justify-center rounded-sm border border-line bg-paper data-[state=checked]:bg-accent"
                     >
                       <Checkbox.Indicator aria-hidden="true" className="text-accent-contrast">
                         ✓

@@ -4,6 +4,7 @@ import * as Label from "@radix-ui/react-label";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useMessages } from "@/lib/i18n-client";
+import { Meter } from "@/components/meter";
 import { Button } from "@/components/ui/button";
 import { ENT_MAX_TOTAL, ENT_SUBJECTS, entScoresSchema, type EntScores } from "@/lib/config/ent";
 
@@ -22,6 +23,7 @@ export function SubmitScoresForm() {
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   const total = keys.reduce((sum, key) => sum + (Number(draft[key]) || 0), 0);
 
@@ -37,6 +39,7 @@ export function SubmitScoresForm() {
       return;
     }
     setError(null);
+    setPending(true);
     try {
       window.localStorage.setItem(
         "abiturient-kz:profile:v1",
@@ -77,17 +80,25 @@ export function SubmitScoresForm() {
                   setDraft((current) => ({ ...current, [key]: event.target.value }))
                 }
                 className="field num"
+                aria-invalid={error ? true : undefined}
               />
             </div>
           );
         })}
       </fieldset>
 
-      <p className="num text-sm text-muted" aria-live="polite">
-        {messages.admission.form.total
-          .replace("{total}", String(total))
-          .replace("{max}", String(ENT_MAX_TOTAL))}
-      </p>
+      <div className="flex flex-col gap-2">
+        <p className="num text-sm text-muted" aria-live="polite">
+          {messages.admission.form.total
+            .replace("{total}", String(total))
+            .replace("{max}", String(ENT_MAX_TOTAL))}
+        </p>
+        <Meter
+          value={Math.min(total, ENT_MAX_TOTAL)}
+          max={ENT_MAX_TOTAL}
+          label={messages.admission.form.scoreMeter}
+        />
+      </div>
       <p className="text-sm text-muted">{messages.admission.form.subjectsSaved}</p>
       <p className="panel p-3 text-sm text-muted">{messages.admission.form.subjectFilterSoon}</p>
       {error && (
@@ -95,7 +106,9 @@ export function SubmitScoresForm() {
           {error}
         </p>
       )}
-      <Button type="submit">{messages.admission.form.submit}</Button>
+      <Button type="submit" disabled={pending} aria-busy={pending}>
+        {messages.admission.form.submit}
+      </Button>
     </form>
   );
 }
