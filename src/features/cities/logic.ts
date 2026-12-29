@@ -7,15 +7,19 @@ export type ComparisonLine = {
   tiyn: number;
   date: string;
   source: string;
+  unit?: string;
 };
 
 export type CityComparison = {
   cityId: number;
   cityName: string;
   benchmarkTiyn: number;
-  basketTiyn: number;
-  totalTiyn: number;
+  basketTiyn: number | null;
+  totalTiyn: number | null;
+  basketComplete: boolean;
+  missing: string[];
   lines: ComparisonLine[];
+  dormLines: ComparisonLine[];
 };
 
 export type ExcludedCity = {
@@ -37,6 +41,14 @@ const BENCHMARK_CATEGORIES: readonly SpendingCategory[] = [
   "communication",
 ];
 
+function isRentBenchmark(name: string): boolean {
+  return name.toLowerCase().includes("аренд");
+}
+
+function isDormBenchmark(name: string): boolean {
+  return name.toLowerCase().includes("общежит");
+}
+
 export function compareCities(cityIds: number[], catalog: BudgetCatalog): CompareResult {
   const rows: CityComparison[] = [];
   const excluded: ExcludedCity[] = [];
@@ -46,15 +58,23 @@ export function compareCities(cityIds: number[], catalog: BudgetCatalog): Compar
     if (!city) continue;
 
     const lines: ComparisonLine[] = [];
+    const dormLines: ComparisonLine[] = [];
     const missing: string[] = [];
 
-    for (const row of catalog.benchmarks.filter(
-      (item) =>
-        item.cityId === cityId &&
-        BENCHMARK_CATEGORIES.includes(item.category) &&
-        // Dormitories are an alternative to renting, not an addition to it.
-        !(item.category === "housing" && !item.name.toLowerCase().includes("аренд")),
-    )) {
+    for (const row of catalog.benchmarks.filter((item) => item.cityId === cityId)) {
+      if (row.category === "housing" && isDormBenchmark(row.name)) {
+        dormLines.push({
+          label: row.name,
+          tiyn: kztToTiyn(row.valueKzt),
+          date: row.priceDate,
+          source: row.sourceLabel,
+          unit: row.unit,
+        });
+        continue;
+      }
+      if (!BENCHMARK_CATEGORIES.includes(row.category)) continue;
+      // Dormitories are an alternative to renting, not an addition to it.
+      if (row.category === "housing" && !isRentBenchmark(row.name)) continue;
       lines.push({
         label: row.name,
         tiyn: kztToTiyn(row.valueKzt),
@@ -85,31 +105,39 @@ export function compareCities(cityIds: number[], catalog: BudgetCatalog): Compar
       });
     }
 
-    if (missing.length > 0) {
-      excluded.push({ cityId, cityName: city.name, missing });
-      continue;
-    }
-
     const benchmarkTiyn = lines
       .filter((line) =>
         catalog.benchmarks.some((row) => row.cityId === cityId && row.name === line.label),
       )
       .reduce((sum, line) => sum + line.tiyn, 0);
-    const basketTiyn = lines.reduce((sum, line) => sum + line.tiyn, 0) - benchmarkTiyn;
+    const basketComplete = missing.length === 0;
+    const basketTiyn = basketComplete
+      ? lines.reduce((sum, line) => sum + line.tiyn, 0) - benchmarkTiyn
+      : null;
+
+    if (benchmarkTiyn === 0 && !basketComplete && dormLines.length === 0) {
+      excluded.push({ cityId, cityName: city.name, missing });
+      continue;
+    }
+
     rows.push({
       cityId,
       cityName: city.name,
       benchmarkTiyn,
       basketTiyn,
-      totalTiyn: basketTiyn + benchmarkTiyn,
+      totalTiyn: basketTiyn === null ? null : basketTiyn + benchmarkTiyn,
+      basketComplete,
+      missing,
       lines,
+      dormLines,
     });
   }
 
-  const cheapest = rows.reduce<CityComparison | null>(
-    (best, row) => (best === null || row.totalTiyn < best.totalTiyn ? row : best),
-    null,
-  );
+  const cheapest = rows.reduce<CityComparison | null>((best, row) => {
+    if (row.totalTiyn === null) return best;
+    if (best === null || best.totalTiyn === null || row.totalTiyn < best.totalTiyn) return row;
+    return best;
+  }, null);
 
   return {
     rows,

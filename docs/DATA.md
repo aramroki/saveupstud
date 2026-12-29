@@ -22,6 +22,16 @@
 - `source`: обязателен.
 - Коды вузов `111` и `529` сохраняются как `Код 111 (название уточняется)` / `Код 529 (название уточняется)`; скрипт выводит предупреждение.
 
+### `benchmarks.csv`
+
+Колонки: `city, category, name, unit, value_kzt, price_date, source_label, source_url`.
+
+- `value_kzt` > 0; `price_date` в формате `YYYY-MM-DD`, не в будущем.
+- `source_label` и `source_url` обязательны по смыслу проверки источника; отсутствующие значения не заполняются средними.
+- Категории совпадают со схемой трат: `housing`, `utilities`, `transport`, `communication` и др.
+- Общежитие хранится отдельной строкой жилья и не суммируется с арендой 1-комнатной квартиры.
+- Импорт: `pnpm data:import:benchmarks` (создаёт города по `city` и делает upsert в `benchmarks`). На проде импорт выполняется вручную после merge.
+
 ### `prices.csv`
 
 Колонки: `city, store, store_category, item, item_category, unit, price_kzt, date, source_label, source_url`.
@@ -46,7 +56,7 @@
 2. `pnpm data:validate` — проверка целостности без подключения к БД.
 3. Применить миграции из `supabase/migrations/`: `pnpm db:migrate` (нужен `DATABASE_URL`) или вручную через SQL-редактор в порядке имён файлов.
 4. Заполнить локальный `.env` по `.env.example` (только для скриптов!).
-5. `pnpm data:import:grants`, при наличии файлов `pnpm data:import:prices`, `pnpm data:import:recipes`.
+5. `pnpm data:import:grants`, при наличии файлов `pnpm data:import:prices`, `pnpm data:import:benchmarks`, `pnpm data:import:recipes`.
 6. `pnpm db:check` — проверка RLS и прав (нужен `DATABASE_URL`).
 7. Убедиться, что демо-данные выключены: `NEXT_PUBLIC_SHOW_DEMO=false`.
 
@@ -64,6 +74,7 @@
 - сироты (ссылки на неизвестные города, магазины, позиции и рецепты — если справочники загружены);
 - отсутствие источника;
 - цены старше 90 дней;
+- бенчмарки старше 90 дней (предупреждение, не ошибка: `data:validate` остаётся зелёным, если нет других ошибок);
 - статистические выбросы цены внутри одной позиции (метод IQR, от 5 наблюдений).
 
 При наличии ошибок команда завершается кодом 1 и CI падает.

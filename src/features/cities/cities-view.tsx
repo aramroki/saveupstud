@@ -12,6 +12,10 @@ import type { BudgetCatalog } from "@/features/budget/types";
 import { MAX_COMPARE_CITIES, MIN_COMPARE_CITIES } from "./config";
 import { compareCities, type CompareResult } from "./logic";
 
+function formatOptionalKzt(tiyn: number | null, missingLabel: string): string {
+  return tiyn === null ? missingLabel : formatKzt(tiyn);
+}
+
 export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
   const messages = useMessages();
   const m = messages.cities;
@@ -133,7 +137,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
                         </th>
                         {result.rows.map((row) => (
                           <td key={row.cityId} className="p-3">
-                            {formatKzt(row.basketTiyn)}
+                            {formatOptionalKzt(row.basketTiyn, m.missingValue)}
                           </td>
                         ))}
                       </tr>
@@ -143,7 +147,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
                         </th>
                         {result.rows.map((row) => (
                           <td key={row.cityId} className="p-3">
-                            {formatKzt(row.totalTiyn)}
+                            {formatOptionalKzt(row.totalTiyn, m.missingValue)}
                           </td>
                         ))}
                       </tr>
@@ -164,6 +168,27 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
                         </li>
                       ))}
                     </ul>
+                    {!row.basketComplete && (
+                      <p className="mt-2 text-xs text-muted">
+                        {m.basketMissing.replace("{items}", row.missing.join(", "))}
+                      </p>
+                    )}
+                    {row.dormLines.length > 0 && (
+                      <div className="mt-3">
+                        <h4 className="text-xs font-semibold">{m.dorms}</h4>
+                        <ul className="mt-1 flex flex-col gap-1 text-xs text-muted">
+                          {row.dormLines.map((line, index) => (
+                            <li key={`${line.label}-${index}`}>
+                              {line.label}: {formatKzt(line.tiyn)}
+                              {line.unit ? ` / ${line.unit}` : ""} ·{" "}
+                              {m.source
+                                .replace("{source}", line.source)
+                                .replace("{date}", line.date)}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
