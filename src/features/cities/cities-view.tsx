@@ -68,7 +68,7 @@ export function CitiesView({ catalog }: { catalog: BudgetCatalog }) {
               {catalog.cities.map((city) => {
                 const id = `city-compare-${city.id}`;
                 return (
-                  <span key={city.id} className="flex items-center gap-2">
+                  <span key={city.id} className="chip">
                     <Checkbox.Root
                       id={id}
                       checked={selected.includes(city.id)}

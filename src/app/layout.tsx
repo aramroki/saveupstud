@@ -75,17 +75,17 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             {messages.nav.skipToContent}
           </a>
           <header className="site-header">
-            <div className="mx-auto flex max-w-[var(--app-content-width)] flex-col gap-3 px-6 py-4">
-              <Link href="/" className="flex w-fit items-center gap-3 text-text">
-                <BrandMark className="size-8 text-text" />
-                <span className="font-display text-xl tracking-tight">
-                  {messages.common.appName}
-                </span>
-              </Link>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <SiteNav items={navItems} label={messages.nav.mainNavigation} />
+            <div className="mx-auto flex max-w-[var(--app-content-width)] flex-col gap-2 px-4 py-3 sm:px-6">
+              <div className="site-bar">
+                <Link href="/" className="flex w-fit items-center gap-3 text-text">
+                  <BrandMark className="size-8 text-text" />
+                  <span className="font-display text-xl tracking-tight">
+                    {messages.common.appName}
+                  </span>
+                </Link>
                 <LanguageSwitcher />
               </div>
+              <SiteNav items={navItems} label={messages.nav.mainNavigation} />
             </div>
           </header>
           <div className="flex-1">{children}</div>
