@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getServerMessages } from "@/lib/i18n-server";
 import { Badge } from "@/components/ui/badge";
 import type { AdmissionRow } from "@/lib/db/types";
+import { safeHttpUrl } from "@/lib/security/safe-url";
 import { labelFor, deltaText, type Label } from "../logic";
 import type { SearchParams } from "../schema";
 import { resultsHref } from "../urls";
@@ -25,6 +26,7 @@ export async function ResultList({
     <div className="flex flex-col gap-4">
       {rows.map((row) => {
         const label: Label = labelFor(total, row.min_score);
+        const sourceHref = safeHttpUrl(row.source_url);
         return (
           <article
             key={row.id}
@@ -58,10 +60,10 @@ export async function ResultList({
             </p>
             <p className="text-xs text-muted">
               {m.source.replace("{source}", row.source_label)}
-              {row.source_url && (
+              {sourceHref && (
                 <>
                   {" · "}
-                  <a href={row.source_url} rel="noreferrer" target="_blank" className="underline">
+                  <a href={sourceHref} rel="noreferrer" target="_blank" className="underline">
                     {m.sourceLink}
                   </a>
                 </>

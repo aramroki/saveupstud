@@ -47,6 +47,31 @@ for (const file of files) {
   }
 }
 
+const example = readFileSync(".env.example", "utf8");
+for (const line of example.split("\n")) {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
+  const [name, ...rest] = trimmed.split("=");
+  const value = rest.join("=");
+  if (/^NEXT_PUBLIC_.*(SECRET|SERVICE_ROLE|DATABASE_URL|PASSWORD|PRIVATE_KEY)/i.test(name ?? "")) {
+    console.error(`ERROR: secret-like name ${name} must not be public in .env.example`);
+    violations += 1;
+  }
+  if (
+    (name === "SUPABASE_SECRET_KEY" || name === "SUPABASE_SERVICE_ROLE_KEY") &&
+    value &&
+    !value.includes("...") &&
+    value !== "example"
+  ) {
+    console.error(`ERROR: ${name} in .env.example must stay a placeholder`);
+    violations += 1;
+  }
+  if (name === "DATABASE_URL" && value && !value.includes("[password]")) {
+    console.error("ERROR: DATABASE_URL in .env.example must stay a placeholder");
+    violations += 1;
+  }
+}
+
 if (violations > 0) {
   console.error("Remove the secrets before committing.");
   process.exit(1);

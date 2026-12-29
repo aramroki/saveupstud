@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useMessages } from "@/lib/i18n-client";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
+import { safeHttpUrl } from "@/lib/security/safe-url";
 import { STALE_PRICE_DAYS } from "./config";
 import { buildPriceHistory, sparklinePoints, summarizeHistory } from "./history";
 import { formatKzt, kztToTiyn } from "./money";
@@ -140,6 +141,7 @@ export function CategoryView({
               const historySummary = row.isBenchmark
                 ? null
                 : summarizeHistory(buildPriceHistory(catalog.history, row.itemId, row.storeId));
+              const sourceHref = safeHttpUrl(row.sourceUrl);
               return (
                 <tr key={row.key} className="border-t border-line">
                   <th scope="row" className="p-3 text-left font-medium">
@@ -182,13 +184,8 @@ export function CategoryView({
                     </span>
                   </td>
                   <td className="p-3">
-                    {row.sourceUrl ? (
-                      <a
-                        href={row.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline"
-                      >
+                    {sourceHref ? (
+                      <a href={sourceHref} target="_blank" rel="noreferrer" className="underline">
                         {row.sourceLabel}
                       </a>
                     ) : (
