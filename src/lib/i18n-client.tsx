@@ -29,7 +29,8 @@ export function LangProvider({
   const setLang = useCallback(
     (next: Lang) => {
       setLangState(next);
-      document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; SameSite=Lax`;
+      const secure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; SameSite=Lax${secure}`;
       router.refresh();
     },
     [router],

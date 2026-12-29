@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isHttpUrlOrEmpty } from "../security/safe-url";
 
 export const spendingCategories = [
   "food",
@@ -30,7 +31,10 @@ export function priceRowSchema(now: Date = new Date()) {
       .refine((value) => !Number.isNaN(Date.parse(value)), "invalid date")
       .refine((value) => value <= today, "date must not be in the future"),
     source_label: z.string().trim().min(1),
-    source_url: z.string().trim(),
+    source_url: z
+      .string()
+      .trim()
+      .refine(isHttpUrlOrEmpty, "source_url must be empty or an http(s) URL"),
   });
 }
 

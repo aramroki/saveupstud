@@ -14,10 +14,12 @@ import {
   readIncome,
   readManual,
   removeFromBasket,
+  writeBasket,
   writeCityId,
   writeIncome,
   writeManual,
 } from "./storage";
+import { repriceBasket } from "./reprice";
 import { generateTips } from "./tips";
 import type { BudgetCatalog, SpendingCategory } from "./types";
 
@@ -36,11 +38,13 @@ export function BudgetView({ catalog }: { catalog: BudgetCatalog }) {
     const fromUrl = new URLSearchParams(window.location.search).get("city");
     const parsed = fromUrl === null ? readCityId() : Number(fromUrl);
     setCityId(Number.isFinite(parsed) ? parsed : null);
-    setBasket(readBasket());
+    const priced = repriceBasket(readBasket(), catalog);
+    writeBasket(priced);
+    setBasket(priced);
     setIncome(readIncome());
     setManual(readManual());
     setLoaded(true);
-  }, []);
+  }, [catalog]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!loaded) return <p>{messages.common.loading}</p>;

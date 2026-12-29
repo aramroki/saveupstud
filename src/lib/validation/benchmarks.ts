@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isHttpUrlOrEmpty } from "../security/safe-url";
 import { spendingCategories } from "./prices";
 
 export const benchmarkRowSchema = z.object({
@@ -12,7 +13,10 @@ export const benchmarkRowSchema = z.object({
     .trim()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD"),
   source_label: z.string().trim().min(1),
-  source_url: z.string().trim(),
+  source_url: z
+    .string()
+    .trim()
+    .refine(isHttpUrlOrEmpty, "source_url must be empty or an http(s) URL"),
 });
 
 export type BenchmarkRow = z.infer<typeof benchmarkRowSchema>;

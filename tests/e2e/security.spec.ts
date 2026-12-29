@@ -28,4 +28,12 @@ test("health endpoint works without sensitive data", async ({ request }) => {
   const body = (await response.json()) as Record<string, string>;
   expect(body.status).toBe("ok");
   expect(Object.keys(body).sort()).toEqual(["status", "time"]);
+  expect(response.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(Number(response.headers()["ratelimit-limit"])).toBeGreaterThan(0);
+});
+
+test("ordinary page traffic is not rate limited", async ({ request }) => {
+  const response = await request.get("/");
+  expect(response.status()).toBe(200);
+  expect(Number(response.headers()["ratelimit-remaining"])).toBeGreaterThan(0);
 });

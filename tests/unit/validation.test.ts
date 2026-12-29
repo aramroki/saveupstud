@@ -65,6 +65,15 @@ describe("price validation", () => {
     expect(priceRowSchema(now).safeParse({ ...base, price_kzt: "0" }).success).toBe(false);
     expect(priceRowSchema(now).safeParse({ ...base, source_label: "" }).success).toBe(false);
   });
+
+  it("accepts https source URLs and rejects script URLs", () => {
+    expect(
+      priceRowSchema(now).safeParse({ ...base, source_url: "https://kaspi.kz/item" }).success,
+    ).toBe(true);
+    expect(
+      priceRowSchema(now).safeParse({ ...base, source_url: "javascript:alert(1)" }).success,
+    ).toBe(false);
+  });
 });
 
 describe("recipe validation", () => {

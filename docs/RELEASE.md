@@ -25,12 +25,13 @@ NEXT_PUBLIC_SHOW_DEMO=false
 FEATURE_SUBJECT_FILTER=false
 ```
 
-**Запрещено** добавлять в окружение хостинга `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL`, пароль БД.
+**Запрещено** добавлять в окружение хостинга `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL`, пароль БД. Запрещены и любые секреты с префиксом `NEXT_PUBLIC_`.
 
 ## Проверка на preview-деплое
 
 - [ ] Заголовки безопасности из `docs/SECURITY.md` присутствуют.
 - [ ] CSP не блокирует скрипты приложения (консоль без ошибок).
+- [ ] Обычный трафик не получает 429; при превышении лимита ответ 429 без персональных данных в логе.
 - [ ] `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest` отвечают 200.
 - [ ] `/privacy`, `/disclaimer` содержат актуальный контакт.
 - [ ] Демо-плашки отсутствуют при `NEXT_PUBLIC_SHOW_DEMO=false`.
