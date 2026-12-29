@@ -3,7 +3,7 @@
     "collect": {
       "startServerCommand": "pnpm exec next start -p 3100",
       "url": ["http://localhost:3100/", "http://localhost:3100/abiturient"],
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "assert": {
       "assertions": {
